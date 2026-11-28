@@ -22,8 +22,7 @@ jobs:
       - name: Chili recipe mobile search and matching
         run: node scripts/test-beta-chili-con-carne.cjs mobile
         env:
-          RECIPE_AUDIT_BASE: https://beta.ziiply.fi
-          ZIIPLY_BETA_TEST_SESSION: ${{ secrets.ZIIPLY_BETA_TEST_SESSION }}
+          RECIPE_AUDIT_BASE: https://ziiply.fi
       - name: Mobile test summary
         if: always()
         shell: bash
@@ -51,8 +50,7 @@ jobs:
       - name: Chili recipe desktop search and matching
         run: node scripts/test-beta-chili-con-carne.cjs desktop
         env:
-          RECIPE_AUDIT_BASE: https://beta.ziiply.fi
-          ZIIPLY_BETA_TEST_SESSION: ${{ secrets.ZIIPLY_BETA_TEST_SESSION }}
+          RECIPE_AUDIT_BASE: https://ziiply.fi
       - name: Desktop test summary
         if: always()
         shell: bash
