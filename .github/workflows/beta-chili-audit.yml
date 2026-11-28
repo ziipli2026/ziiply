@@ -19,10 +19,19 @@ jobs:
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Mobile Justiina queue regression
         run: node scripts/test-mobile-recipe-flow.cjs
+      - name: Start local beta source server
+        run: |
+          npx next dev --hostname 127.0.0.1 --port 3000 > /tmp/ziiply-next.log 2>&1 &
+          for i in $(seq 1 90); do
+            if curl -fsS 'http://127.0.0.1:3000/api/s-products' >/dev/null; then exit 0; fi
+            sleep 2
+          done
+          cat /tmp/ziiply-next.log
+          exit 1
       - name: Chili recipe mobile search and matching
         run: node scripts/test-beta-chili-con-carne.cjs mobile
         env:
-          RECIPE_AUDIT_BASE: https://ziiply.fi
+          RECIPE_AUDIT_BASE: http://127.0.0.1:3000
       - name: Mobile test summary
         if: always()
         shell: bash
@@ -47,10 +56,19 @@ jobs:
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Existing desktop recipe parity regression
         run: node scripts/test-mobile-recipe-desktop-parity.cjs
+      - name: Start local beta source server
+        run: |
+          npx next dev --hostname 127.0.0.1 --port 3000 > /tmp/ziiply-next.log 2>&1 &
+          for i in $(seq 1 90); do
+            if curl -fsS 'http://127.0.0.1:3000/api/s-products' >/dev/null; then exit 0; fi
+            sleep 2
+          done
+          cat /tmp/ziiply-next.log
+          exit 1
       - name: Chili recipe desktop search and matching
         run: node scripts/test-beta-chili-con-carne.cjs desktop
         env:
-          RECIPE_AUDIT_BASE: https://ziiply.fi
+          RECIPE_AUDIT_BASE: http://127.0.0.1:3000
       - name: Desktop test summary
         if: always()
         shell: bash
