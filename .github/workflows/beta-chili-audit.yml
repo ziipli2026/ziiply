@@ -23,12 +23,13 @@ jobs:
         run: node scripts/test-beta-chili-con-carne.cjs mobile
         env:
           RECIPE_AUDIT_BASE: https://beta.ziiply.fi
+          ZIIPLY_BETA_TEST_SESSION: ${{ secrets.ZIIPLY_BETA_TEST_SESSION }}
       - name: Mobile test summary
         if: always()
         shell: bash
         run: |
           echo "### Chili con carne – Mobile" >> "$GITHUB_STEP_SUMMARY"
-          echo "Recipe parsing and local matching are tested independently of beta login. A 401 means live store results are **not tested**, not passed." >> "$GITHUB_STEP_SUMMARY"
+          echo "Recipe parsing and local matching are tested independently of beta login. Missing authentication or any missing ingredient fails the live audit." >> "$GITHUB_STEP_SUMMARY"
           if test -f chili-audit-output/mobile.json; then cat chili-audit-output/mobile.json | node -e 'let s="";process.stdin.on("data",x=>s+=x).on("end",()=>{const d=JSON.parse(s);console.log("Ingredient lines: "+d.parsed.length+", search steps: "+d.steps.length+", live status: "+d.liveStatus+", errors: "+d.errors.length)})' >> "$GITHUB_STEP_SUMMARY"; fi
       - uses: actions/upload-artifact@v4
         if: always()
@@ -51,6 +52,7 @@ jobs:
         run: node scripts/test-beta-chili-con-carne.cjs desktop
         env:
           RECIPE_AUDIT_BASE: https://beta.ziiply.fi
+          ZIIPLY_BETA_TEST_SESSION: ${{ secrets.ZIIPLY_BETA_TEST_SESSION }}
       - name: Desktop test summary
         if: always()
         shell: bash
