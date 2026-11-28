@@ -22,7 +22,7 @@ const {recipeCoverageQueries}=require('../src/app/components/ziiply/justiina/rec
 const {getNormalSearchQueries}=require('../src/app/components/ziiply/ziiplyCore.ts');
 (async()=>{
  const token=process.env.ZIIPLY_BETA_TEST_SESSION;
- if(!token||! /^[A-Za-z0-9_-]{43}$/.test(token)) {report.accessBlocked=true;report.errors.push({kind:'missing_beta_test_session'});}
+ if(new URL(base).hostname==='beta.ziiply.fi'&&(!token||! /^[A-Za-z0-9_-]{43}$/.test(token))) {report.accessBlocked=true;report.errors.push({kind:'missing_beta_test_session'});}
  else for(const step of report.steps){
   const i=step.ingredient;
   const normal=getNormalSearchQueries(i.searchTerm);
@@ -30,7 +30,7 @@ const {getNormalSearchQueries}=require('../src/app/components/ziiply/ziiplyCore.
   for(const [chain,store,storeName] of [['s',292,'Prisma Hyvinkää'],['k',3221,'']]){
    for(const query of queries){
     try{
-     const res=await fetch(base+'/api/'+chain+'-products?'+new URLSearchParams({search:query,store:String(store),storeName,recipeIngredient:i.name}),{redirect:'error',signal:AbortSignal.timeout(35000),headers:{Accept:'application/json',Cookie:'__Host-ziiply_beta='+token}});
+     const res=await fetch(base+'/api/'+chain+'-products?'+new URLSearchParams({search:query,store:String(store),storeName,recipeIngredient:i.name}),{redirect:'error',signal:AbortSignal.timeout(35000),headers:{Accept:'application/json',...(new URL(base).hostname==='beta.ziiply.fi'&&token?{Cookie:'__Host-ziiply_beta='+token}:{})}});
      if(!res.ok){report.errors.push({ingredient:i.name,chain,query,status:res.status});if([401,403].includes(res.status)){report.accessBlocked=true;break;}continue;}
      const body=await res.json();
      const products=[body.items,body.products,body.results,body].find(Array.isArray);
