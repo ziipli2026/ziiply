@@ -71,7 +71,7 @@ function findCard(n){if(ts.isBinaryExpression(n)&&n.operatorToken.kind===ts.Synt
 assert.ok(cardGuard,'search card must have its own render guard');
 const cardScript=ts.transpileModule('const card='+cardGuard.getText(ast)+';', {compilerOptions:{target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.React}}).outputText;
 for(const active of [true,false]){
- const scope=new Proxy({React,mobileRecipeSearchActive:active,input:'silakkafilee',ZiiplyMobileSearchCard:props=>React.createElement('input',{value:props.input,readOnly:true})},{has:()=>true,get:(target,key)=>key===Symbol.unscopables?undefined:key in target?target[key]:()=>{}});
+ const scope=new Proxy({React,cart:[],cartSelectionEnabledV767:false,mobileRecipeSearchActive:active,input:'silakkafilee',ZiiplyMobileSearchCard:props=>React.createElement('input',{value:props.input,readOnly:true})},{has:()=>true,get:(target,key)=>key===Symbol.unscopables?undefined:key in target?target[key]:()=>{}});
  const card=new Function('scope','with(scope){'+cardScript+';return card;}')(scope);
  const html=renderToStaticMarkup(card);
  assert.equal(html.includes('silakkafilee'),!active,'changing ingredient query must never appear in a hidden Hae field');
