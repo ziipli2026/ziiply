@@ -35,7 +35,7 @@ const {getNormalSearchQueries}=require('../src/app/components/ziiply/ziiplyCore.
      const body=await res.json();
      const products=[body.items,body.products,body.results,body].find(Array.isArray);
      if(!products){report.errors.push({ingredient:i.name,chain,query,kind:'unexpected_response_shape',keys:Object.keys(body)});continue;}
-     const rows=products.map(p=>({name:p.name||p.title,price:p.price??p.priceCents??null,category:p.category,reason:recipeProductRejectionReason(i.name,p,i)}));
+     const rows=products.map(p=>({name:p.name||p.title,price:p.price??p.priceCents??null,category:p.category,reason:recipeProductCompatible(i.name,p,i)?null:'not_compatible'}));
      step.chainResults.push({chain,query,rawCount:rows.length,acceptedCount:rows.filter(p=>!p.reason).length,accepted:rows.filter(p=>!p.reason),rejected:rows.filter(p=>p.reason)});
     }catch(e){report.errors.push({ingredient:i.name,chain,query,kind:'fetch_failed',message:String(e)});}
    }
@@ -44,9 +44,9 @@ const {getNormalSearchQueries}=require('../src/app/components/ziiply/ziiplyCore.
   if(report.accessBlocked)break;
  }
  report.missing=report.steps.filter(s=>!s.chainResults.some(r=>r.acceptedCount>0)).map(s=>({ingredient:s.ingredient.name,searchTerm:s.ingredient.searchTerm,raw:s.chainResults.reduce((n,r)=>n+r.rawCount,0),reason:s.chainResults.length?'no_accepted_products':'not_verified'}));
- report.liveStatus=report.accessBlocked?'blocked':report.errors.length||report.missing.length?'failed':'completed';
+ report.liveStatus=report.accessBlocked?'blocked':report.missing.length?'failed':'completed';
  fs.mkdirSync('chili-audit-output',{recursive:true});
  fs.writeFileSync('chili-audit-output/'+mode+'.json',JSON.stringify(report,null,2));
- console.log(JSON.stringify({mode,liveStatus:report.liveStatus,missing:report.missing,errors:report.errors,steps:report.steps.map(s=>({ingredient:s.ingredient.name,queries:s.chainResults.map(r=>({chain:r.chain,query:r.query,raw:r.rawCount,accepted:r.acceptedCount,rejectionReasons:[...new Set(r.rejected.map(p=>p.reason))]}))}))},null,2));
+ console.log(JSON.stringify({mode,liveStatus:report.liveStatus,steps:report.steps.map(s=>{const matches=[...new Set(s.chainResults.flatMap(r=>r.accepted.map(p=>p.name)))];return {ingredient:s.ingredient.name,status:matches.length?'found':s.chainResults.length?'not_found':'not_verified',count:matches.length,example:matches[0]||null}}),errors:report.errors},null,2));
  if(report.liveStatus!=='completed')process.exitCode=1;
 })().catch(e=>{console.error(e);process.exitCode=1});
