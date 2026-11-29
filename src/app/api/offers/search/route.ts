@@ -65,6 +65,7 @@ import { getCitymarketFailureNotice, type CitymarketAvailabilityNotice } from ".
 import { NextResponse, after } from "next/server";
 import { queueMissingOfferImagesBestEffort } from "../../../components/ziiply/offerSearch/queueMissingOfferImages";
 import { enrichOfferImagesBestEffort } from "../../../components/ziiply/offerSearch/enrichOfferImages";
+import { classifyUnambiguousOfferForm } from "../../../components/ziiply/offerSearch/sharedProductCategory";
 import { enrichOfferCategoriesFromNeon } from "../../../components/ziiply/offerSearch/neonOfferCategory";
 import { resolveLidlGroceryCategories } from "../../../components/ziiply/offerSearch/lidlIndependentCategory";
 import { category as classifyCitymarketTitle, fetchKCitymarketOffers, getKCitymarketHtmlDebugV8, getKCitymarketNationalPhotoMatchAudit } from "../../../components/ziiply/offerSearch/providers/kCitymarketProvider";
@@ -964,7 +965,12 @@ export async function GET(request: Request) {
     // category enrichment or image lookup merely because their rows are cached.
     // Preserve every offer row; enrichment only adds metadata/image fields.
     const categoryEnrichedResults = await enrichOfferCategoriesFromNeon(results) as unknown as Record<string, unknown>[];
-    const imageEnrichedResults = await enrichOfferImagesBestEffort(categoryEnrichedResults);
+    const everydayResults = categoryEnrichedResults.flatMap(row => {
+      const category = classifyUnambiguousOfferForm(String(row.title || row.name || row.productName || ""));
+      if (category === "Koti & vapaa-aika" || (!category && row.category === "Koti & vapaa-aika")) return [];
+      return [category ? { ...row, category, mainCategory: category, categoryPath: category } : row];
+    });
+    const imageEnrichedResults = await enrichOfferImagesBestEffort(everydayResults);
     // Keep discount-only rows non-purchasable even if an enrichment stage
     // populates a price or drops the displayOnly marker.
     const displayOnlyById = new Map(

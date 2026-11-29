@@ -1,16 +1,16 @@
 // Product forms whose names can contain a misleading grocery word.
-const durableProduct = /smoothiekone|tehosekoitin|juomasekoitin|kahvinkeitin|vedenkeitin|leivänpaahdin|kananmunakeitin|monitoimileikkuri|ruokalämmitin|lämmitysalusta|keittiökone|keittiötarvikesetti|leikkiruoka|pöytägrilli|leipomosetti|pehmolelu|keräilyhahmo|avaimenperä/u;
+const durableProduct = /smoothiekone|tehosekoitin|juomasekoitin|kahvinkeitin|vedenkeitin|leivänpaahdin|kananmunakeitin|monitoimileikkuri|ruokalämmitin|lämmitysalusta|keittiökone|keittiötarvikesetti|leikkiruoka|pöytägrilli|leipomosetti|pehmolelu|keräilyhahmo|avaimenperä|jäätelökärry|makeiskoju|(?:^|\s)(?:kukkia|kukkakimpp\p{L}*|ruusukimpp\p{L}*|krysanteemikimpp\p{L}*)(?=\s|$)/u;
 
 const specificGroceryForms: Array<[RegExp, string]> = [
-  [/kalapuik|paneroidut? katkarav|(?:pakaste|pakastettu).*torttutaikina|torttutaikinalevy|perunakuvio/u, "Pakasteet"],
-  [/kuha(?:filee)?|kalafile|kalanuget|kala kasvisnuget|savukalasalaat|jäämerensalaat/u, "Kala"],
-  [/riisipuuro|kananugetit dipillä|munariisipasteij/u, "Valmisruoka"],
+  [/jäätelö|kalapuik|paneroidut? katkarav|(?:pakaste|pakastettu).*torttutaikina|torttutaikinalevy|perunakuvio/u, "Pakasteet"],
+  [/kuha(?:filee)?|katkarapu ?skagen|kalafile|kalanuget|kala kasvisnuget|savukalasalaat|jäämerensalaat/u, "Kala"],
+  [/salaattiateria|riisipuuro|kananugetit dipillä|munariisipasteij/u, "Valmisruoka"],
   [/piparkak|lebkuchen|maustekeks|täytetty maustesydän|irtomakeis|\baakkoset\b|nougat|krokanttipatuk/u, "Makeiset & keksit"],
   [/marenkikääretorttu|cronitsi|muffinssi|ministollen/u, "Leipomo"],
-  [/edam|mozzarella|cheddar|proteiinivanukas/u, "Maitotuotteet"],
-  [/minuuttifilee|minuuttisuikale|kanan fileepihvi|fileepihvi|lihasuikale|kassler|kannuswursti|kylmäsavupaisti|pororouhe|ankanrinta|\bpatee\b|maksapatee|\bleikkele\b/u, "Liha & makkarat"],
+  [/edam|mozzarella|cheddar|proteiini(?:vanukas|juoma)/u, "Maitotuotteet"],
+  [/fileejauheliha|minuuttifilee|minuuttisuikale|kanan fileepihvi|fileepihvi|lihasuikale|kassler|kannuswursti|kylmäsavupaisti|pororouhe|ankanrinta|\bpatee\b|maksapatee|\bleikkele\b/u, "Liha & makkarat"],
   [/(?:^|\s)(?:mango|sitruuna|päärynä|kirsikkatomaatti|pikkutomaatti)(?:\s+(?:irto|\d+\s*(?:g|kg)))?$/u, "Hevi"],
-  [/viipalekurkku|oliiviöljy|\boliivit\b/u, "Kuivatuotteet"],
+  [/(?:^|\s)taateli(?:t|a|ta)?(?=\s|$)|viipalekurkku|oliiviöljy|\boliivit\b/u, "Kuivatuotteet"],
   [/\b(?:vichy|sprite|coca cola|fanta|pils|olut)\b/u, "Juomat"],
   [/huuhteluaine|tahranpoistoaine/u, "Kodinhoito"],
   [/misellivesi/u, "Hygienia & kosmetiikka"],
@@ -25,7 +25,7 @@ const everydayOfferCategories = new Set([
 export function classifyUnambiguousOfferForm(title: string): string | null {
   const normalized = title.normalize("NFKC").toLocaleLowerCase("fi-FI")
     .replace(/[^\p{L}\p{N}]+/gu, " ").trim();
-  if (durableProduct.test(normalized)) return "Koti & vapaa-aika";
+  if (durableProduct.test(normalized) || /(?:^|\s)(?:amaryllis|hyasintti|joulutähti|orkidea)(?=\s|$)/u.test(normalized)) return "Koti & vapaa-aika";
   for (const [pattern, category] of specificGroceryForms) {
     if (pattern.test(normalized)) return category;
   }
