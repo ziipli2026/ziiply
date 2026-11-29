@@ -35,7 +35,7 @@ export default function AdminPage() {
   }
 
   const link="https://beta.ziiply.fi/beta/kirjaudu";
-  const message="Hei! Sinut on kutsuttu Ziiplyn beetatestaukseen. Avaa "+link+" ja pyydä kirjautumislinkki ilmoittautumisesi sähköpostiosoitteeseen ("+a.email+").";
+  const message="Hei! Sinut on kutsuttu Ziiplyn beetatestaukseen. Avaa "+link+" ja pyydä kirjautumislinkki ilmoittautumisesi sähköpostiosoitteeseen ("+a.email+").\n\ntuosta saa kirjautumislinkin(kertakäyttöinen) ja pääset pääsivulle, jossa on käyttöohjeet sekä desktop ja mobiili sekä itse softaan siirtyminen. yhdellä kertakäyttölinkillä voi kirjautua vain yhteen selaimeen, eli pitää pyytää toinen linkki, jos kahdessa eri vehkeessä(mobiili ja desktop) pyörittää sovellusta.\nJos tulee kysymyksiä tai tarvitset apuja aiheessa, niin kysy ihmeessä.";
   window.location.assign("https://wa.me/"+(a.whatsapp_phone?a.whatsapp_phone.replace(/\D/g,""):"")+"?text="+encodeURIComponent(message));
  }
  async function change(a:Applicant,status:string){
