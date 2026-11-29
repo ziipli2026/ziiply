@@ -42,15 +42,27 @@ test("Lidl parser offers are categorized without Neon, nested data matches", () 
     { title: "Tuntematon elintarvike", source: "lidl-fi-public", price: 1.99 },
   ];
   const actual = resolveLidlGroceryCategories(offers);
-  assert.equal(actual.length, 4);
-  assert.deepEqual(actual.map(row => row.category), ["Liha & makkarat", "Leipomo", "Hevi", ""]);
+  assert.equal(actual.length, 3);
+  assert.deepEqual(actual.map(row => row.category), ["Liha & makkarat", "Leipomo", "Hevi"]);
   assert.equal(actual[0].__sourceOfferSearchResult.category, "Liha & makkarat");
   assert.equal(actual[0].__sourceOfferSearchResult.categoryPath, "Liha & makkarat");
-  assert.equal(actual[4], undefined);
-  assert.equal(actual[3].categoryResolution, "unresolved");
 });
 test("Verified Neon EAN can supply a category when title is not identifiable", () => {
   const [item] = resolveLidlGroceryCategories([{ title: "Tuote X", neonCategoryMatch: "ean", neonDisplayCategory: "Juomat", price: 1.99 }]);
   assert.equal(item.category, "Juomat");
   assert.equal(item.categoryResolution, "verified-ean");
+});
+
+test("Lidl accepts confirmed everyday categories and excludes appliances and unknown offers", () => {
+  const groceries = [
+    ["Edamviipaleet", "Maitotuotteet"],
+    ["Kotimainen kirsikkatomaatti 250 g", "Hevi"],
+    ["Kartanon riisipuuro", "Valmisruoka"],
+    ["Favorina maustekeksit", "Makeiset & keksit"],
+    ["Isokari kuhafilee", "Kala"],
+    ["Paneroidut katkaravut", "Pakasteet"],
+  ];
+  const excluded = ["Smoothiekone", "Suklaa-aiheinen pehmolelu", "Uusi tuntematon tuote", "Puinen leipomosetti"];
+  const input = [...groceries.map(([title]) => ({title,price:2})), ...excluded.map(title => ({title,price:2,category:"Juomat"}))];
+  assert.deepEqual(resolveLidlGroceryCategories(input).map(({title,category}) => [title,category]), groceries);
 });
