@@ -659,6 +659,45 @@
         "kcm:spatial:15:piltti iso välipala annospussit yli 1,5 v. 150 g:5": "/citymarket-leaflets/de7e56a078792a3103d98a3cc01aca38e5df980b514683f2aafc406032af749e/images.svg#95b3ccd50264fd485867",
         "kcm:spatial:20:muru baby kaurapuurot 6 kk 100 g:3": "/citymarket-leaflets/de7e56a078792a3103d98a3cc01aca38e5df980b514683f2aafc406032af749e/images.svg#3951dee6bd47d15f1240"
       }
+    },
+    "https://kcm-tarjouslehdet.k-ruoka.fi/97irje5_tarjouslehti_49AV_KCM/index.html": {
+      "pdfSha256": "d61e2c2c826900db9e999cc2d3388dbfc3abbda5bf8fc5aecb5f3f1a565e52a1",
+      "pageCount": 20,
+      "offerCount": 40,
+      "images": {
+        "kcm:spatial:1:nopeat savusuikale 200 g, kinkkusuikale 150 g tai:1.17": "/citymarket-leaflets/d61e2c2c826900db9e999cc2d3388dbfc3abbda5bf8fc5aecb5f3f1a565e52a1/images.svg#f4373f7a4f4affa6bc95",
+        "kcm:spatial:1:kääreelliset konvehdit 250–320 g (12,50–16,00/kg):12": "/citymarket-leaflets/d61e2c2c826900db9e999cc2d3388dbfc3abbda5bf8fc5aecb5f3f1a565e52a1/images.svg#ec1cc69adfd7c8c41515",
+        "kcm:spatial:2:paprika 2 kpl/300 g:2.29": "/citymarket-leaflets/d61e2c2c826900db9e999cc2d3388dbfc3abbda5bf8fc5aecb5f3f1a565e52a1/images.svg#833e9451b88eab5758dd",
+        "kcm:spatial:2:parsakaali 500 g:0.99": "/citymarket-leaflets/d61e2c2c826900db9e999cc2d3388dbfc3abbda5bf8fc5aecb5f3f1a565e52a1/images.svg#8269bfdaab5c033147fb",
+        "kcm:spatial:3:pitkään kypsyneet koko- lihaleikkeleet 150–180 g tai joulukinkkusiivut 180 g (14,94–17,93/kg):2.69": "/citymarket-leaflets/d61e2c2c826900db9e999cc2d3388dbfc3abbda5bf8fc5aecb5f3f1a565e52a1/images.svg#be588609c5e4e360faf7",
+        "kcm:spatial:3:kreikkalaiset jogurtit 150 g:4": "/citymarket-leaflets/d61e2c2c826900db9e999cc2d3388dbfc3abbda5bf8fc5aecb5f3f1a565e52a1/images.svg#b259bb167c7251dde208",
+        "kcm:spatial:3:ab-jogurtit 150 g:3.5": "/citymarket-leaflets/d61e2c2c826900db9e999cc2d3388dbfc3abbda5bf8fc5aecb5f3f1a565e52a1/images.svg#f8852417f9c576f4f6d5",
+        "kcm:spatial:4:ruukut ja kulhot 300 g:6": "/citymarket-leaflets/d61e2c2c826900db9e999cc2d3388dbfc3abbda5bf8fc5aecb5f3f1a565e52a1/images.svg#e6a31c12355e4c17e70e",
+        "kcm:spatial:4:pizzat 280–300 g:7": "/citymarket-leaflets/d61e2c2c826900db9e999cc2d3388dbfc3abbda5bf8fc5aecb5f3f1a565e52a1/images.svg#30403ed8cfd9a813cec6",
+        "kcm:spatial:4:kananpojan filee- suikaleet 700–800 g tai paistisuikaleet 800 g:6.99": "/citymarket-leaflets/d61e2c2c826900db9e999cc2d3388dbfc3abbda5bf8fc5aecb5f3f1a565e52a1/images.svg#169b95f1fd3ebddcbc03",
+        "kcm:spatial:4:artesaani keitot 340 g:3.75": "/citymarket-leaflets/d61e2c2c826900db9e999cc2d3388dbfc3abbda5bf8fc5aecb5f3f1a565e52a1/images.svg#f5570b41cab9da694bdc",
+        "kcm:spatial:5:kiehu maitojuoma 1 l (1,99/l):1.99": "/citymarket-leaflets/d61e2c2c826900db9e999cc2d3388dbfc3abbda5bf8fc5aecb5f3f1a565e52a1/images.svg#6d9120f652e6404fed01",
+        "kcm:spatial:5:murea & nopea kypsät kanasuikaleet 180–200 g (13,75–15,28/kg):5.5": "/citymarket-leaflets/d61e2c2c826900db9e999cc2d3388dbfc3abbda5bf8fc5aecb5f3f1a565e52a1/images.svg#368bbbac70044013b26b",
+        "kcm:spatial:6:kuivalihat 40 g:3.89": "/citymarket-leaflets/d61e2c2c826900db9e999cc2d3388dbfc3abbda5bf8fc5aecb5f3f1a565e52a1/images.svg#371be78437fcd912c34c",
+        "kcm:spatial:6:perunalastut ja juustosnacksit 200–275 g (9,09–12,50/kg):5": "/citymarket-leaflets/d61e2c2c826900db9e999cc2d3388dbfc3abbda5bf8fc5aecb5f3f1a565e52a1/images.svg#ca4e46efc91b2c577ad4",
+        "kcm:spatial:6:maissilastut 160–170 g:4": "/citymarket-leaflets/d61e2c2c826900db9e999cc2d3388dbfc3abbda5bf8fc5aecb5f3f1a565e52a1/images.svg#1c27b15760b19a26bce3",
+        "kcm:spatial:7:urheilujuomat 0,70 l/pl:5": "/citymarket-leaflets/d61e2c2c826900db9e999cc2d3388dbfc3abbda5bf8fc5aecb5f3f1a565e52a1/images.svg#2a7c8a621a8856471ce5",
+        "kcm:spatial:7:vitamiinivedet 1,5 l/pl:1.46": "/citymarket-leaflets/d61e2c2c826900db9e999cc2d3388dbfc3abbda5bf8fc5aecb5f3f1a565e52a1/images.svg#bc6acfe477030b8beb55",
+        "kcm:spatial:7:virvoitusjuomat 0,33 l/tlk:5": "/citymarket-leaflets/d61e2c2c826900db9e999cc2d3388dbfc3abbda5bf8fc5aecb5f3f1a565e52a1/images.svg#a04f24a318f3fa17d6c5",
+        "kcm:spatial:7:energiajuomat 0,355 l/tlk:2.1": "/citymarket-leaflets/d61e2c2c826900db9e999cc2d3388dbfc3abbda5bf8fc5aecb5f3f1a565e52a1/images.svg#5fa5a4ce94838fa6403b",
+        "kcm:spatial:7:2 vichyt 0,33 l/pl:0.44": "/citymarket-leaflets/d61e2c2c826900db9e999cc2d3388dbfc3abbda5bf8fc5aecb5f3f1a565e52a1/images.svg#8fd39421ec75b2233d60",
+        "kcm:spatial:8:shampoot ja hoitoaineet 250 ml:4.9": "/citymarket-leaflets/d61e2c2c826900db9e999cc2d3388dbfc3abbda5bf8fc5aecb5f3f1a565e52a1/images.svg#3f8163bdaf4de0211846",
+        "kcm:spatial:9:nivea ja nivea men black&white antiperspirantit 50–150 ml nivea och nivea men black&white antiperspiranter:percent:20": "/citymarket-leaflets/d61e2c2c826900db9e999cc2d3388dbfc3abbda5bf8fc5aecb5f3f1a565e52a1/images.svg#38b82a92e14dffcf7582",
+        "kcm:spatial:9:scandy ja nobe kasvojen- ja vartalonhoitotuotteet scandy och nobe produkter för ansikts- och kroppsvård:percent:20": "/citymarket-leaflets/d61e2c2c826900db9e999cc2d3388dbfc3abbda5bf8fc5aecb5f3f1a565e52a1/images.svg#165fb0a6114c43abc4e3",
+        "kcm:spatial:9:whiteon valkaisevat hammastahnat 75 ml whiteon tandkrämer för vitare tänder:percent:20": "/citymarket-leaflets/d61e2c2c826900db9e999cc2d3388dbfc3abbda5bf8fc5aecb5f3f1a565e52a1/images.svg#ca641d7a4cfca5e286e4",
+        "kcm:spatial:9:colgate valkaisevat tuotteet:percent:30": "/citymarket-leaflets/d61e2c2c826900db9e999cc2d3388dbfc3abbda5bf8fc5aecb5f3f1a565e52a1/images.svg#b751c53234d6babdf199",
+        "kcm:spatial:10:taika tuotteet:percent:20": "/citymarket-leaflets/d61e2c2c826900db9e999cc2d3388dbfc3abbda5bf8fc5aecb5f3f1a565e52a1/images.svg#c029866b9370d7ae44d0",
+        "kcm:spatial:10:lavera tuotteet:percent:20": "/citymarket-leaflets/d61e2c2c826900db9e999cc2d3388dbfc3abbda5bf8fc5aecb5f3f1a565e52a1/images.svg#4b3dad319a0fa79d78de",
+        "kcm:spatial:10:murumuru tuotteet:percent:20": "/citymarket-leaflets/d61e2c2c826900db9e999cc2d3388dbfc3abbda5bf8fc5aecb5f3f1a565e52a1/images.svg#b5999f4db3f88ee1dde8",
+        "kcm:spatial:11:fairy käsitiskisuihke 3in1 500 ml lemon:percent:15": "/citymarket-leaflets/d61e2c2c826900db9e999cc2d3388dbfc3abbda5bf8fc5aecb5f3f1a565e52a1/images.svg#f5b968e6ba18323c4bde",
+        "kcm:spatial:11:wc-puhdistusaineet ja wc-geelit 750 ml sekä hankausnesteet 500 ml 4,21/l toalettrengöringsmedel och toalet-tgelsamtskurmedel:4": "/citymarket-leaflets/d61e2c2c826900db9e999cc2d3388dbfc3abbda5bf8fc5aecb5f3f1a565e52a1/images.svg#0d99fea62cc909a97a48",
+        "kcm:spatial:12:tuoksutikut 60 ml:4.49": "/citymarket-leaflets/d61e2c2c826900db9e999cc2d3388dbfc3abbda5bf8fc5aecb5f3f1a565e52a1/images.svg#8bf5f49973bd573ac9e3"
+      }
     }
   }
 }
