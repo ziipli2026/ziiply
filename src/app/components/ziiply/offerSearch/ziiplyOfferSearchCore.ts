@@ -1,5 +1,5 @@
 import { classifyTokmanniOfferCategory, isTokmanniSeasoningCategory } from "./tokmanniOfferCategory";
-import { classifySharedProductCategory } from "./sharedProductCategory";
+import { classifySharedProductCategory, classifyUnambiguousOfferForm } from "./sharedProductCategory";
 import { citymarketFailureNotice, type CitymarketAvailabilityNotice } from "./citymarketAvailability";
 import { fetchZiiplyRecoverableOfferSearch } from "../ziiplyRecoverableOfferFetch";
 // ============================================================================
@@ -392,6 +392,10 @@ export function getResolvedGostaCategoryV166(item: ZiiplyGostaOfferLike) {
   // branch. Otherwise a stale top-level category such as "Muut" wins before
   // the authoritative nested provider category can be read.
   const sourceItem = (anyItem?.__sourceOfferSearchResult || anyItem) as any;
+  const productTitle = String(sourceItem?.title || sourceItem?.name || sourceItem?.productName ||
+    anyItem?.title || anyItem?.name || anyItem?.productName || "");
+  const productForm = classifyUnambiguousOfferForm(productTitle);
+  if (productForm) return productForm;
   // Resolve Lidl through the chain-independent product taxonomy BEFORE any
   // cached/provider category can override product identity.
   const lidlSource = normalizeGostaCoreText(sourceItem?.source || anyItem?.source || "");
@@ -407,9 +411,7 @@ export function getResolvedGostaCategoryV166(item: ZiiplyGostaOfferLike) {
     lidlSource.startsWith("lidl-") ||
     /(?:^| )lidl(?: |$)/.test(lidlIdentity);
   if (isLidl) {
-    const title = String(sourceItem?.title || sourceItem?.name || sourceItem?.productName ||
-      anyItem?.title || anyItem?.name || anyItem?.productName || "");
-    const sharedCategory = classifySharedProductCategory(title);
+    const sharedCategory = classifySharedProductCategory(productTitle);
     if (sharedCategory) return sharedCategory;
     const providerCategory = String(sourceItem?.category || "").trim();
     if (providerCategory && providerCategory !== "Muut") return providerCategory;
@@ -884,7 +886,9 @@ function preparedGostaAllV803(context: ZiiplyGostaOfferSearchContextV152 | undef
   const key = buildOfferSearchContextKeyV152(context) || "global";
   const existing = gostaPreparedAllV803.get(key);
   if (existing?.source === source) return existing.results;
-  const results = dedupeZiiplyGostaOfferResultsV146(source);
+  const results = dedupeZiiplyGostaOfferResultsV146(source.filter(item =>
+    classifySharedProductCategory(getOfferProductTitleV113(item)) !== "Koti & vapaa-aika",
+  ));
   if (isKCitymarketContextV179(context)) {
     const audit = lastZiiplyKruokaDebugV174 as any;
     if (audit) audit.kOfferPreparedTabAuditV1 = {

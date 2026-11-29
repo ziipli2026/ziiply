@@ -1,7 +1,43 @@
+// Product forms whose names can contain a misleading grocery word.
+const durableProduct = /smoothiekone|tehosekoitin|juomasekoitin|kahvinkeitin|vedenkeitin|leivänpaahdin|kananmunakeitin|monitoimileikkuri|ruokalämmitin|lämmitysalusta|keittiökone|keittiötarvikesetti|leikkiruoka|pöytägrilli|leipomosetti|pehmolelu|keräilyhahmo|avaimenperä/u;
+
+const specificGroceryForms: Array<[RegExp, string]> = [
+  [/kalapuik|paneroidut? katkarav|(?:pakaste|pakastettu).*torttutaikina|torttutaikinalevy|perunakuvio/u, "Pakasteet"],
+  [/kuha(?:filee)?|kalafile|kalanuget|kala kasvisnuget|savukalasalaat|jäämerensalaat/u, "Kala"],
+  [/riisipuuro|kananugetit dipillä|munariisipasteij/u, "Valmisruoka"],
+  [/piparkak|lebkuchen|maustekeks|täytetty maustesydän|irtomakeis|\baakkoset\b|nougat|krokanttipatuk/u, "Makeiset & keksit"],
+  [/marenkikääretorttu|cronitsi|muffinssi|ministollen/u, "Leipomo"],
+  [/edam|mozzarella|cheddar|proteiinivanukas/u, "Maitotuotteet"],
+  [/minuuttifilee|minuuttisuikale|kanan fileepihvi|fileepihvi|lihasuikale|kassler|kannuswursti|kylmäsavupaisti|pororouhe|ankanrinta|\bpatee\b|maksapatee|\bleikkele\b/u, "Liha & makkarat"],
+  [/(?:^|\s)(?:mango|sitruuna|päärynä|kirsikkatomaatti|pikkutomaatti)(?:\s+(?:irto|\d+\s*(?:g|kg)))?$/u, "Hevi"],
+  [/viipalekurkku|oliiviöljy|\boliivit\b/u, "Kuivatuotteet"],
+  [/\b(?:vichy|sprite|coca cola|fanta|pils|olut)\b/u, "Juomat"],
+  [/huuhteluaine|tahranpoistoaine/u, "Kodinhoito"],
+  [/misellivesi/u, "Hygienia & kosmetiikka"],
+];
+
+const everydayOfferCategories = new Set([
+  "Hevi", "Kala", "Liha & makkarat", "Maitotuotteet", "Leipomo",
+  "Kuivatuotteet", "Makeiset & keksit", "Juomat", "Pakasteet", "Valmisruoka",
+  "Lastenruoat", "Hygienia & kosmetiikka", "Kodinhoito", "Kahvi & tee", "Vitamiinit & ravinteet",
+]);
+
+export function classifyUnambiguousOfferForm(title: string): string | null {
+  const normalized = title.normalize("NFKC").toLocaleLowerCase("fi-FI")
+    .replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+  if (durableProduct.test(normalized)) return "Koti & vapaa-aika";
+  for (const [pattern, category] of specificGroceryForms) {
+    if (pattern.test(normalized)) return category;
+  }
+  return null;
+}
+
 // Chain-independent classification of product FORM, not ingredients or landing URLs.
 // Ordered rules prevent e.g. cheese cake, meatballs and oat bread being classified
 // from the incidental words cheese, milk or oat.
 export function classifySharedProductCategory(value: unknown): string | null {
+  const exactForm = classifyUnambiguousOfferForm(String(value ?? ""));
+  if (exactForm) return exactForm;
   const s = String(value ?? "").normalize("NFKC").toLocaleLowerCase("fi-FI").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
   if (!s) return null;
   // Product audience and non-food purpose outrank incidental food words.
@@ -91,5 +127,5 @@ export function classifySharedProductCategory(value: unknown): string | null {
 }
 
 export function isEverydayOfferCategory(category: string): boolean {
-  return category !== "Muut" && category !== "Koti & vapaa-aika" && category !== "Lemmikit";
+  return everydayOfferCategories.has(category);
 }
