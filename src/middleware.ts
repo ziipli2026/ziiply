@@ -16,6 +16,7 @@ function publicPath(pathname: string): boolean {
     pathname === "/beta/kirjaudu" ||
     pathname.startsWith("/beta/kirjaudu/") ||
     pathname === "/beta/ilmoittaudu" ||
+    pathname === "/beta/tietosuoja" ||
     pathname === "/beta/hallinta" ||
     pathname.startsWith("/beta/hallinta/") ||
     (
