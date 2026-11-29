@@ -17,6 +17,17 @@ mod._compile(compiled, file);
 const classify = mod.exports.classifySharedProductCategory;
 for (const [title, category] of [
   ["Kivikylän lihapyörykät 350 g", "Liha & makkarat"],
+  ["Naapurin Maalaiskanan fileejauheliha 350 g", "Liha & makkarat"],
+  ["Helsingin katkarapuskagen 400 g", "Kala"],
+  ["Green Dates taatelit 90 g", "Kuivatuotteet"],
+  ["Juustoportti Hyvin proteiinijuoma kaakao 250 ml 8-pack", "Maitotuotteet"],
+  ["Oreo keksijäätelöt, Daim tuutti ja Marabou mini puikot", "Pakasteet"],
+  ["Pirkka salaattiateriat 200–300 g", "Valmisruoka"],
+  ["Pirkka kukkia ota 3 maksa 2", "Koti & vapaa-aika"],
+  ["Sesongin ruusukimppu 18 kpl", "Koti & vapaa-aika"],
+  ["Pirkka krysanteemikimppu, Alankomaat", "Koti & vapaa-aika"],
+  ["Amaryllis 1-vanainen", "Koti & vapaa-aika"],
+  ["Pirkka porkkana", "Hevi"],
   ["Pistaasijuustokakku", "Leipomo"],
   ["Rahkapulla", "Leipomo"],
   ["Parsakaali", "Hevi"],
