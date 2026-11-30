@@ -176,7 +176,7 @@ function desktopSearchNameDecision(query: string, product: Row) {
     ['seafood', /sinisimpuk|katkarapu|oster/],
     ['snacks', /(?:^| )bites(?: |$)|maissilastu|chips|snacks|snack|sipsi|naksu|puffs|perunalastu|juusto rinkula/],
     ['sauce', /majoneesi|mayonnaise|kastik|sauce|dressing|dippi|dipmix|(?:^| )dipit(?: |$)|pesto|ketsuppi|ketchup/],
-    ['bread', /(?:^| )[a-z]*leipa(?: |$)|(?:^| )leivat(?: |$)|sampyla|rieska|limppu/],
+    ['bread', /(?:^| )(?:[a-z]*ruispala(?:t|leipa)?|ruisleipapalat?)(?: |$)|(?:^| )[a-z]*leipa(?: |$)|(?:^| )leivat(?: |$)|sampyla|rieska|limppu/],
     ['sour_cream', /creme fraiche|ranskankerma|smetana/],
     ['pasta', /pasta|nuudeli|tagliatelle|lasagne|tortell|spaget|makaron/],
     ['juice', /mehu|smoothie/],
