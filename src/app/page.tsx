@@ -694,7 +694,7 @@
 // viimeisintä toimivaa lämpötilaa muistista. Tämä ei muuta kauppavalintaa eikä foundStores-listaa.
 
 "use client";
-import { comparisonAlternativeQueries, comparisonBrand, comparisonTypeCompatible, isComparisonOwnBrand, sameComparisonBrand } from "./components/ziiply/comparisonBrand";
+import { comparisonAlternativeQueries, comparisonBrand, comparisonCounterpartName, isForeignComparisonBrand, comparisonTypeCompatible, isComparisonOwnBrand, sameComparisonBrand } from "./components/ziiply/comparisonBrand";
 import { registerZiiplyRecoverableRequest } from "./components/ziiplyRequestRecovery";
 import { beginSearchTelemetry, cancelSearchTelemetry, finishSearchTelemetry, recordSearchProductAddedToCart, recordSearchResultsDismissed } from "./components/ziiply/search/searchTelemetry";
 import ZiiplyArrivalNotice, { useZiiplyArrivalNotice } from "./components/ziiply/location/ZiiplyArrivalNotice";
@@ -13167,15 +13167,20 @@ function stopOwnLocationV306(message = "GPS pois päältä") {
         const products = await fetchKProducts(term, storeId);
         traceCompareV824("K-HAKUTULOS", { term, storeId, count: products.length, candidates: products.slice(0, 30).map(p => ({ name: p.name, ean: p.ean, price: p.price })) });
         if (comparisonTraceV801) { comparisonRawCountsV801.current.kCalls++; comparisonRawCountsV801.current.k += products.length; }
-        return products;
+        return products.filter(product => !isForeignComparisonBrand("k", product.name, product.brandName));
       } catch (error) {
         traceCompareV824("K-HAKUVIRHE", { term, storeId, error: String(error) });
         if (comparisonTraceV801) { comparisonRawCountsV801.current.kCalls++; comparisonRawCountsV801.current.errors++; }
         throw error;
       }
     };
-    const normalizedEan = normalizeEan(ean);
-    const searchTerms = getKSearchTerms(query).filter(Boolean);
+    const foreignBrand = isForeignComparisonBrand("k", query);
+    const normalizedEan = foreignBrand ? "" : normalizeEan(ean);
+    query = comparisonCounterpartName(query, "k");
+    const searchTerms = [...new Set([
+      ...(foreignBrand ? comparisonAlternativeQueries(query, "", "k", "cheapest") : []),
+      ...getKSearchTerms(query),
+    ])].filter(Boolean);
     traceCompareV824("K-HAKU ALKAA", { query, ean: normalizedEan, storeId, searchTerms });
     const identityTerms = Array.from(
       new Set([
@@ -13245,7 +13250,7 @@ function stopOwnLocationV306(message = "GPS pois päältä") {
       // Bump comparison cache schema whenever matching semantics change.
       // Otherwise an old localStorage snapshot can keep serving a previously
       // selected wrong equivalent even after the matcher has been fixed.
-      schema: 20,
+      schema: 21,
       items: nextCart.map((item) => [item.id, item.name, item.product?.name, item.ean, item.product?.ean, item.quantity, item.chain, item.storeName, item.source, (item as CartItem & {recipeIngredient?:RecipeIngredient}).recipeIngredient]),
       stores:
         storeCompareScope === "within_chain"
@@ -13484,8 +13489,11 @@ function stopOwnLocationV306(message = "GPS pois päältä") {
           s = { product: item.product, price: item.price, quantity: 1, matchType: "ean", cartItemId: item.id };
         } else {
           try {
+            const foreignBrand = isForeignComparisonBrand("s", comparisonSourceName, item.product?.brandName);
+            const targetName = comparisonCounterpartName(comparisonSourceName, "s", item.product?.brandName);
             const sTerms = Array.from(new Set([
-              comparisonSourceEan,
+              ...(foreignBrand ? comparisonAlternativeQueries(targetName, "", "s", "cheapest") : [comparisonSourceEan]),
+              targetName,
               comparisonSourceName,
               comparisonSourceName.replace(/^(?:pirkka|k-menu|coop|xtra|kotimaista|rainbow)\s+/i,""),
               ...getNormalSearchQueries(comparisonSourceName).slice(0, 6),
@@ -13493,14 +13501,14 @@ function stopOwnLocationV306(message = "GPS pois päältä") {
             const sBatches = await Promise.all(
               sTerms.map((term) => fetchSForMatchV801(term, activeStores.sStoreId).catch(() => [] as Product[])),
             );
-            const sCandidates = sBatches.flat();
+            const sCandidates = sBatches.flat().filter(candidate => !isForeignComparisonBrand("s", candidate.name, candidate.brandName));
             traceCompareV824("S-EHDOKKAAT", { sourceName: comparisonSourceName, ean: comparisonSourceEan, storeId: activeStores.sStoreId, queries: sTerms, counts: sBatches.map((batch,index)=>({query:sTerms[index],count:batch.length})), candidates: sCandidates.slice(0,30).map(candidate=>({name:candidate.name,ean:candidate.ean,price:getProductPrice(candidate),compatible:isComparisonAttributeCompatible(comparisonSourceName,candidate.name)})) });
-            const exactS = comparisonSourceEan
+            const exactS = !foreignBrand && comparisonSourceEan
               ? sCandidates.find((candidate) =>
                   normalizeEan(candidate.ean) === comparisonSourceEan && getProductPrice(candidate) > 0)
               : undefined;
             const best = exactS || (sourceFamilyKnownV823
-              ? pickBestSProduct(sCandidates.filter(candidate=>getProductPrice(candidate)>0&&isComparisonAttributeCompatible(comparisonSourceName,candidate.name)), comparisonSourceName, comparisonSourceEan)
+              ? pickBestSProduct(sCandidates.filter(candidate=>getProductPrice(candidate)>0&&isComparisonAttributeCompatible(comparisonSourceName,candidate.name)), targetName, foreignBrand ? "" : comparisonSourceEan)
               : undefined);
             traceCompareV824("S-VALINTA", {sourceName:comparisonSourceName,selected:best?{name:best.name,ean:best.ean,price:getProductPrice(best)}:null,reason:best?"priced-compatible-match":sourceFamilyKnownV823?"no-priced-compatible-match":"unknown-product-family"});
             if (best) s = { product: best, price: getProductPrice(best), quantity: 1, matchType: normalizeEan(best.ean) === comparisonSourceEan && comparisonSourceEan ? "ean" : "name", cartItemId: item.id };
@@ -19866,6 +19874,7 @@ function stopOwnLocationV306(message = "GPS pois päältä") {
       ...getAlternativeSearchTerms(searchName, chain),
     ])].slice(0, 8);
     const modeAllows = (product: { name: string; brandName?: string | null }, chain: "s" | "k") => {
+      if (isForeignComparisonBrand(chain, product.name, product.brandName)) return false;
       if (matchQualityMode === "own_brands") return isComparisonOwnBrand(chain, product.name, product.brandName);
       if (matchQualityMode === "keep_brands") {
         return sameComparisonBrand(selectedBrand, comparisonBrand(product.name, product.brandName));
@@ -19875,12 +19884,19 @@ function stopOwnLocationV306(message = "GPS pois päältä") {
     const score = (product: { name: string }) => scoreNameMatch(sourceName, product.name)
       + (matchQualityMode === "own_brands" || matchQualityMode === "keep_brands" ? 0
         : scoreQualityMode(sourceName, product.name, matchQualityMode));
+    const targetChain = storeCompareScope === "within_chain" && withinChain
+      ? (withinChain === "S" ? "s" : "k")
+      : chainKey;
     let alternatives: Product[] = [];
 
-    if (chainKey === "s") {
+    if (targetChain === "s") {
       const sTerms = alternativeTerms("s");
+      const alternativeSStoreId = storeCompareScope === "within_chain"
+        ? (chainKey === "s" ? activeArea.sStoreId : activeArea.sLocalStoreId)
+        : activeStores.sStoreId;
+      if (!alternativeSStoreId) return [];
       const allSItems = (await Promise.all(
-        sTerms.map(term => fetchSProducts(term, activeStores.sStoreId)),
+        sTerms.map(term => fetchSProducts(term, alternativeSStoreId)),
       )).flat();
 
       const uniqueSItems = Array.from(
@@ -19919,7 +19935,7 @@ function stopOwnLocationV306(message = "GPS pois päältä") {
         .slice(0, 12);
     }
 
-    if (chainKey === "k") {
+    if (targetChain === "k") {
       const kTerms = alternativeTerms("k");
       // Vaihtoehdot pitää hakea juuri sen vertailukortin kaupasta.
       // Ketjun sisällä activeStores.kStoreId voi osoittaa toiseen K-kauppaan
@@ -19938,7 +19954,10 @@ function stopOwnLocationV306(message = "GPS pois päältä") {
                 normalize(store.name || "") === matchStoreName,
             )
         : undefined;
-      const alternativeKStoreId = matchKStore?.id || activeStores.kStoreId;
+      const alternativeKStoreId = storeCompareScope === "within_chain"
+        ? (chainKey === "s" ? activeArea.kStoreId : activeArea.kLocalStoreId)
+        : matchKStore?.id || activeStores.kStoreId;
+      if (!alternativeKStoreId) return [];
 
       const allKItems = (await Promise.all(
         kTerms.map(term => fetchKProducts(term, alternativeKStoreId)),
@@ -24766,7 +24785,7 @@ function stopOwnLocationV306(message = "GPS pois päältä") {
               const safeMode = (mode === "same_brand" ? "keep_brands" : mode) as QualityMode;
               const safeMatch = match as Match;
 
-              if (safeMode === "cheapest") {
+              if (safeMode === "cheapest" && !(match as any)?.isMissingComparisonItem) {
                 setMatchQualityMode(safeMatch, safeMode, undefined, chainKey as ChainResult["key"]);
               }
 
@@ -24793,7 +24812,7 @@ function stopOwnLocationV306(message = "GPS pois päältä") {
                   );
                 }
 
-                if (safeMode !== "cheapest") {
+                if (safeMode !== "cheapest" || (match as any)?.isMissingComparisonItem) {
                   // Apply the same final product compatibility gate as cheapest mode.
                   return alternatives.filter((candidate) =>
                     getProductPrice(candidate) > 0 &&
@@ -24812,7 +24831,7 @@ function stopOwnLocationV306(message = "GPS pois päältä") {
                   ? storeId
                   : ((match as any)?.chainKey === "k" ? "k" : "s");
               const selectedMode = String((alternative as any)?.comparisonSelectionMode || "");
-              if (selectedMode === "own_brands" || selectedMode === "same_brand") {
+              if (selectedMode === "own_brands" || selectedMode === "same_brand" || selectedMode === "same_quality" || selectedMode === "cheapest") {
                 const storedMode = selectedMode === "same_brand" ? "keep_brands" : selectedMode;
                 setMatchQualityMode(
                   match as Match,

@@ -416,6 +416,10 @@ export default function ZiiplyMobileCompareCardresponsive({
                   }),
                   ...(items || []).filter((item: any) => !matchedIds.has(String(item?.id || ""))).map((item: any) => ({
                     ...item,
+                    cartItemId: item.id,
+                    cartItem: item,
+                    product: item.product ?? item,
+                    price: 0,
                     isMissingComparisonItem: true,
                   })),
                 ];
