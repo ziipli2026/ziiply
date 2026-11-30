@@ -27,6 +27,8 @@ const forms: Record<string, string> = {
 };
 const canonical = (word: string) => forms[word] || word;
 const alternatives: Record<string, string[]> = {
+  ruispala:['ruispala','ruispalat'],
+  ruisleipapala:['ruisleipapala','ruisleipapalat'],
   kotimainen:['kotimainen','kotimaiset'],
   leikkuu:['leikkuu','leikattu'],
   tomaattia:['tomaattia','tomattia'], mozzarellaa:['mozzarellaa','mozarellaa'],
