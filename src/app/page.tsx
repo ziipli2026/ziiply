@@ -12380,7 +12380,7 @@ function stopOwnLocationV306(message = "GPS pois päältä") {
     }, 3600);
   }
 
-  async function searchNormalPrices(termOverride?: string, forceEan = false, recipeContext?:MobileRecipeContext) {
+  async function searchNormalPrices(termOverride?: string, forceEan = false, recipeContext?:MobileRecipeContext, forceCartMode = false) {
     if (blockLidlOnlyNormalSearchV782()) return;
     const recipeIngredient=recipeContext?.ingredient;
     if(!recipeContext&&mobileRecipeContextRef.current){
@@ -12397,7 +12397,7 @@ function stopOwnLocationV306(message = "GPS pois päältä") {
     const recipeAllows=(product:Product)=>!recipeIngredient||recipeProductCompatible(recipeIngredient.name,product,recipeIngredient);
     // Keep the current list mounted while the next ingredient loads. Its buttons are disabled until the response is ready.
     const forceVoiceJustiinaCartSearch = voiceForceJustiinaCartSearchRefV461.current;
-    const effectiveSearchCompareMode = forceVoiceJustiinaCartSearch ? "cart" : searchCompareMode;
+    const effectiveSearchCompareMode = forceVoiceJustiinaCartSearch || forceCartMode ? "cart" : searchCompareMode;
 
     // V160: jos Gösta on näkyvissä/sticky-tilassa, mikään taustapäivitys,
     // kauppapäivitys tai vanha ajastettu haku ei saa käynnistää normaalia
@@ -19252,9 +19252,9 @@ function stopOwnLocationV306(message = "GPS pois päältä") {
     });
 
     setSearchCompareMode("cart");
-    // V538: älä sulje Hae-paneelia Justiina-haussa; tyhjällä haulla näytetään vain ohjepalkin ei-löytynyt.
+    // React applies the mode change after this handler returns.
     setSearchPanelOpen(true);
-    void searchNormalPrices();
+    void searchNormalPrices(undefined, false, undefined, true);
     // Ei scrollata mobiilissa tyhjään/puuttuvaan valintakorttiin.
     if (typeof window !== "undefined" && window.innerWidth >= 768) {
       scrollToNormalResults();
@@ -22680,7 +22680,7 @@ function stopOwnLocationV306(message = "GPS pois päältä") {
                 <ZiiplySearchCard
                   className="z-20"
                   value={input}
-                  onChange={setSearchInputForMode}
+                  onChange={setInput}
                   mode={searchCompareMode}
                   onModeChange={setSearchCompareMode}
                   onAddFromNotebook={() => void pasteFromClipboardToSearch()}
