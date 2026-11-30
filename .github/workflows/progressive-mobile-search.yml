@@ -81,20 +81,24 @@ jobs:
                   await firstCard.waitFor();
                   assert.ok(kRequests>0);
                   assert.equal(await secondCard.count(),0);
+                  const addButton=firstCard.getByRole('button',{name:/Lisää koriin:/});
+                  assert.equal(await addButton.isDisabled(),true);
                   if(action==='close') await close.click();
-                  if(action==='cart'){
-                    await firstCard.getByRole('button',{name:/Lisää koriin:/}).click();
-                    await page.waitForFunction(ean=>{
-                      const cart=JSON.parse(localStorage.getItem('ziiply-cart-v1')||'{}');
-                      return cart.items?.some(x=>String(x.ean??x.product?.ean)===ean);
-                    },first.ean);
-                  }
-                  if(action!=='final') await close.waitFor({state:'hidden'});
+                  if(action==='close') await close.waitFor({state:'hidden'});
                   release();
-                  if(action==='final'){
+                  if(action!=='close'){
                     await secondCard.waitFor();
                     await initial.waitFor({state:'hidden'});
                     assert.ok(await firstCard.isVisible());
+                    await addButton.waitFor();
+                    assert.equal(await addButton.isEnabled(),true);
+                    if(action==='cart'){
+                      await firstCard.getByRole('button',{name:/Lisää koriin:/}).click();
+                      await page.waitForFunction(ean=>{
+                        const cart=JSON.parse(localStorage.getItem('ziiply-cart-v1')||'{}');
+                        return cart.items?.some(x=>String(x.ean??x.product?.ean)===ean);
+                      },first.ean);
+                    }
                   }else{
                     await page.getByRole('button',{name:/Avaa löytöluettelo/}).filter({visible:true}).waitFor({timeout:15000});
                     assert.equal(await close.isVisible(),false);
