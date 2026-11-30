@@ -1615,6 +1615,7 @@ export default function DesktopPreviewPage() {
   const [justiinaDelay, setJustiinaDelay] = useState<0|1|2>(2);
   const [justiinaLoading, setJustiinaLoading] = useState(false);
   const [justiinaResults, setJustiinaResults] = useState<any[]>([]);
+  const desktopListSearchCache = useRef(new Map<string, { rows: any[]; savedAt: number }>());
   const [justiinaResultsOpen, setJustiinaResultsOpen] = useState(false);
   const [desktopListPrompt, setDesktopListPrompt] = useState(false);
   const [desktopListPending, setDesktopListPending] = useState(false);
@@ -1739,8 +1740,12 @@ export default function DesktopPreviewPage() {
     // Tap water belongs in the recipe, not in the grocery product search queue.
     const searchableRecipeItems=recipeItems?.filter(item=>!/^\s*(?:vesi|vettä|veden|hanavesi|hanavettä|hanaveden)\s*$/i.test(item.name.trim()) && !/^\s*(?:vesi|vettä|veden|hanavesi|hanavettä|hanaveden)\s*$/i.test(item.searchTerm||"")) ?? recipeItems;
     const terms = searchableRecipeItems?.length ? searchableRecipeItems.map(item=>item.searchTerm||recipeProductSearchTerm(item.name)||item.name) : typedTerms ?? parseMobileVoiceList(transcript);
-    const catalogReady = typedTerms ? Promise.all(terms.map(term =>
-      fetchNormalSearchCatalog(desktopSearchQuery(term), AbortSignal.timeout(5000)))) : undefined;
+    let catalogReady: Promise<Awaited<ReturnType<typeof fetchNormalSearchCatalog>>[]> | undefined;
+    const lookupCatalog = (index: number) => {
+      catalogReady ??= Promise.all(terms.map(term =>
+        fetchNormalSearchCatalog(desktopSearchQuery(term), AbortSignal.timeout(5000))));
+      return catalogReady.then(rows => rows[index]);
+    };
     setDesktopSearchMode(recipeItems?.length?"recipe":terms.length>1?"voice-list":"normal");
     recipeSearchStepRef.current=-1;
     recipeSearchItemsRef.current=Array.isArray(searchableRecipeItems)&&searchableRecipeItems.length===terms.length?searchableRecipeItems:[];
@@ -1756,8 +1761,8 @@ export default function DesktopPreviewPage() {
       recipeSearchStepRef.current=index;
       appendDesktopRecipeDebug("ingredient_step",{runId,index,term:terms[index],ingredient:searchableRecipeItems?.[index]||null});
       setJustiinaActiveTerm(terms[index]);
-      const found = catalogReady
-        ? await runDesktopNormalSearch(terms[index], undefined, catalogReady.then(rows => rows[index]))
+      const found = typedTerms
+        ? await runDesktopNormalSearch(terms[index], undefined, () => lookupCatalog(index))
         : await runDesktopJustiinaSearch(terms[index], runId);
       if (runId !== desktopVoiceRunRef.current) return;
       if(recipeItems?.length&&!found){missingRecipeTerms.push(terms[index]);if(searchableRecipeItems?.[index])missingRecipeItems.push(searchableRecipeItems[index]);}
@@ -2615,7 +2620,7 @@ export default function DesktopPreviewPage() {
     await runDesktopNormalSearch(query);
   }
 
-  async function runDesktopNormalSearch(raw=justiinaQuery, diagnostic?: { observe: SearchDebugObserver; signal: AbortSignal }, catalogLookup?: ReturnType<typeof fetchNormalSearchCatalog>) {
+  async function runDesktopNormalSearch(raw=justiinaQuery, diagnostic?: { observe: SearchDebugObserver; signal: AbortSignal }, lookupCatalog?: () => ReturnType<typeof fetchNormalSearchCatalog>) {
     const generation=desktopVoiceRunRef.current;
     const started=performance.now();
     const report:SearchDebugObserver=(stage,data={})=>diagnostic?.observe(stage,{elapsedMs:Math.round(performance.now()-started),...data});
@@ -2641,6 +2646,21 @@ export default function DesktopPreviewPage() {
     }
     const independent = selected.filter(store => ["lidl", "spar"].includes(storeKind(store)));
     if(!s&&!k&&!independent.length){report("validation_error",{error:"Valitse ensin kauppa."});if(!diagnostic)setJustiinaMessage("Valitse ensin kauppa.");return false;}
+    const cacheKey = lookupCatalog && !diagnostic
+      ? JSON.stringify([query, betweenMode, selected.map(store =>
+          JSON.stringify([storeKind(store), store.id, store.externalId, store.name, store.city, store.address])).sort()])
+      : undefined;
+    const cache = desktopListSearchCache.current;
+    const cached = cacheKey ? cache.get(cacheKey) : undefined;
+    if (cached && Date.now() - cached.savedAt < 5 * 60 * 1000) {
+      setJustiinaDebug({ query, status: "Välimuisti", rankedCount: cached.rows.length });
+      setJustiinaResults(cached.rows);
+      setJustiinaResultsOpen(true);
+      setJustiinaLoading(false);
+      setJustiinaMessage("");
+      justiinaAddedDuringSelectionRef.current = false;
+      return true;
+    }
     if(!diagnostic){
       // New desktop search must not show images/products from the previous query.
       setJustiinaResults([]);
@@ -2669,7 +2689,7 @@ export default function DesktopPreviewPage() {
       }
       const { sortedRows, rankedRows, failures, batches, rows, productDecisions } = await searchNormalStores(query, stores, {
         signal: diagnostic?.signal, observe: diagnostic ? report : undefined, trace: diagnostic ? undefined : traceNormal,
-        catalogLookup,
+        catalogLookup: lookupCatalog?.(),
         onInitialRows: diagnostic ? undefined : initialRows => {
           if (generation !== desktopVoiceRunRef.current) return;
           setJustiinaResults(initialRows);
@@ -2681,6 +2701,14 @@ export default function DesktopPreviewPage() {
       if(diagnostic)return sortedRows.length>0;
       if(generation!==desktopVoiceRunRef.current)return false;
       setJustiinaDebug({query,status:"Valmis",selectedStores:selected.map(x=>({id:x.id,externalId:x.externalId,name:x.name,kind:storeKind(x)})),failures,providers:batches.map(b=>({chain:b.chain,store:b.store?.name,storeId:b.store?.id,source:b.data?.source,apiStatus:b.data?.status,error:b.data?.error,rawCount:Array.isArray(b.data?.items)?b.data.items.length:Array.isArray(b.data?.products)?b.data.products.length:0,examples:(b.data?.items||b.data?.products||[]).slice(0,3).map((x:any)=>x.name)})),rankedCount:sortedRows.length});
+      if (cacheKey && sortedRows.length > 0 && failures.length === 0) {
+        cache.delete(cacheKey);
+        cache.set(cacheKey, { rows: sortedRows, savedAt: Date.now() });
+        if (cache.size > 100) {
+          const oldest = cache.keys().next().value;
+          if (oldest !== undefined) cache.delete(oldest);
+        }
+      }
       setJustiinaResults(sortedRows);
             justiinaLastSearchedRef.current=query.trim();justiinaUserEditedRef.current=false;justiinaAddedDuringSelectionRef.current=false;setJustiinaResultsOpen(sortedRows.length>0);if(stores.some(store=>store.chain==="LIDL"))setJustiinaMessage("Lidl ei ole mukana normaalihintojen tuotehaussa, koska ajantasaisia normaalihintoja ei ole saatavilla julkisista lähteistä.");else if(!sortedRows.length)setJustiinaMessage(`Valituista kaupoista ei löytynyt hinnallisia tuotteita haulla "${query}".`);
       return sortedRows.length > 0;
