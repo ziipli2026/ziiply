@@ -167,7 +167,8 @@ export default function ZiiplyMobileSearchResultsCard({
   onAddProduct,
 }: ZiiplyMobileSearchResultsCardProps) {
   const [expandedProduct, setExpandedProduct] = useState<ZiiplyMobileSearchResultProduct | null>(null);
-  useEffect(()=>{if(loading)setExpandedProduct(null);},[loading]);
+  const resultsPending = loading || completing;
+  useEffect(() => { if (resultsPending) setExpandedProduct(null); }, [resultsPending]);
   // Lidl's public research catalog has no verified normal prices. Do not render
   // these observations as products or offer an add-to-cart action.
   const isUnpricedLidlResearch = (product: ZiiplyMobileSearchResultProduct) =>
@@ -286,10 +287,10 @@ export default function ZiiplyMobileSearchResultsCard({
                 return (
                   <article data-testid="normal-search-result" data-ean={String(product.ean ?? product.product?.ean ?? "")}
                     key={`${String(product.ean ?? product.product?.ean ?? product.id ?? "item")}-${index}`}
-                    aria-busy={loading} className={`relative flex items-start ${compact?"gap-2 rounded-[0.85rem] px-2 py-2":"gap-3 rounded-[1.15rem] px-2.5 py-2.5"} overflow-hidden border-[3px] border-[#8c6934] bg-[#fffdf8] shadow-[0_3px_0_rgba(91,72,44,0.12)] ${loading?"opacity-55":""}`}
+                    aria-busy={resultsPending} className={`relative flex items-start ${compact?"gap-2 rounded-[0.85rem] px-2 py-2":"gap-3 rounded-[1.15rem] px-2.5 py-2.5"} overflow-hidden border-[3px] border-[#8c6934] bg-[#fffdf8] shadow-[0_3px_0_rgba(91,72,44,0.12)] ${resultsPending ? "grayscale opacity-55" : ""}`}
                   >
                     <div className={`flex shrink-0 flex-col items-center gap-1.5 ${compact?"w-[4.6rem]":"w-[5.8rem]"}`}>
-                      <button type="button" disabled={loading} onClick={() => setExpandedProduct(product)} aria-label={`Näytä tuotteen ${name} suurempi kuva ja tiedot`} className={`flex ${compact?"h-[4.1rem] w-[4.1rem]":"h-[5.15rem] w-[5.15rem]"} items-center justify-center overflow-hidden rounded-[0.65rem] border border-[#e6dcc3] bg-[#faf5e9]`}>
+                      <button type="button" disabled={resultsPending} onClick={() => setExpandedProduct(product)} aria-label={`Näytä tuotteen ${name} suurempi kuva ja tiedot`} className={`flex ${compact?"h-[4.1rem] w-[4.1rem]":"h-[5.15rem] w-[5.15rem]"} items-center justify-center overflow-hidden rounded-[0.65rem] border border-[#e6dcc3] bg-[#faf5e9]`}>
                         {image ? (
                           <img src={image} alt="" className="h-full w-full object-contain" loading="lazy" />
                         ) : (
@@ -299,7 +300,7 @@ export default function ZiiplyMobileSearchResultsCard({
                       <button
                         type="button"
                         onClick={() => onAddProduct?.(product)}
-                        disabled={loading || !onAddProduct}
+                        disabled={resultsPending || !onAddProduct}
                         aria-label={`Lisää koriin: ${name}, ${price || "hinta puuttuu"}`}
                         className="flex min-h-[3.1rem] w-full flex-col items-center justify-center rounded-[0.6rem] border-[2px] border-[#496443] bg-[linear-gradient(180deg,#edf4d9_0%,#dce8c3_100%)] px-1 py-1 text-[#087237] active:translate-y-[1px] disabled:cursor-not-allowed disabled:opacity-45"
                       >
@@ -337,7 +338,7 @@ export default function ZiiplyMobileSearchResultsCard({
               })}
           </div>
         </div>
-        {expandedProduct && !loading && (
+        {expandedProduct && !resultsPending && (
           <div className="pointer-events-auto absolute inset-0 z-[80] flex items-center justify-center bg-[#1c251c]/60 p-3" role="dialog" aria-modal="true" aria-label="Suurennettu tuotenäkymä">
             <div className="max-h-full w-full max-w-[26rem] overflow-y-auto rounded-[1.2rem] border-[3px] border-[#8c6934] bg-[#fffdf8] p-3 shadow-xl">
               <div className="mb-3 flex items-center justify-between gap-2">
@@ -349,7 +350,7 @@ export default function ZiiplyMobileSearchResultsCard({
                   <div className="flex h-[7.5rem] items-center justify-center rounded-lg border border-[#e6dcc3] bg-[#faf5e9]">
                     {getImage(expandedProduct) ? <img src={getImage(expandedProduct)} alt="" className="h-full w-full object-contain" /> : <span className="text-xs text-[#78633a]">Ei kuvaa</span>}
                   </div>
-                  <button type="button" disabled={loading || !onAddProduct} onClick={() => onAddProduct?.(expandedProduct)} className="flex min-h-[3.4rem] flex-col items-center justify-center rounded-lg border-2 border-[#496443] bg-[#dce8c3] px-1 text-[#087237] disabled:opacity-45">
+                  <button type="button" disabled={resultsPending || !onAddProduct} onClick={() => onAddProduct?.(expandedProduct)} className="flex min-h-[3.4rem] flex-col items-center justify-center rounded-lg border-2 border-[#496443] bg-[#dce8c3] px-1 text-[#087237] disabled:opacity-45">
                     <strong className="text-lg">{expandedProduct.priceVerified === false || expandedProduct.product?.priceVerified === false ? "—" : formatMainPrice(pickRawPrice(expandedProduct), expandedProduct) || "—"}</strong>
                     <span className="text-xs font-black text-[#244525]">🛒 Lisää koriin</span>
                   </button>
