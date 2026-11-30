@@ -4175,7 +4175,7 @@ function stopOwnLocationV306(message = "GPS pois päältä") {
   } | null>(null);
   const activeNormalSearchRequestRefV441 = useRef(0);
   const normalSearchCacheHydratedRefV441 = useRef(false);
-  const NORMAL_SEARCH_CACHE_STORAGE_KEY_V441 = "ziiply-normal-search-cache-v441";
+  const NORMAL_SEARCH_CACHE_STORAGE_KEY_V441 = "ziiply-normal-search-cache-v442";
   const NORMAL_SEARCH_CACHE_MAX_AGE_MS_V441 = 1000 * 60 * 20;
   const NORMAL_SEARCH_CACHE_MAX_ITEMS_V441 = 24;
   const [normalSearchAttempted, setNormalSearchAttempted] = useState(false);
