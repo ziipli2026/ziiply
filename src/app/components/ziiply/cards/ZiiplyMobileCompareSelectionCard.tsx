@@ -41,6 +41,7 @@ export type ZiiplyCompareSelectionItem = {
     price?: number;
     image?: string;
     imageUrl?: string;
+    brandName?: string | null;
   };
   cartItem?: {
     name?: string;
