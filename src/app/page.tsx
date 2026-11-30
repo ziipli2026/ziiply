@@ -12563,6 +12563,8 @@ function stopOwnLocationV306(message = "GPS pois päältä") {
       originalTerms: focusedSearchTerms, forceEan, events: [] };
     const normalSearchCacheKeyV441 = buildNormalSearchCacheKeyV441(focusedSearchTerms, forceEan);
     traceSearch("search-start", { cacheKey: normalSearchCacheKeyV441 });
+    const normalSearchRequestIdV441 = ++activeNormalSearchRequestRefV441.current;
+    setPreviewNormalResults([]);
     const cachedNormalSearchV441 = recipeIngredient ? undefined : normalSearchCacheRefV441.current.get(normalSearchCacheKeyV441);
 
     if (cachedNormalSearchV441 && cachedNormalSearchV441.results.length > 0) {
@@ -12597,8 +12599,6 @@ function stopOwnLocationV306(message = "GPS pois päältä") {
       normalSearchCacheRefV441.current.delete(normalSearchCacheKeyV441);
     }
 
-    const normalSearchRequestIdV441 = ++activeNormalSearchRequestRefV441.current;
-    setPreviewNormalResults([]);
     const searchTelemetryV441 = beginSearchTelemetry(forceEan ? "ean" : "normal");
     const unregisterProductRecovery = registerZiiplyRecoverableRequest('justiina-visible-search', {
       kind: 'product-search', startedAt: Date.now(),
@@ -17907,7 +17907,7 @@ function stopOwnLocationV306(message = "GPS pois päältä") {
     return count;
   }
 
-  function addProductToCart(product: Product):boolean {
+  function addProductToCart(product: Product, onSelected?: () => void):boolean {
     if(!mobileRecipeSelectionAllowed(mobileRecipeContextRef.current,product as Product & MobileRecipeProduct)){
       appendRecipeDebug("recipe-product-rejected",{ingredient:mobileRecipeContextRef.current?.ingredient,product:product.name,reason:"wrong-ingredient-or-stale-result"});
       return false;
@@ -17969,8 +17969,10 @@ function stopOwnLocationV306(message = "GPS pois päältä") {
         appendRecipeDebug("recipe-cart-quantity-added",{product:product.name,quantity});
         showCartToast("✓ Lisätty ostoskoriin");
         recordSearchProductAddedToCart();
+        onSelected?.();
         return true;
       }
+      onSelected?.();
       const nextInputForDuplicate = remainingTerms.join(",");
       setInput(nextInputForDuplicate);
       // Säilytä viimeisin onnistunut löytölista, kunnes seuraava haku valmistuu.
@@ -18085,6 +18087,7 @@ function stopOwnLocationV306(message = "GPS pois päältä") {
     persistCartImmediately(nextCart);
     recordSearchProductAddedToCart();
     showCartToast("✓ Lisätty ostoskoriin");
+    onSelected?.();
 
     const nextInput = remainingTerms.join(",");
 
@@ -23835,13 +23838,14 @@ function stopOwnLocationV306(message = "GPS pois päältä") {
               voiceState={voiceProcessing ? "processing" : isListening ? "recording" : "idle"}
               scannerState={eanScannerOpen || eanModalOpen ? "active" : "idle"}
               onAddProduct={(product: any) => {
-                if(!addProductToCart(product as Product))return;
-                resolveVoiceResultWaitV509("search-card-add");
-                setNormalResults([]);
-                setMobileResultsReadyQueryV537("");
-                setNormalSearchAttempted(false);
-                setVisibleNormalCount(8);
-                setActiveNormalSearchTerm("");
+                addProductToCart(product as Product, () => {
+                  resolveVoiceResultWaitV509("search-card-add");
+                  setNormalResults([]);
+                  setMobileResultsReadyQueryV537("");
+                  setNormalSearchAttempted(false);
+                  setVisibleNormalCount(8);
+                  setActiveNormalSearchTerm("");
+                });
               }}
             />}
 
@@ -23906,19 +23910,17 @@ function stopOwnLocationV306(message = "GPS pois päältä") {
                 setVisibleNormalCount(8);
               }}
               onAddProduct={(product: any) => {
-
-                // Tuotteen valinta sulkee vain valintaikkunan. Säilytä viimeisin
-                // onnistunut lista Löytöluetteloa varten; seuraava valmistunut
-                // normaali haku korvaa sen searchNormalPrices-polussa.
-                if(!addProductToCart(product as Product))return;
-                if (loadingNormal && !mobileRecipeSearchActive) {
-                  dismissedNormalPreview.current = activeNormalSearchRequestRefV441.current;
-                  setPreviewNormalResults([]);
-                }
-                resolveVoiceResultWaitV509("results-add");
-                if(!mobileRecipeSearchActive)setMobileResultsReadyQueryV537("");
-                setNormalSearchAttempted(false);
-                setVisibleNormalCount(8);
+                // Dismiss this result before adding the product starts the next search.
+                addProductToCart(product as Product, () => {
+                  if (loadingNormal && !mobileRecipeSearchActive) {
+                    dismissedNormalPreview.current = activeNormalSearchRequestRefV441.current;
+                    setPreviewNormalResults([]);
+                  }
+                  resolveVoiceResultWaitV509("results-add");
+                  if (!mobileRecipeSearchActive) setMobileResultsReadyQueryV537("");
+                  setNormalSearchAttempted(false);
+                  setVisibleNormalCount(8);
+                });
               }}
             />
           </>
