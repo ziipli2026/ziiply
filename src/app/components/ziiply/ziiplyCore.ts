@@ -2265,7 +2265,7 @@ export function isHardRejectedKMatch(query: string, candidateName: string) {
   if (source.includes("cola")) {
     const isMulti = (value: string) => /\b\d+\s*(?:pack|pk|x)\b/.test(value);
     if (isMulti(source) !== isMulti(target)) return true;
-    if (/\bzero\b/.test(source) !== /\bzero\b/.test(target)) return true;
+    if (comparisonColaSugarFree(source) !== comparisonColaSugarFree(target)) return true;
   }
 
   if (source.includes("riisi")) {
@@ -3699,7 +3699,13 @@ export function pickBestKProduct(items: KProduct[], query: string, ean?: string)
 
 
 /** Preserve essential product attributes when comparing different retail brands. */
+function comparisonColaSugarFree(name: string) {
+  return /\b(?:zero|sokeriton|sokeritonta|sokerittom\w*|sugar[ -]free|light|diet)\b/i.test(name) || /\bpepsi\s+max\b/i.test(name);
+}
+
 export function isComparisonAttributeCompatible(sourceName: string, candidateName: string): boolean {
+  if (/\b(?:cola|kokis|pepsi)\b/i.test(sourceName) &&
+      comparisonColaSugarFree(sourceName) !== comparisonColaSugarFree(candidateName)) return false;
   // Apply the same compound-food identity gate to actual basket counterpart
   // selection, not only to search relevance scoring.
   if (/\b[a-zåäö]{4,}-[a-zåäö]{4,}(?:sekoitus|sekoite|mix|pakaste)\b/iu.test(sourceName) &&
