@@ -77,7 +77,10 @@ export function comparisonAlternativeQueries(
   const targeted = mode === "own_brands" ? chainBrands[chain].map(own => `${own} ${type}`)
     : mode === "same_brand" || mode === "keep_brands" ? (brand ? [`${brand} ${type}`] : [])
     : [];
-  return [...new Set([type, ...targeted, ...(type === "spagetti" ? ["spaghetti"] : [])])];
+  const sugarFreeVariant = /\b(?:sokeriton|sokeritonta)\b/.test(type)
+    ? type.replace(/\b(?:sokeriton|sokeritonta)\b/g, "zero")
+    : /\bzero\b/.test(type) ? type.replace(/\bzero\b/g, "sokeriton") : "";
+  return [...new Set([type, ...targeted, ...(sugarFreeVariant ? [sugarFreeVariant] : []), ...(type === "spagetti" ? ["spaghetti"] : [])])];
 }
 
 export function comparisonTypeCompatible(source: string, candidate: string) {
