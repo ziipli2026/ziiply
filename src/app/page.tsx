@@ -1720,6 +1720,7 @@ import {
 import {
   learnNormalSearchChoice as learnZiiplyNormalSearchChoice,
 } from "./components/ziiply/search/searchEngine";
+import { fetchNormalSearchCatalog } from "./components/ziiply/search/normalSearchCatalog";
 import { searchNormalStores, type NormalSearchStore } from "./components/ziiply/search/normalStoreSearch";
 import { desktopSearchQuery } from "./components/ziiply/search/desktopNormalRelevance";
 import { autocorrectNormalSearchTerm } from "./components/ziiply/desktop/justiina/mobileVoiceList";
@@ -4168,6 +4169,10 @@ function stopOwnLocationV306(message = "GPS pois päältä") {
       }
     >
   >(new Map());
+  const normalSearchCatalogQueue = useRef<{
+    terms: string[];
+    lookups: Map<string, ReturnType<typeof fetchNormalSearchCatalog>>;
+  } | null>(null);
   const activeNormalSearchRequestRefV441 = useRef(0);
   const normalSearchCacheHydratedRefV441 = useRef(false);
   const NORMAL_SEARCH_CACHE_STORAGE_KEY_V441 = "ziiply-normal-search-cache-v441";
@@ -12375,7 +12380,7 @@ function stopOwnLocationV306(message = "GPS pois päältä") {
     }, 3600);
   }
 
-  async function searchNormalPrices(termOverride?: string, forceEan = false, recipeContext?:MobileRecipeContext) {
+  async function searchNormalPrices(termOverride?: string, forceEan = false, recipeContext?:MobileRecipeContext, forceCartMode = false) {
     if (blockLidlOnlyNormalSearchV782()) return;
     const recipeIngredient=recipeContext?.ingredient;
     if(!recipeContext&&mobileRecipeContextRef.current){
@@ -12392,7 +12397,7 @@ function stopOwnLocationV306(message = "GPS pois päältä") {
     const recipeAllows=(product:Product)=>!recipeIngredient||recipeProductCompatible(recipeIngredient.name,product,recipeIngredient);
     // Keep the current list mounted while the next ingredient loads. Its buttons are disabled until the response is ready.
     const forceVoiceJustiinaCartSearch = voiceForceJustiinaCartSearchRefV461.current;
-    const effectiveSearchCompareMode = forceVoiceJustiinaCartSearch ? "cart" : searchCompareMode;
+    const effectiveSearchCompareMode = forceVoiceJustiinaCartSearch || forceCartMode ? "cart" : searchCompareMode;
 
     // V160: jos Gösta on näkyvissä/sticky-tilassa, mikään taustapäivitys,
     // kauppapäivitys tai vanha ajastettu haku ei saa käynnistää normaalia
@@ -12454,6 +12459,27 @@ function stopOwnLocationV306(message = "GPS pois päältä") {
     }
 
     const isMainSearch = !termOverride;
+    let catalogLookup: ReturnType<typeof fetchNormalSearchCatalog> | undefined;
+    if (usesSharedStoreQueries) {
+      const previous = normalSearchCatalogQueue.current;
+      const offset = (previous?.terms.length ?? 0) - useTerms.length;
+      const continuesQueue = !isMainSearch && offset > 0 &&
+        useTerms.every((term, index) => previous?.terms[offset + index] === term);
+      let lookups = previous?.lookups;
+      if (useTerms.length > 1 && (!continuesQueue || !lookups)) {
+        const queries = [...new Set(useTerms)];
+        const catalogReady = Promise.all(queries.map(term =>
+          fetchNormalSearchCatalog(term, AbortSignal.timeout(5000))));
+        lookups = new Map(queries.map((term, index) =>
+          [term, catalogReady.then(rows => rows[index])] as const));
+      }
+      if (lookups && (useTerms.length > 1 || continuesQueue)) {
+        normalSearchCatalogQueue.current = useTerms.length > 1 ? { terms: useTerms, lookups } : null;
+        catalogLookup = lookups.get(useTerms[0]);
+      } else {
+        normalSearchCatalogQueue.current = null;
+      }
+    }
     const focusedSearchTerms = useTerms.length > 1 ? [useTerms[0]] : useTerms;
 
     const allFocusedTermsLowSignal = focusedSearchTerms.every(isLowSignalProductSearchTerm);
@@ -12654,8 +12680,9 @@ function stopOwnLocationV306(message = "GPS pois päältä") {
           };
           const {sortedRows} = await searchNormalStores(term, stores, {
             trace: traceSearch,
-            onInitialRows: (isMainSearch || effectiveSearchCompareMode === "single") &&
-              focusedSearchTerms.length === 1 && useTerms.length === 1
+            catalogLookup,
+            onInitialRows: (catalogLookup ? !forceVoiceJustiinaCartSearch :
+              (isMainSearch || effectiveSearchCompareMode === "single") && useTerms.length === 1)
               ? rows => {
                   if (normalSearchRequestIdV441 !== activeNormalSearchRequestRefV441.current ||
                       dismissedNormalPreview.current === normalSearchRequestIdV441) return;
@@ -19227,9 +19254,9 @@ function stopOwnLocationV306(message = "GPS pois päältä") {
     });
 
     setSearchCompareMode("cart");
-    // V538: älä sulje Hae-paneelia Justiina-haussa; tyhjällä haulla näytetään vain ohjepalkin ei-löytynyt.
+    // React applies the mode change after this handler returns.
     setSearchPanelOpen(true);
-    void searchNormalPrices();
+    void searchNormalPrices(undefined, false, undefined, true);
     // Ei scrollata mobiilissa tyhjään/puuttuvaan valintakorttiin.
     if (typeof window !== "undefined" && window.innerWidth >= 768) {
       scrollToNormalResults();
@@ -22657,7 +22684,7 @@ function stopOwnLocationV306(message = "GPS pois päältä") {
                 <ZiiplySearchCard
                   className="z-20"
                   value={input}
-                  onChange={setSearchInputForMode}
+                  onChange={setInput}
                   mode={searchCompareMode}
                   onModeChange={setSearchCompareMode}
                   onAddFromNotebook={() => void pasteFromClipboardToSearch()}
