@@ -1720,6 +1720,7 @@ import {
 import {
   learnNormalSearchChoice as learnZiiplyNormalSearchChoice,
 } from "./components/ziiply/search/searchEngine";
+import { fetchNormalSearchCatalog } from "./components/ziiply/search/normalSearchCatalog";
 import { searchNormalStores, type NormalSearchStore } from "./components/ziiply/search/normalStoreSearch";
 import { desktopSearchQuery } from "./components/ziiply/search/desktopNormalRelevance";
 import { autocorrectNormalSearchTerm } from "./components/ziiply/desktop/justiina/mobileVoiceList";
@@ -4168,6 +4169,10 @@ function stopOwnLocationV306(message = "GPS pois päältä") {
       }
     >
   >(new Map());
+  const normalSearchCatalogQueue = useRef<{
+    terms: string[];
+    lookups: Map<string, ReturnType<typeof fetchNormalSearchCatalog>>;
+  } | null>(null);
   const activeNormalSearchRequestRefV441 = useRef(0);
   const normalSearchCacheHydratedRefV441 = useRef(false);
   const NORMAL_SEARCH_CACHE_STORAGE_KEY_V441 = "ziiply-normal-search-cache-v441";
@@ -12454,6 +12459,27 @@ function stopOwnLocationV306(message = "GPS pois päältä") {
     }
 
     const isMainSearch = !termOverride;
+    let catalogLookup: ReturnType<typeof fetchNormalSearchCatalog> | undefined;
+    if (usesSharedStoreQueries) {
+      const previous = normalSearchCatalogQueue.current;
+      const offset = (previous?.terms.length ?? 0) - useTerms.length;
+      const continuesQueue = !isMainSearch && offset > 0 &&
+        useTerms.every((term, index) => previous?.terms[offset + index] === term);
+      let lookups = previous?.lookups;
+      if (useTerms.length > 1 && (!continuesQueue || !lookups)) {
+        const queries = [...new Set(useTerms)];
+        const catalogReady = Promise.all(queries.map(term =>
+          fetchNormalSearchCatalog(term, AbortSignal.timeout(5000))));
+        lookups = new Map(queries.map((term, index) =>
+          [term, catalogReady.then(rows => rows[index])] as const));
+      }
+      if (lookups && (useTerms.length > 1 || continuesQueue)) {
+        normalSearchCatalogQueue.current = useTerms.length > 1 ? { terms: useTerms, lookups } : null;
+        catalogLookup = lookups.get(useTerms[0]);
+      } else {
+        normalSearchCatalogQueue.current = null;
+      }
+    }
     const focusedSearchTerms = useTerms.length > 1 ? [useTerms[0]] : useTerms;
 
     const allFocusedTermsLowSignal = focusedSearchTerms.every(isLowSignalProductSearchTerm);
@@ -12654,8 +12680,9 @@ function stopOwnLocationV306(message = "GPS pois päältä") {
           };
           const {sortedRows} = await searchNormalStores(term, stores, {
             trace: traceSearch,
-            onInitialRows: (isMainSearch || effectiveSearchCompareMode === "single") &&
-              focusedSearchTerms.length === 1 && useTerms.length === 1
+            catalogLookup,
+            onInitialRows: (catalogLookup ? !forceVoiceJustiinaCartSearch :
+              (isMainSearch || effectiveSearchCompareMode === "single") && useTerms.length === 1)
               ? rows => {
                   if (normalSearchRequestIdV441 !== activeNormalSearchRequestRefV441.current ||
                       dismissedNormalPreview.current === normalSearchRequestIdV441) return;
