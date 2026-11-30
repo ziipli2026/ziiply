@@ -82,20 +82,24 @@ jobs:
                   await firstCard.waitFor();
                   assert.ok(kRequests>0);
                   assert.equal(await secondCard.count(),0);
+                  const addButton=page.getByRole('button',{name:/Lisää koriin/}).first();
+                  assert.equal(await addButton.isDisabled(),true);
                   if(action==='close') await close.click();
-                  if(action==='cart'){
-                    await page.getByRole('button',{name:/Lisää koriin/}).first().click();
-                    await page.waitForFunction(ean=>{
-                      const cart=JSON.parse(sessionStorage.getItem('ziiply-desktop-current-cart-v1')||'[]');
-                      return cart.some(x=>String(x.ean??x.product?.ean)===ean);
-                    },first.ean);
-                  }
                   if(action==='close') await close.waitFor({state:'hidden'});
                   release();
                   if(action!=='close'){
                     await secondCard.waitFor();
                     await initial.waitFor({state:'hidden'});
                     assert.ok(await firstCard.isVisible());
+                    await addButton.waitFor();
+                    assert.equal(await addButton.isEnabled(),true);
+                    if(action==='cart'){
+                      await page.getByRole('button',{name:/Lisää koriin/}).first().click();
+                      await page.waitForFunction(ean=>{
+                        const cart=JSON.parse(sessionStorage.getItem('ziiply-desktop-current-cart-v1')||'[]');
+                        return cart.some(x=>String(x.ean??x.product?.ean)===ean);
+                      },first.ean);
+                    }
                   }else{
                     await page.waitForResponse(response=>response.url().includes('/api/k-products?'));
                     await page.getByRole('button',{name:'Avaa Justiina',exact:true}).waitFor();

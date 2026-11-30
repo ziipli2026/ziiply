@@ -2,6 +2,7 @@
 import { formatSearchResultComparisonPrice } from "../components/ziiply/search/searchResultComparisonPrice";
 import ProductEnergy from "../components/ziiply/cards/ProductEnergy";
 import { comparisonAlternativeQueries, comparisonBrand, comparisonProductType, comparisonTypeCompatible, isComparisonOwnBrand, sameComparisonBrand } from "../components/ziiply/comparisonBrand";
+import { fetchNormalSearchCatalog } from "../components/ziiply/search/normalSearchCatalog";
 import { searchNormalStores, type NormalSearchStore } from "../components/ziiply/search/normalStoreSearch";
 import { desktopSearchQuery, desktopSearchDecision } from "../components/ziiply/search/desktopNormalRelevance";
 import { onlineRecipeSearchPlan, onlineRecipeDisplayIngredients, onlineRecipeMatchingResults, onlineRecipeTitleMatches } from "../components/ziiply/justiina/onlineRecipe";
@@ -1614,6 +1615,7 @@ export default function DesktopPreviewPage() {
   const [justiinaDelay, setJustiinaDelay] = useState<0|1|2>(2);
   const [justiinaLoading, setJustiinaLoading] = useState(false);
   const [justiinaResults, setJustiinaResults] = useState<any[]>([]);
+  const desktopListSearchCache = useRef(new Map<string, { rows: any[]; savedAt: number }>());
   const [justiinaResultsOpen, setJustiinaResultsOpen] = useState(false);
   const [desktopListPrompt, setDesktopListPrompt] = useState(false);
   const [desktopListPending, setDesktopListPending] = useState(false);
@@ -1732,12 +1734,18 @@ export default function DesktopPreviewPage() {
     const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}));
     const a=document.createElement("a");a.href=url;a.download="ziiply-resepti-tuotehaku-debug.json";a.click();URL.revokeObjectURL(url);
   }
-  async function runDesktopVoiceList(transcript: string, recipeItems?:RecipeIngredient[], typedNormalSearch = false) {
+  async function runDesktopVoiceList(transcript: string, recipeItems?:RecipeIngredient[], typedTerms?: string[]) {
     cancelDesktopVoiceList();
     const runId = desktopVoiceRunRef.current;
     // Tap water belongs in the recipe, not in the grocery product search queue.
     const searchableRecipeItems=recipeItems?.filter(item=>!/^\s*(?:vesi|vettä|veden|hanavesi|hanavettä|hanaveden)\s*$/i.test(item.name.trim()) && !/^\s*(?:vesi|vettä|veden|hanavesi|hanavettä|hanaveden)\s*$/i.test(item.searchTerm||"")) ?? recipeItems;
-    const terms = searchableRecipeItems?.length ? searchableRecipeItems.map(item=>item.searchTerm||recipeProductSearchTerm(item.name)||item.name) : typedNormalSearch ? parseTerms(transcript).map(term=>autocorrectNormalSearchTerm(term.trim())).filter(Boolean) : parseMobileVoiceList(transcript);
+    const terms = searchableRecipeItems?.length ? searchableRecipeItems.map(item=>item.searchTerm||recipeProductSearchTerm(item.name)||item.name) : typedTerms ?? parseMobileVoiceList(transcript);
+    let catalogReady: Promise<Awaited<ReturnType<typeof fetchNormalSearchCatalog>>[]> | undefined;
+    const lookupCatalog = (index: number) => {
+      catalogReady ??= Promise.all(terms.map(term =>
+        fetchNormalSearchCatalog(desktopSearchQuery(term), AbortSignal.timeout(5000))));
+      return catalogReady.then(rows => rows[index]);
+    };
     setDesktopSearchMode(recipeItems?.length?"recipe":terms.length>1?"voice-list":"normal");
     recipeSearchStepRef.current=-1;
     recipeSearchItemsRef.current=Array.isArray(searchableRecipeItems)&&searchableRecipeItems.length===terms.length?searchableRecipeItems:[];
@@ -1753,7 +1761,9 @@ export default function DesktopPreviewPage() {
       recipeSearchStepRef.current=index;
       appendDesktopRecipeDebug("ingredient_step",{runId,index,term:terms[index],ingredient:searchableRecipeItems?.[index]||null});
       setJustiinaActiveTerm(terms[index]);
-      const found = await runDesktopJustiinaSearch(terms[index], runId);
+      const found = typedTerms
+        ? await runDesktopNormalSearch(terms[index], undefined, () => lookupCatalog(index))
+        : await runDesktopJustiinaSearch(terms[index], runId);
       if (runId !== desktopVoiceRunRef.current) return;
       if(recipeItems?.length&&!found){missingRecipeTerms.push(terms[index]);if(searchableRecipeItems?.[index])missingRecipeItems.push(searchableRecipeItems[index]);}
       // Mobile V509: keep this product's choices open until selection or return.
@@ -2594,6 +2604,11 @@ export default function DesktopPreviewPage() {
   }
 
   async function startDesktopNormalSearch(raw=justiinaQuery) {
+    const terms = parseTerms(raw).map(term => autocorrectNormalSearchTerm(term.trim())).filter(Boolean);
+    if (terms.length > 1) {
+      await runDesktopVoiceList(raw, undefined, terms);
+      return;
+    }
     cancelDesktopVoiceList();
     recipeSearchStepRef.current=-1;
     recipeSearchItemsRef.current=[];
@@ -2605,7 +2620,7 @@ export default function DesktopPreviewPage() {
     await runDesktopNormalSearch(query);
   }
 
-  async function runDesktopNormalSearch(raw=justiinaQuery, diagnostic?: { observe: SearchDebugObserver; signal: AbortSignal }) {
+  async function runDesktopNormalSearch(raw=justiinaQuery, diagnostic?: { observe: SearchDebugObserver; signal: AbortSignal }, lookupCatalog?: () => ReturnType<typeof fetchNormalSearchCatalog>) {
     const generation=desktopVoiceRunRef.current;
     const started=performance.now();
     const report:SearchDebugObserver=(stage,data={})=>diagnostic?.observe(stage,{elapsedMs:Math.round(performance.now()-started),...data});
@@ -2631,6 +2646,21 @@ export default function DesktopPreviewPage() {
     }
     const independent = selected.filter(store => ["lidl", "spar"].includes(storeKind(store)));
     if(!s&&!k&&!independent.length){report("validation_error",{error:"Valitse ensin kauppa."});if(!diagnostic)setJustiinaMessage("Valitse ensin kauppa.");return false;}
+    const cacheKey = lookupCatalog && !diagnostic
+      ? JSON.stringify([query, betweenMode, selected.map(store =>
+          JSON.stringify([storeKind(store), store.id, store.externalId, store.name, store.city, store.address])).sort()])
+      : undefined;
+    const cache = desktopListSearchCache.current;
+    const cached = cacheKey ? cache.get(cacheKey) : undefined;
+    if (cached && Date.now() - cached.savedAt < 5 * 60 * 1000) {
+      setJustiinaDebug({ query, status: "Välimuisti", rankedCount: cached.rows.length });
+      setJustiinaResults(cached.rows);
+      setJustiinaResultsOpen(true);
+      setJustiinaLoading(false);
+      setJustiinaMessage("");
+      justiinaAddedDuringSelectionRef.current = false;
+      return true;
+    }
     if(!diagnostic){
       // New desktop search must not show images/products from the previous query.
       setJustiinaResults([]);
@@ -2659,6 +2689,7 @@ export default function DesktopPreviewPage() {
       }
       const { sortedRows, rankedRows, failures, batches, rows, productDecisions } = await searchNormalStores(query, stores, {
         signal: diagnostic?.signal, observe: diagnostic ? report : undefined, trace: diagnostic ? undefined : traceNormal,
+        catalogLookup: lookupCatalog?.(),
         onInitialRows: diagnostic ? undefined : initialRows => {
           if (generation !== desktopVoiceRunRef.current) return;
           setJustiinaResults(initialRows);
@@ -2670,6 +2701,14 @@ export default function DesktopPreviewPage() {
       if(diagnostic)return sortedRows.length>0;
       if(generation!==desktopVoiceRunRef.current)return false;
       setJustiinaDebug({query,status:"Valmis",selectedStores:selected.map(x=>({id:x.id,externalId:x.externalId,name:x.name,kind:storeKind(x)})),failures,providers:batches.map(b=>({chain:b.chain,store:b.store?.name,storeId:b.store?.id,source:b.data?.source,apiStatus:b.data?.status,error:b.data?.error,rawCount:Array.isArray(b.data?.items)?b.data.items.length:Array.isArray(b.data?.products)?b.data.products.length:0,examples:(b.data?.items||b.data?.products||[]).slice(0,3).map((x:any)=>x.name)})),rankedCount:sortedRows.length});
+      if (cacheKey && sortedRows.length > 0 && failures.length === 0) {
+        cache.delete(cacheKey);
+        cache.set(cacheKey, { rows: sortedRows, savedAt: Date.now() });
+        if (cache.size > 100) {
+          const oldest = cache.keys().next().value;
+          if (oldest !== undefined) cache.delete(oldest);
+        }
+      }
       setJustiinaResults(sortedRows);
             justiinaLastSearchedRef.current=query.trim();justiinaUserEditedRef.current=false;justiinaAddedDuringSelectionRef.current=false;setJustiinaResultsOpen(sortedRows.length>0);if(stores.some(store=>store.chain==="LIDL"))setJustiinaMessage("Lidl ei ole mukana normaalihintojen tuotehaussa, koska ajantasaisia normaalihintoja ei ole saatavilla julkisista lähteistä.");else if(!sortedRows.length)setJustiinaMessage(`Valituista kaupoista ei löytynyt hinnallisia tuotteita haulla "${query}".`);
       return sortedRows.length > 0;
@@ -3534,7 +3573,7 @@ export default function DesktopPreviewPage() {
   </div>
   <button type="button" onClick={()=>setCartOpen(true)} aria-label="Avaa ostoskori" title="Avaa ostoskori" className="grid h-10 w-10 shrink-0 place-items-center rounded-full border-[3px] border-[#477350] bg-[#e2edcf] text-[23px] font-black leading-none text-[#174c35]"><span aria-hidden="true">🛒</span></button>
   <button type="button" onClick={requestDesktopListExit} aria-label="Sulje tuotevalinta" className="grid h-10 w-10 shrink-0 place-items-center rounded-full border-[3px] border-[#5a321b] bg-[#9a612d] text-[23px] font-black leading-none text-[#fff0c8]">×</button>
-</div>{desktopSearchMode!=="normal"&&<div className="mt-2 flex shrink-0 justify-center"><button type="button" onClick={confirmDesktopListSkip} disabled={!desktopVoiceWaitRef.current || justiinaLoading} className="rounded-xl border-2 border-[#a66e26] bg-[#fff0ba] px-5 py-2 text-sm font-black text-[#66420d] disabled:opacity-40">Ohita tuote →</button></div>}<div className="mt-3 min-h-0 flex-1 overflow-y-auto rounded-[22px] border-2 border-[#b58a46] bg-[#fff4cf] p-4">{!justiinaLoading&&!justiinaResults.length&&(justiinaMessage.startsWith("Lidl ei ole mukana normaalihintojen") ? <div role="alertdialog" aria-label="Lidlin normaalihinnat eivät ole saatavilla" className="mx-auto my-8 max-w-xl rounded-[26px] border-[3px] border-[#b99b57] bg-[#fff9e7] px-8 py-8 text-center shadow-lg"><h2 className="mb-4 text-2xl font-black text-[#174c35]">Lidlin normaalihinnat</h2><p className="text-lg font-bold leading-relaxed text-[#57482f]">{justiinaMessage}</p><p className="mt-4 font-semibold text-[#57482f]">Göstan Lidl-tarjouksia voit hakea normaalisti.</p><button type="button" onClick={()=>{setJustiinaMessage("Kirjoita uusi haku.");setJustiinaResultsOpen(false);}} className="mt-6 rounded-2xl bg-[#176341] px-8 py-3 font-black text-white">Selvä, sulje ilmoitus</button></div> : <p role="status" className="mb-3 text-center font-bold">{justiinaMessage||"Tuotteita ei löytynyt."}{desktopSearchMode==="recipe"?" Ohita tuote jatkaaksesi. Puuttuva aines säilyy ostoskorissa tarkistettavana.":desktopSearchMode==="voice-list"?" Ohita tuote jatkaaksesi.":""}</p>)}<div className="grid grid-cols-2 gap-3 xl:grid-cols-3">{justiinaResults.map((p:any,i:number)=>{const comparison = formatSearchResultComparisonPrice(p, p.__price ?? null);return <div key={String(p.id||p.ean||i)} data-testid="normal-search-result" data-ean={String(p.ean||p.product?.ean||"")} className="grid min-h-[258px] grid-cols-[minmax(108px,35%)_minmax(0,1fr)] items-stretch gap-4 overflow-hidden rounded-[24px] border-[3px] border-[#a99a75] bg-[#fff3d5] p-4"><div className="flex min-w-0 flex-col gap-3"><div className="grid h-[148px] min-h-0 shrink-0 place-items-center overflow-hidden rounded-[18px] border-2 border-[#9a713a] bg-[#fffdf5] p-2">{(p.pictureUrl||p.imageUrl||p.image)?<img src={p.pictureUrl||p.imageUrl||p.image} alt="" className="h-full max-h-[132px] w-full object-contain" width={132} height={132} loading="eager" decoding="async"/>:<span className="text-[38px]">🛍️</span>}</div><button type="button" onClick={()=>{if(desktopSearchMode==="normal"){addDesktopCartItem({...p,source:"justiina",title:p.name||p.title||p.productName,price:p.__price,storeName:p.__store});justiinaAddedDuringSelectionRef.current=true;}else addRecipeSelectionToCart(p)}} className="flex min-h-[76px] w-full flex-col items-center justify-center rounded-[18px] border-[3px] border-[#477350] bg-[#e2edcf] px-2 py-2 text-[#126a39]"><span className="font-serif text-[25px] font-black">{p.__price!=null?Number(p.__price).toFixed(2).replace(".",",")+" €":"—"}</span><span className="text-[12px] font-black">{p.priceVerified === false ? "Hinta vahvistamatta · lisää listalle" : "🛒 Lisää koriin"}</span></button></div><div className="min-w-0 overflow-hidden py-1"><div className="line-clamp-3 text-[clamp(15px,1.2vw,21px)] font-black leading-snug text-[#26352b]">{p.name||p.title||p.productName}</div><div className="mt-3 text-[11px] font-black uppercase text-[#6f735b]">{p.__storeQuotes?.length ? p.__storeQuotes.map((quote: {store: string; price: number}) => <div key={quote.store}>{quote.store} · {quote.price.toFixed(2).replace(".", ",")} €</div>) : p.__store === "Tokmanni / SPAR verkkovalikoima" ? "Tokmanni / SPAR verkkohinta" : p.__store || p.storeName || ""}</div>{p.ean&&<div className="mt-2 text-[11px] font-bold text-[#82745a]">EAN {p.ean}</div>}{comparison&&<div className="mt-2 text-[12px] font-bold text-[#82745a]">{comparison}</div>}<ProductEnergy ean={p.ean || p.barcode || p.product?.ean || p.__sourceOfferSearchResult?.ean} nutrition={p.nutrition ?? p.product?.nutrition ?? p.__sourceOfferSearchResult?.nutrition} quantity={p.packageSize ?? p.product?.packageSize ?? p.__sourceOfferSearchResult?.packageSize} /></div></div>})}</div></div></div>}
+</div>{desktopSearchMode!=="normal"&&<div className="mt-2 flex shrink-0 justify-center"><button type="button" onClick={confirmDesktopListSkip} disabled={!desktopVoiceWaitRef.current || justiinaLoading} className="rounded-xl border-2 border-[#a66e26] bg-[#fff0ba] px-5 py-2 text-sm font-black text-[#66420d] disabled:opacity-40">Ohita tuote →</button></div>}<div className="mt-3 min-h-0 flex-1 overflow-y-auto rounded-[22px] border-2 border-[#b58a46] bg-[#fff4cf] p-4">{!justiinaLoading&&!justiinaResults.length&&(justiinaMessage.startsWith("Lidl ei ole mukana normaalihintojen") ? <div role="alertdialog" aria-label="Lidlin normaalihinnat eivät ole saatavilla" className="mx-auto my-8 max-w-xl rounded-[26px] border-[3px] border-[#b99b57] bg-[#fff9e7] px-8 py-8 text-center shadow-lg"><h2 className="mb-4 text-2xl font-black text-[#174c35]">Lidlin normaalihinnat</h2><p className="text-lg font-bold leading-relaxed text-[#57482f]">{justiinaMessage}</p><p className="mt-4 font-semibold text-[#57482f]">Göstan Lidl-tarjouksia voit hakea normaalisti.</p><button type="button" onClick={()=>{setJustiinaMessage("Kirjoita uusi haku.");setJustiinaResultsOpen(false);}} className="mt-6 rounded-2xl bg-[#176341] px-8 py-3 font-black text-white">Selvä, sulje ilmoitus</button></div> : <p role="status" className="mb-3 text-center font-bold">{justiinaMessage||"Tuotteita ei löytynyt."}{desktopSearchMode==="recipe"?" Ohita tuote jatkaaksesi. Puuttuva aines säilyy ostoskorissa tarkistettavana.":desktopSearchMode==="voice-list"?" Ohita tuote jatkaaksesi.":""}</p>)}<div className="grid grid-cols-2 gap-3 xl:grid-cols-3">{justiinaResults.map((p:any,i:number)=>{const comparison = formatSearchResultComparisonPrice(p, p.__price ?? null);return <div key={String(p.id||p.ean||i)} data-testid="normal-search-result" data-ean={String(p.ean||p.product?.ean||"")} aria-busy={justiinaLoading} className={`grid min-h-[258px] grid-cols-[minmax(108px,35%)_minmax(0,1fr)] items-stretch gap-4 overflow-hidden rounded-[24px] border-[3px] border-[#a99a75] bg-[#fff3d5] p-4 ${justiinaLoading ? "grayscale opacity-55" : ""}`}><div className="flex min-w-0 flex-col gap-3"><div className="grid h-[148px] min-h-0 shrink-0 place-items-center overflow-hidden rounded-[18px] border-2 border-[#9a713a] bg-[#fffdf5] p-2">{(p.pictureUrl||p.imageUrl||p.image)?<img src={p.pictureUrl||p.imageUrl||p.image} alt="" className="h-full max-h-[132px] w-full object-contain" width={132} height={132} loading="eager" decoding="async"/>:<span className="text-[38px]">🛍️</span>}</div><button type="button" disabled={justiinaLoading} onClick={()=>{if(justiinaLoading)return;if(desktopSearchMode==="recipe"){addRecipeSelectionToCart(p);return;}if(desktopSearchMode==="voice-list"&&!desktopVoiceWaitRef.current)return;addDesktopCartItem({...p,source:"justiina",title:p.name||p.title||p.productName,price:p.__price,storeName:p.__store});justiinaAddedDuringSelectionRef.current=true;if(desktopSearchMode==="voice-list")resumeDesktopVoiceList();}} className="flex min-h-[76px] w-full flex-col items-center justify-center rounded-[18px] border-[3px] border-[#477350] bg-[#e2edcf] px-2 py-2 text-[#126a39]"><span className="font-serif text-[25px] font-black">{p.__price!=null?Number(p.__price).toFixed(2).replace(".",",")+" €":"—"}</span><span className="text-[12px] font-black">{p.priceVerified === false ? "Hinta vahvistamatta · lisää listalle" : "🛒 Lisää koriin"}</span></button></div><div className="min-w-0 overflow-hidden py-1"><div className="line-clamp-3 text-[clamp(15px,1.2vw,21px)] font-black leading-snug text-[#26352b]">{p.name||p.title||p.productName}</div><div className="mt-3 text-[11px] font-black uppercase text-[#6f735b]">{p.__storeQuotes?.length ? p.__storeQuotes.map((quote: {store: string; price: number}) => <div key={quote.store}>{quote.store} · {quote.price.toFixed(2).replace(".", ",")} €</div>) : p.__store === "Tokmanni / SPAR verkkovalikoima" ? "Tokmanni / SPAR verkkohinta" : p.__store || p.storeName || ""}</div>{p.ean&&<div className="mt-2 text-[11px] font-bold text-[#82745a]">EAN {p.ean}</div>}{comparison&&<div className="mt-2 text-[12px] font-bold text-[#82745a]">{comparison}</div>}<ProductEnergy ean={p.ean || p.barcode || p.product?.ean || p.__sourceOfferSearchResult?.ean} nutrition={p.nutrition ?? p.product?.nutrition ?? p.__sourceOfferSearchResult?.nutrition} quantity={p.packageSize ?? p.product?.packageSize ?? p.__sourceOfferSearchResult?.packageSize} /></div></div>})}</div></div></div>}
 
             {workspace==="justiina" && !justiinaResultsOpen && <DesktopJustiinaSearchCard onVoiceTranscript={(text,recipeItems)=>{void runDesktopVoiceList(text,recipeItems)}} onOpenScanner={()=>{setDesktopScannerEan("");setDesktopScannerMessage("");setDesktopScannerCameraOn(false);setDesktopScannerOpen(true)}} onClose={()=>setWorkspace(null)} onOpenCart={()=>setCartOpen(true)} query={justiinaQuery} onQueryChange={(value)=>{cancelDesktopVoiceList();justiinaUserEditedRef.current=true;justiinaSuppressedTermsRef.current.delete(value.trim().toLowerCase());setJustiinaQuery(value);setJustiinaResults([]);setJustiinaResultsOpen(false);if(!value.trim()){justiinaLastSearchedRef.current="";setJustiinaMessage("")}}} loading={justiinaLoading} onSearch={()=>{void startDesktopNormalSearch(justiinaQuery)}} debug={justiinaDebug} results={justiinaResults} delay={justiinaDelay} onDelayChange={()=>setJustiinaDelay(v=>v===2?1:v===1?0:2)} onAddToCart={(p)=>addDesktopCartItem({...p,source:"justiina",title:p.name||p.title||p.productName,price:p.__price})} onReopenResults={()=>{if(justiinaResults.length>0){justiinaUserEditedRef.current=false;setJustiinaResultsOpen(true)}}} onAddInputToCart={(text)=>{justiinaUserEditedRef.current=false;justiinaSuppressedTermsRef.current.add(text.trim().toLowerCase());text.split(/[,\.\n]+/).map(x=>x.trim()).filter(Boolean).forEach(title=>addDesktopCartItem({title,name:title,source:"justiina",price:0,quantity:1}));}} />}
             {workspace && workspace!=="justiina" && (

@@ -61,13 +61,24 @@ export async function searchNormalStores(query: string, stores: NormalSearchStor
   signal?: AbortSignal;
   observe?: Observer;
   trace?: Observer;
+  catalogLookup?: ReturnType<typeof fetchNormalSearchCatalog>;
   onInitialRows?: (rows: any[]) => void;
 } = {}) {
   const {signal, observe} = options;
   const report: Observer = (stage, data) => observe?.(stage, data);
   const trace: Observer = (stage, data) => options.trace?.(stage, data);
   let initialRowsPublished = false;
-  async function fetchSearchData(url: string, exactQueries?: string[], initialStore?: NormalSearchStore) {
+  function publishInitialRows(items: any[], store?: NormalSearchStore, source?: string) {
+    if (!options.onInitialRows || initialRowsPublished || signal?.aborted ||
+        (store?.chain !== "S" && store?.chain !== "K")) return;
+    const rows = items.map(item => shapeStoreRow(item, store, source).product)
+      .filter(product => product.__price > 0 && product.priceVerified !== false);
+    const ranked = rankStoreRows(query, rows).slice(0, 100);
+    if (!ranked.length) return;
+    initialRowsPublished = true;
+    options.onInitialRows(ranked);
+  }
+  async function fetchSearchData(url: string, exactQueries?: string[], initialStore?: NormalSearchStore, requestSignal = signal) {
     const queries = exactQueries || desktopSearchQueries(query);
     let lastData: any = null;
     const collected:any[]=[];
@@ -80,7 +91,7 @@ export async function searchNormalStores(query: string, stores: NormalSearchStor
       report("request",{requestUrl,searchQuery});
       const requestStarted=performance.now();
       try {
-      const response = await fetch(requestUrl, { cache: "no-store", signal });
+      const response = await fetch(requestUrl, { cache: "no-store", signal: requestSignal });
       trace("provider_http",{requestUrl,status:response.status,durationMs:Math.round(performance.now()-requestStarted)});
       report("http",{requestUrl,status:response.status,durationMs:Math.round(performance.now()-requestStarted),contentType:response.headers.get("content-type"),vercelId:response.headers.get("x-vercel-id"),vercelCache:response.headers.get("x-vercel-cache")});
       if (!response.ok) throw new Error(`Kauppahaku epäonnistui (HTTP ${response.status}).`);
@@ -93,47 +104,45 @@ export async function searchNormalStores(query: string, stores: NormalSearchStor
       if(observe)report("qualification",{requestUrl,usable,acceptedCount:items.filter((product:any)=>desktopSearchDecision(query,product).accepted).length});
       // Qualification is repeated after Neon has supplied compatible name evidence.
       collected.push(...items.map((item:any)=>({...item,__providerSource:data?.source})));
-      if (options.onInitialRows && !initialRowsPublished && !signal?.aborted &&
-          (initialStore?.chain === "S" || initialStore?.chain === "K")) {
-        const initialRows = items
-          .map(item => shapeStoreRow(item, initialStore, data?.source).product)
-          .filter(product => product.__price > 0 && product.priceVerified !== false &&
-            desktopSearchDecision(query, product).accepted);
-        const ranked = rankStoreRows(query, initialRows).slice(0, 100);
-        if (ranked.length) {
-          initialRowsPublished = true;
-          options.onInitialRows(ranked);
-        }
-      }
+      publishInitialRows(items, initialStore, data?.source);
       } catch(error) { if(signal?.aborted)throw error; requestErrors.push(String(error)); report("provider_variant_error",{requestUrl,error:String(error)}); }
     }
     if(!lastData && requestErrors.length)throw new Error(requestErrors.join("; "));
     return collected.length ? {...lastData,products:collected,variantErrors:requestErrors} : lastData;
   }
-  // Start catalog lookup concurrently with the existing selected-store providers.
-  // The catalog never supplies a store price or modifies recipe/offer engines.
   const neonPromise = stores.some(store => store.chain !== "LIDL")
-    ? fetchNormalSearchCatalog(query, signal) : Promise.resolve([]);
+    ? (options.catalogLookup ?? fetchNormalSearchCatalog(query, signal)) : Promise.resolve([]);
   const catalogPromise = neonPromise.then(rows => selectNormalSearchCatalog(query, rows).slice(0, 50));
+  if (options.catalogLookup) await catalogPromise;
+  if (signal?.aborted) throw signal.reason;
   const calls = stores.map(async store => {
     const url = storeUrl(store, query);
-    const nameSearch = fetchSearchData(url, undefined, store);
-    if (!isTokmanniStore(store)) return { chain: store.chain, store, data: await nameSearch };
+    const nameSearch = options.catalogLookup ? undefined : fetchSearchData(url, undefined, store);
+    if (store.chain === "LIDL" || (!options.catalogLookup && !isTokmanniStore(store))) {
+      return { chain: store.chain, store, data: await (nameSearch ?? fetchSearchData(url, undefined, store)) };
+    }
 
     const exactSearch = catalogPromise.then(async catalog => {
-      // Bound the extra requests for broad searches. The catalog's source
-      // records provenance, so EAN candidates can come from any chain.
       const eans = [...new Set(catalog.map(row => normalizeEan(row.ean)))]
         .filter(ean => /^\d{13}$/.test(ean) && ean !== query.trim())
         .slice(0, 4);
+      const deadline = options.catalogLookup ? AbortSignal.timeout(1800) : undefined;
+      const exactSignal = deadline && signal ? AbortSignal.any([signal, deadline]) : deadline ?? signal;
       const results = await Promise.allSettled(eans.map(async ean => {
-        const response = await fetchSearchData(url, [ean]);
+        const response = await fetchSearchData(url, [ean], undefined, exactSignal);
         return (readSearchProducts(response) as any[]).filter(item =>
-          normalizeEan(item.ean) === ean && readStorePrice(item) > 0);
+          normalizeEan(item.ean || item.barcode || item.product?.ean) === ean &&
+          readStorePrice(item) > 0 && item.priceVerified !== false);
       }));
       return results.flatMap(result => result.status === "fulfilled" ? result.value : []);
     });
-    const [named, exact] = await Promise.allSettled([nameSearch, exactSearch]);
+    const [named, exact] = await Promise.allSettled([
+      nameSearch ?? exactSearch.then(rows => {
+        publishInitialRows(rows, store);
+        return fetchSearchData(url, undefined, store);
+      }),
+      exactSearch,
+    ]);
     if (signal?.aborted) throw signal.reason;
     const exactRows = exact.status === "fulfilled" ? exact.value : [];
     if (named.status === "rejected" && !exactRows.length) throw named.reason;
@@ -144,11 +153,11 @@ export async function searchNormalStores(query: string, stores: NormalSearchStor
   });
   const settledPromise = Promise.allSettled(calls);
   const neonRaw = await neonPromise;
-  trace("neon_response",{count:neonRaw.length,products:neonRaw.slice(0,100)});
-  const neonRows = (await catalogPromise)
-    .map((x:any)=>({...x,__chain:"Neon",__store:"Tuoteluettelo",__price:null,__priceSource:"neon-catalog-unpriced"}));
-  // The final result still waits for all selected stores and catalog enrichment.
-  const settled=await settledPromise;
+  trace("neon_response", { count: neonRaw.length, products: neonRaw.slice(0, 100) });
+  const neonRows = (await catalogPromise).map(x => ({
+    ...x, __chain: "Neon", __store: "Tuoteluettelo", __price: null, __priceSource: "neon-catalog-unpriced",
+  }));
+  const settled = await settledPromise;
   const batches=settled.filter((x):x is PromiseFulfilledResult<any>=>x.status==="fulfilled").map(x=>x.value);
   const failures=settled.filter(x=>x.status==="rejected").map(x=>String(x.reason));
   if(!batches.length && failures.length)throw new Error(failures.join("; "));
@@ -182,7 +191,7 @@ export async function searchNormalStores(query: string, stores: NormalSearchStor
         .filter(Boolean);
       // Recover missing EAN quotes even when another matching product is already priced.
       // Otherwise Jozo salt and Salonen bread can be silently omitted from the visible results.
-      const lookupNames=[...neonRows.filter((item:any)=>!pricedEans.has(normalizeEan(item.ean)) && desktopSearchDecision(query,item).accepted).flatMap((item:any)=>[String(item.name||''),...(Array.isArray(item.aliases)?item.aliases:[])]),...missingCatalogNames,...brandLookups,...fallbackNames].filter((name,index,array)=>!tried.has(lookupKey(name)) && array.indexOf(name)===index).slice(0,3);
+      const lookupNames=[...neonRows.filter((item:any)=>!pricedEans.has(normalizeEan(item.ean)) && desktopSearchDecision(query,item).accepted).flatMap((item:any)=>[String(item.name||''),...(Array.isArray(item.aliases)?item.aliases:[])]),...missingCatalogNames,...brandLookups,...(options.catalogLookup ? [] : fallbackNames)].filter((name,index,array)=>!tried.has(lookupKey(name)) && array.indexOf(name)===index).slice(0,3);
       if(!lookupNames.length)return;
       const store=batch.store;
       const url=storeUrl(store, query);
