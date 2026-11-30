@@ -5,7 +5,7 @@
 // V12: paluu vasempaan yläkulmaan paperilappu-/hintalappu-tyyliin mockupin mukaan.
 // Selection-kortille EI lisätä jaa-koria; vain paluu vertailuun ja sulje.
 
-import { comparisonBrand } from "../comparisonBrand";
+import { comparisonBrand, isForeignComparisonBrand } from "../comparisonBrand";
 import React from "react";
 
 export type ZiiplyCompareSelectionStore = {
@@ -247,6 +247,12 @@ export default function ZiiplyMobileCompareSelectionCard({
                 const price = missing ? null : getItemPriceForStore(item, store.id);
                 const currentMode = getCurrentQualityMode(item);
                 const image = getProductImage(item);
+                const chain = store.chain === "S" ? "s" : store.chain === "K" ? "k" : store.chain === "SPAR" ? "spar" : store.chain === "LIDL" ? "lidl" : undefined;
+                const foreignBrand = chain && isForeignComparisonBrand(chain, getItemName(item), item.brandName || item.product?.brandName);
+                const qualityModes = foreignBrand
+                  ? QUALITY_MODES.map(option => option.mode === "same_brand"
+                    ? { mode: "same_quality" as const, label: "Vastaava" } : option)
+                  : QUALITY_MODES;
 
                 return (
                   <article
@@ -286,10 +292,10 @@ export default function ZiiplyMobileCompareSelectionCard({
                       </div>
                     </div>
 
-                    {onChangeMatchMode && !missing ? (
+                    {onChangeMatchMode ? (
                       <div className="grid grid-cols-3 gap-1.5 px-3 py-2">
-                        {QUALITY_MODES.map(({ mode, label }) => {
-                          const active = currentMode === mode;
+                        {qualityModes.map(({ mode, label }) => {
+                          const active = !missing && currentMode === mode;
 
                           return (
                             <button
@@ -297,7 +303,7 @@ export default function ZiiplyMobileCompareSelectionCard({
                               type="button"
                               onClick={async (event) => {
                                 const requestId = ++alternativeRequestRef.current;
-                                if (mode === "cheapest") {
+                                if (mode === "cheapest" && !missing) {
                                   pendingScrollRowRef.current = null;
                                   setAlternativeMenu(null);
                                   await onChangeMatchMode(store.id, item, mode);

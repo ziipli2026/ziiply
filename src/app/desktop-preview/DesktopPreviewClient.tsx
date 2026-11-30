@@ -3,7 +3,7 @@ import { trackBetaAction } from "../../lib/ziiplyBetaAnalytics";
 import { beginSearchTelemetry, cancelSearchTelemetry, finishSearchTelemetry, recordSearchProductAddedToCart } from "../components/ziiply/search/searchTelemetry";
 import { formatSearchResultComparisonPrice } from "../components/ziiply/search/searchResultComparisonPrice";
 import ProductEnergy from "../components/ziiply/cards/ProductEnergy";
-import { comparisonAlternativeQueries, comparisonBrand, comparisonProductType, comparisonTypeCompatible, isComparisonOwnBrand, sameComparisonBrand } from "../components/ziiply/comparisonBrand";
+import { comparisonAlternativeQueries, comparisonBrand, comparisonCounterpartName, isForeignComparisonBrand, comparisonProductType, comparisonTypeCompatible, isComparisonOwnBrand, sameComparisonBrand } from "../components/ziiply/comparisonBrand";
 import { fetchNormalSearchCatalog } from "../components/ziiply/search/normalSearchCatalog";
 import { searchNormalStores, type NormalSearchStore } from "../components/ziiply/search/normalStoreSearch";
 import { desktopSearchQuery, desktopSearchDecision } from "../components/ziiply/search/desktopNormalRelevance";
@@ -952,7 +952,7 @@ export default function DesktopPreviewPage() {
   const desktopComparisonEdited=useRef(false);
   const desktopOriginalComparison=useRef<{key:string;results:Record<string,any>}|null>(null);
   const desktopComparisonEditedKey="ziiply-desktop-comparison-edited-v1";
-  const desktopCompareStorageKey="ziiply-desktop-comparison-cache-v3";
+  const desktopCompareStorageKey="ziiply-desktop-comparison-cache-v4";
   const desktopCompareCacheTtlMs=5*60*1000;
   function desktopComparisonComplete(results:Record<string,any>){
     return Object.values(results).every((result:any)=>Array.isArray(result?.rows)&&result.rows.length>0&&result.rows.every((row:any)=>Number.isFinite(Number(row.price))&&Number(row.price)>0));
@@ -1014,7 +1014,13 @@ export default function DesktopPreviewPage() {
     if(kind==="lidl")return [];
     if(!["sHyper","sLocal","kHyper","kLocal"].includes(kind))return [];
     isS=kind==="sHyper"||kind==="sLocal";
-    const normalizedEan=normalizeEan(ean);
+    const chain = isS ? "s" : "k";
+    const foreignBrand = isForeignComparisonBrand(chain, name);
+    if (foreignBrand && !alternativeQueries.length) {
+      const neutralName = comparisonCounterpartName(name, chain);
+      alternativeQueries = comparisonAlternativeQueries(neutralName, "", chain, "cheapest");
+    }
+    const normalizedEan=foreignBrand ? "" : normalizeEan(ean);
     // Search the exact barcode first. Broader name searches are only necessary
     // when the selected store has no valid EAN match.
     const fetchCandidates=async(search:string)=>{
@@ -1054,7 +1060,7 @@ export default function DesktopPreviewPage() {
     };
     if(normalizedEan && !alternativeQueries.length){
       const exactResults=await fetchCandidates(normalizedEan);
-      const exact=exactResults.filter((p:any)=>normalizeEan(p.ean)===normalizedEan&&desktopReliableComparePrice(p)&&isSameRetailPackage(name,String(p.name||""))&&isComparisonAttributeCompatible(name,String(p.name||"")));
+      const exact=exactResults.filter((p:any)=>!isForeignComparisonBrand(chain, p.name, p.brandName || p.brand)&&normalizeEan(p.ean)===normalizedEan&&desktopReliableComparePrice(p)&&isSameRetailPackage(name,String(p.name||""))&&isComparisonAttributeCompatible(name,String(p.name||"")));
       if(exact.length&&desktopPickCompareCandidate(exact,name,ean,isS))return exact;
       // Weighed produce has no fixed package size. Keep the exact EAN result
       // for the verified €/kg estimator, without accepting its raw price.
@@ -1079,6 +1085,7 @@ export default function DesktopPreviewPage() {
     }
     const seen=new Set<string>();
     const unique=candidates.filter((p:any)=>{
+      if (isForeignComparisonBrand(chain, p.name, p.brandName || p.brand)) return false;
       const key=[normalizeEan(p.ean),String(p.name||"").toLocaleLowerCase("fi"),String(p.price)].join("|");
       if(seen.has(key))return false;
       seen.add(key);
@@ -1201,7 +1208,10 @@ export default function DesktopPreviewPage() {
     return true;
   }
   function desktopPickCompareCandidate(candidates:any[],name:string,ean:string,isS:boolean){
-    const sourceEan=normalizeEan(ean);
+    const chain = isS ? "s" : "k";
+    const foreignBrand = isForeignComparisonBrand(chain, name);
+    if (foreignBrand) name = comparisonCounterpartName(name, chain);
+    const sourceEan=foreignBrand ? "" : normalizeEan(ean);
     if(sourceEan){
       // Tokmanni only returns an EAN after corroborating an exact barcode lookup.
       const exact=candidates.filter((p:any)=>normalizeEan(String(p?.ean||p?.product?.ean||""))===sourceEan
@@ -1555,7 +1565,7 @@ export default function DesktopPreviewPage() {
         const currentPrice=Number(match?.price);
         const cheapest=compatible.find((p:any)=>Number.isFinite(Number(p.price))&&Number(p.price)>0);
         if(!cheapest){flashCartNotice("Vaihtoehdolle ei löytynyt kelvollista hintaa.");return []}
-        if(!Number.isFinite(currentPrice)||currentPrice<=0){flashCartNotice("Nykyisen tuotteen hintaa ei tunneta. Automaattista vaihtoa ei tehdä.");return compatible}
+        if(!Number.isFinite(currentPrice)||currentPrice<=0)return compatible;
         if(Number(cheapest.price)>=currentPrice){flashCartNotice("Nykyinen tuote on jo yhtä halpa tai halvempi.");return compatible}
         await desktopSelectCompareAlternative(storeId,match,{...cheapest,comparisonSelectionMode:"cheapest"});
         return compatible;

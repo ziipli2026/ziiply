@@ -1,6 +1,6 @@
 const chainBrands = {
   s: ["Coop", "Xtra", "Kotimaista", "Rainbow"],
-  k: ["Pirkka", "K-Menu"],
+  k: ["Pirkka First Choice", "Pirkka", "K-Menu"],
   spar: ["SPAR", "Eurospar", "First Price"],
   lidl: ["Milbona", "Cien", "Chef Select", "Pikok", "Combino"],
 } as const;
@@ -37,6 +37,19 @@ export function isComparisonOwnBrand(chain: BrandChain, name: string, metadata?:
   return chainBrands[chain].some(brand =>
     startsWithBrand(brandKey(name), brand) || (!knownBrands.some(known => startsWithBrand(brandKey(name), known)) && startsWithBrand(brandKey(metadata || ""), brand)),
   );
+}
+
+export function isForeignComparisonBrand(chain: BrandChain, name: string, metadata?: string | null) {
+  return (Object.keys(chainBrands) as BrandChain[]).some(other =>
+    other !== chain && isComparisonOwnBrand(other, name, metadata),
+  );
+}
+
+export function comparisonCounterpartName(name: string, chain: BrandChain, metadata?: string | null) {
+  if (!isForeignComparisonBrand(chain, name, metadata)) return name;
+  const brand = comparisonBrand(name, metadata);
+  const normalized = brandKey(name);
+  return startsWithBrand(normalized, brand) ? normalized.slice(brandKey(brand).length).trim() || name : name;
 }
 
 export function comparisonProductType(name: string) {
