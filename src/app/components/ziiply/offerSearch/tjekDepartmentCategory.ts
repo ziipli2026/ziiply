@@ -38,14 +38,13 @@ export function filterTjekGroceryRows<T extends {title?: unknown;name?: unknown;
   return rows.filter(row => {
     const slug = row.debug?.tjekDepartmentSlug ?? row.tjekDepartmentSlug;
     if (isTjekNonGroceryDepartment(slug)) return false;
-    // Only apply title exclusions when the source department is verified.
-    if (typeof slug !== 'string' || !slug) return true;
     const title = typeof row.title === 'string' ? row.title : typeof row.name === 'string' ? row.name : '';
+    if (TJEK_NON_GROCERY_TITLE_PATTERN.test(title)) return false;
     // Garden merchandise and electrical grooming accessories are not grocery offers.
     if (slug === 'garden' && /(?:PERHOSORKIDEA|KUKKAKIMPPU|SÄHKÖSAVUSTIN)/i.test(title)) return false;
     if (slug === 'beauty' && /(?:KASVOHARJA|VAIHTOHARJAT)/i.test(title)) return false;
     if (slug === 'other' && /(?:TOPPATAKKI|COLLEGEHUPPARI|COLLEGEPAITA|COLLEGEHOUSUT|FLANELLIHOUSUT|\bNEULE\b|NASTAKENGÄT|PITOPOHJAKENGÄT|FLEECEVAATTEET|LÄMMITTELYTAKKI|NAHKA-NILKKURIT|TALVIKENGÄT|TOPPAHOUSUT|YÖASUJA)/i.test(title)) return false;
-    return !TJEK_NON_GROCERY_TITLE_PATTERN.test(title);
+    return true;
   });
 }
 
@@ -65,7 +64,16 @@ export function normalizeTjekGroceryCategories<T extends {
     const title = typeof row.title === 'string' ? row.title : typeof row.name === 'string' ? row.name : '';
     const otherCategory = slug === 'other' && /(?:MEIKINKIINNITYSSUIHKE|NESTESAIPPUOIDEN TÄYTTÖPUSSIT)/i.test(title)
       ? 'Hygienia & kosmetiikka' : null;
-    const mapped = tjekDepartmentCategory(slug) ?? otherCategory;
+    const productForms: ReadonlyArray<readonly [RegExp, string]> = [
+      [/glögi(?:tiiviste|juoma)?/i, 'Juomat'],
+      [/\b(?:nenäliina|nenäliinat)\b/i, 'Kodinhoito'],
+      [/raastesalaat(?:ti|it)|majoneesisalaat(?:ti|it)/i, 'Valmisruoka'],
+      [/(?:muikun|siian|kirjolohen|lohen)\s*mäti/i, 'Kala'],
+      [/\buunifilee\b/i, 'Liha & makkarat'],
+      [/perunalastut|juustosnacksit/i, 'Makeiset & keksit'],
+    ];
+    const productCategory = productForms.find(([pattern]) => pattern.test(title))?.[1];
+    const mapped = productCategory ?? tjekDepartmentCategory(slug) ?? otherCategory;
     if (!mapped) return row;
     if (row.category === mapped && row.categoryPath === mapped
       && row.productGroup === mapped && row.mainCategory === mapped
