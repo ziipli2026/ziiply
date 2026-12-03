@@ -1,12 +1,29 @@
 // Product forms whose names can contain a misleading grocery word.
-const durableProduct = /smoothiekone|tehosekoitin|juomasekoitin|kahvinkeitin|vedenkeitin|leivänpaahdin|kananmunakeitin|monitoimileikkuri|ruokalämmitin|lämmitysalusta|keittiökone|keittiötarvikesetti|leikkiruoka|pöytägrilli|leipomosetti|pehmolelu|keräilyhahmo|avaimenperä|jäätelökärry|makeiskoju|(?:^|\s)(?:kukkia|kukkakimpp\p{L}*|ruusukimpp\p{L}*|krysanteemikimpp\p{L}*)(?=\s|$)/u;
+const durableProduct = /lattiakaivonsuoja|öljykynttilä|smoothiekone|tehosekoitin|juomasekoitin|kahvinkeitin|vedenkeitin|leivänpaahdin|kananmunakeitin|monitoimileikkuri|ruokalämmitin|lämmitysalusta|keittiökone|keittiötarvikesetti|leikkiruoka|pöytägrilli|leipomosetti|pehmolelu|keräilyhahmo|avaimenperä|jäätelökärry|makeiskoju|(?:^|\s)(?:kukkia|kukkakimpp\p{L}*|ruusukimpp\p{L}*|krysanteemikimpp\p{L}*)(?=\s|$)/u;
 
 const specificGroceryForms: Array<[RegExp, string]> = [
+  [/(?:^|\s)(?:pakaste\p{L}*|pakastettu\p{L}*)(?=\s|$)|duchesseperun/u, "Pakasteet"],
+  [/(?:^|\s)\p{L}*(?:pizza|gratiini|lanttusose|porkkanasose|perunasose|rosolli|kiusaukset|valmisateria|jouluateria|sienisalaatti|punajuurisalaatti|joululaatiko|joululaatikko|lanttulaatiko|lanttulaatikko|porkkanalaatiko|porkkanalaatikko|perunalaatiko|perunalaatikko)\p{L}*(?=\s|$)|(?:peruna|porkkana|lanttu)\s+laatiko\p{L}*/u, "Valmisruoka"],
+  [/(?:^|\s)\p{L}*(?:joulutorttu|tähtitorttu|juustorulla|viineri|joulupitko|pavlova|kermapulla|juustokakku)(?=\s|$)/u, "Leipomo"],
+  [/(?:^|\s)(?:mäti|sillifilee\p{L}*|matjessillifilee\p{L}*|graavisiika\p{L}*|rapuviettelys)(?=\s|$)/u, "Kala"],
+  [/(?:^|\s)(?:peruna|persimon|ruusukaali|munakoiso|jääsalaatti|porkkana|lanttu|punajuuri|pensasmustikka)(?=\s|$)/u, "Hevi"],
+  [/(?:^|\s)(?:kinder bueno|suklaalevy\p{L}*|marmeladimakeinen\p{L}*|pallopipari\p{L}*)(?=\s|$)/u, "Makeiset & keksit"],
+  [/(?:^|\s)(?:pringles|\p{L}*perunalastu\p{L}*|\p{L}*sadonkorjuupuuro\p{L}*|sadonkorjuu puuro|puurohiutale\p{L}*)(?=\s|$)/u, "Kuivatuotteet"],
+  [/(?:^|\s)(?:oivariini|aura gold|kerros viili|kerrosviili)(?=\s|$)/u, "Maitotuotteet"],
+  [/(?:^|\s)(?:pepsi|pommac|jaffa|lemonade)(?=\s|$)/u, "Juomat"],
+  [/(?:^|\s)(?:\p{L}*karjalanpaisti|\p{L}*ulkofileepala|\p{L}*fileeleike|\p{L}*wieninleike|\p{L}*leikkelelajitelma|\p{L}*aitonakki|leikkeleet)(?=\s|$)/u, "Liha & makkarat"],
   [/jäätelö|kalapuik|paneroidut? katkarav|(?:pakaste|pakastettu).*torttutaikina|torttutaikinalevy|perunakuvio/u, "Pakasteet"],
   [/kuha(?:filee)?|katkarapu ?skagen|kalafile|kalanuget|kala kasvisnuget|savukalasalaat|jäämerensalaat/u, "Kala"],
   [/salaattiateria|riisipuuro|kananugetit dipillä|munariisipasteij/u, "Valmisruoka"],
   [/piparkak|lebkuchen|maustekeks|täytetty maustesydän|irtomakeis|\baakkoset\b|nougat|krokanttipatuk/u, "Makeiset & keksit"],
   [/marenkikääretorttu|cronitsi|muffinssi|ministollen/u, "Leipomo"],
+  [/(?:^|\s)\p{L}*(?:leipäjuusto|oltermanni|margariini|oivariini)(?=\s|$)/u, "Maitotuotteet"],
+  [/(?:^|\s)\p{L}*(?:juustorulla|ruispuikula)(?=\s|$)/u, "Leipomo"],
+  [/(?:^|\s)(?:\p{L}*käristys|\p{L}*fileerulla|lenkit)(?=\s|$)/u, "Liha & makkarat"],
+  [/(?:^|\s)(?:\p{L}*juuressose|lanttusose|porkkanasose|perunasose)(?=\s|$)/u, "Valmisruoka"],
+  [/(?:^|\s)(?:viinirypäle\p{L}*|rypäle\p{L}*)(?=\s|$)/u, "Hevi"],
+  [/(?:^|\s)cookies?(?=\s|$)/u, "Makeiset & keksit"],
+  [/(?:^|\s)pikakahvi(?=\s|$)/u, "Kahvi & tee"],
   [/edam|mozzarella|cheddar|proteiini(?:vanukas|juoma)/u, "Maitotuotteet"],
   [/fileejauheliha|minuuttifilee|minuuttisuikale|kanan fileepihvi|fileepihvi|lihasuikale|kassler|kannuswursti|kylmäsavupaisti|pororouhe|ankanrinta|\bpatee\b|maksapatee|\bleikkele\b/u, "Liha & makkarat"],
   [/(?:^|\s)(?:mango|sitruuna|päärynä|kirsikkatomaatti|pikkutomaatti)(?:\s+(?:irto|\d+\s*(?:g|kg)))?$/u, "Hevi"],
@@ -26,6 +43,7 @@ export function classifyUnambiguousOfferForm(title: string): string | null {
   const normalized = title.normalize("NFKC").toLocaleLowerCase("fi-FI")
     .replace(/[^\p{L}\p{N}]+/gu, " ").trim();
   if (durableProduct.test(normalized) || /(?:^|\s)(?:amaryllis|hyasintti|joulutähti|orkidea)(?=\s|$)/u.test(normalized)) return "Koti & vapaa-aika";
+  if (/(?:^|\s)(?:koiran|kissan|lemmikin)(?:\s+|\p{L}*)(?:ruoka|herkku)\p{L}*(?=\s|$)/u.test(normalized)) return "Lemmikit";
   for (const [pattern, category] of specificGroceryForms) {
     if (pattern.test(normalized)) return category;
   }
@@ -109,7 +127,7 @@ export function classifySharedProductCategory(value: unknown): string | null {
     [/(?:^|\s)(?:kirja|kirjat|paistinpannu|kattila|säilytyslaatikko|muovilaatikko|työkalulaatikko|lelu|vaate|takki|housut|kenkä|valaisin|lamppu|työkalu|kalenteri|grilli|muki|lakana|pyyhe|sisustustyyny)\p{L}*(?=\s|$)/u, "Koti & vapaa-aika"],
     [/(?:^|\s)(?:koiranruoka|kissanruoka|koiranherkku|kissanherkku|lemmikinruoka)\p{L}*(?=\s|$)/u, "Lemmikit"],
     [/(?:^|\s)(?:wc paperi|talouspaperi|astianpesu|pyykinpesu|pesuaine|siivousliina|puhdistusaine|konetiskitabletti|siivousetikka|siivoussuopa|pyykinpesuneste)\p{L}*(?=\s|$)/u, "Kodinhoito"],
-    [/(?:^|\s)(?:shampoo|saippua|hammastahna|hammasharja|deodorantti|kasvovoide|kosteusvoide|suihkugeeli|vaippa)\p{L}*(?=\s|$)/u, "Hygienia & kosmetiikka"],
+    [/(?:^|\s)(?:shampoo|saippua|hammastahna|hammasharja|deodorantti|kasvovoide|kosteusvoide|suihkugeeli|suihkusaippua|vaippa)\p{L}*(?=\s|$)/u, "Hygienia & kosmetiikka"],
     [/(?:^|\s)\p{L}*(?:juustokakku|täytekakku|kakku|leivos|rahkapulla|pulla|croissant|munkki|piirakka|sämpylä|leipä|patonki|rieska|näkkileipä|karjalanpiirakka)\p{L}*(?=\s|$)/u, "Leipomo"],
     [/(?:^|\s)(?:lihapull|lihapyöry|lihapyor|jauheliha|makkara|nakki|pekoni|kinkku|broileri|kanasuikale|porsaan|naudan)\p{L}*(?=\s|$)/u, "Liha & makkarat"],
     [/(?:^|\s)(?:kylmäsavulohi|lämminsavulohi|graavilohi|lohi|kirjolohi|tonnikala|silakka|seiti|katkarapu|kalafile|kalapuikko)\p{L}*(?=\s|$)/u, "Kala"],
