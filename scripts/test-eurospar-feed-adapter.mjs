@@ -31,6 +31,11 @@ for(const row of rows){
  if(row.priceBasis==='multi-buy-total') assert.equal(row.singleEquivalentPrice,Number((row.price/row.offerQuantity).toFixed(4)));
  if(row.priceBasis==='per-kg'){assert.equal(row.isWeightedProduct,true);assert.equal(row.offerUnit,'kg');}
 }
+for (const [label, city] of [['Joensuu Raatekangas','Joensuu'],['Kajaani Lehtikangas','Kajaani'],['Kemi Tervaharju','Kemi']]) {
+ const expected = adaptEurosparFeed(feed, city, feed.validity.from);
+ assert.ok(expected.length > 0, city);
+ assert.deepEqual(adaptEurosparFeed(feed, 'Tokmanni-EUROSPAR '+label, feed.validity.from), expected);
+}
 console.log('PASS EUROSPAR adapter:',rows.length,'offers, store/date gates, multi-buy and kg prices');
 
 const card=fs.readFileSync('src/app/components/ziiply/cards/ZiiplyMobileOfferSearchCard.tsx','utf8');
