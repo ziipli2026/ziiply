@@ -1415,19 +1415,6 @@ export default function ZiiplyMobileOfferSearchCard({
                     <span className="flex h-[4.4rem] w-[4.4rem] items-center justify-center"><img src="/storelogos/k-group.png" alt="K-ryhmä" className="block h-full w-full object-contain object-center" draggable={false} /></span>
                   </button>
                 ) : null}
-                {showEurosparChain ? (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSelectedOfferChainV39("EUROSPAR");
-                      onSelectOfferChain?.("EUROSPAR");
-                    }}
-                    className="flex aspect-square min-w-0 flex-col items-center justify-center rounded-[1rem] border-[3px] border-[#174c2c] bg-[#fff8d9] px-2 py-3 shadow-[0_4px_0_rgba(91,72,44,0.18)] active:translate-y-[1px]"
-                    aria-label="Hae EUROSPARin tarjoukset"
-                  >
-                    <span className="flex h-[4.4rem] w-[4.4rem] items-center justify-center"><img src="/storelogos/spar.png" alt="EUROSPAR" className="block h-full w-full object-contain object-center" draggable={false} /></span>
-                  </button>
-                ) : null}
                 {showLidlChain ? (
                   <button
                     type="button"
@@ -1439,6 +1426,19 @@ export default function ZiiplyMobileOfferSearchCard({
                     className="flex aspect-square min-w-0 flex-col items-center justify-center rounded-[1rem] border-[3px] border-[#174c2c] bg-[#fff8d9] px-2 py-3 shadow-[0_4px_0_rgba(91,72,44,0.18)] active:translate-y-[1px]"
                   >
                     <span className="flex h-[4.4rem] w-[4.4rem] items-center justify-center"><img src="/storelogos/lidl.png" alt="Lidl" className="block h-full w-full object-contain object-center" draggable={false} /></span>
+                  </button>
+                ) : null}
+                {showEurosparChain ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelectedOfferChainV39("EUROSPAR");
+                      onSelectOfferChain?.("EUROSPAR");
+                    }}
+                    className="flex aspect-square min-w-0 flex-col items-center justify-center rounded-[1rem] border-[3px] border-[#174c2c] bg-[#fff8d9] px-2 py-3 shadow-[0_4px_0_rgba(91,72,44,0.18)] active:translate-y-[1px]"
+                    aria-label="Hae EUROSPARin tarjoukset"
+                  >
+                    <span className="flex h-[4.4rem] w-[4.4rem] items-center justify-center"><img src="/storelogos/spar.png" alt="EUROSPAR" className="block h-full w-full object-contain object-center" draggable={false} /></span>
                   </button>
                 ) : null}
                 {showTokmanniChain ? (
