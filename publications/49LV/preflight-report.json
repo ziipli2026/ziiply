@@ -1,0 +1,23 @@
+{
+  "ok": false,
+  "outcome": "source-archive-review-needed",
+  "period": "2026-12-03-W49-LV",
+  "issue": "49LV",
+  "pdfReview": "pending",
+  "runUrl": "https://github.com/ziipli2026/ziiply/actions/runs/47144111495",
+  "firstParserAt": "2026-12-02T13:10:41.126Z",
+  "firstParserOk": true,
+  "sourceVerified": true,
+  "publisherUrl": "https://kcm-tarjouslehdet.k-ruoka.fi/98ns59q_tarjouslehti_49LV_KCM/index.html",
+  "pdfSha256": "18e38be4f967c2b985fd7361ad2e0f2598f7b8cd937b4448cb79c28dd3c2f730",
+  "pages": 19,
+  "count": 55,
+  "parserRows": 57,
+  "unresolved": [
+    "2|KÄÄREELLISET KONVEHDIT 250–320 g (12,50–16,00/kg)",
+    "5|TAKUUMUREA NAUDAN SISÄFILEE n. 2,4 kg"
+  ],
+  "unverified": [],
+  "duplicates": [],
+  "auditScope": "Frozen source and automatic parser checks; full printed PDF comparison pending"
+}
