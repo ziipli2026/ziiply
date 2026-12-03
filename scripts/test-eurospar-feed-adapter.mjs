@@ -9,12 +9,13 @@ const source=fs.readFileSync('src/app/components/ziiply/offerSearch/providers/eu
 const {adaptEurosparFeed}=await import('data:text/javascript;base64,'+Buffer.from(stripTypeScriptTypes(source)).toString('base64'));
 const feed=JSON.parse(fs.readFileSync('src/app/components/ziiply/offerSearch/providers/eurospar-feed.json','utf8'));
 const rows=adaptEurosparFeed(feed,'Tokmanni-EUROSPAR Järvenpää',feed.validity.from);
-assert.equal(rows.length,feed.offers.filter(offer => offer.stores.includes('Järvenpää')).length);
+assert.equal(rows.length,feed.offers.filter(offer => offer.stores.includes('Järvenpää') && !/^(?:hevin\s+)?euron päivät$/iu.test(offer.name.trim())).length);
 const categoryCases = [
  ['maito- ja makusuklaalevyt', 'Makeiset & keksit'],
  ['porkkana, lanttu tai punajuuri', 'Hevi'],
  ['lanttu-, porkkana- ja perunalaatikot', 'Valmisruoka'],
  ['öljykynttilä', null],
+ ['hevin euron päivät', null],
 ];
 for (const [name, expected] of categoryCases) {
  const [row] = adaptEurosparFeed({...feed, offers:[{...feed.offers[0],name,stores:['Järvenpää']}]},'Järvenpää',feed.validity.from);
