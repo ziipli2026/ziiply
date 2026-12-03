@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import eurosparFeed from "../../components/ziiply/offerSearch/providers/eurospar-feed.json";
 
+import { leafletOfferImage } from "../../components/ziiply/offerSearch/providers/eurosparLeafletImages";
+import localFeed from "../../components/ziiply/offerSearch/providers/eurospar-mantsala-feed.json";
+
 export const dynamic = "force-dynamic";
 
 const allowedImages = new Set(
@@ -9,7 +12,19 @@ const allowedImages = new Set(
     .filter(Boolean),
 );
 
+const imageSources = new Map(
+  [...eurosparFeed.offers, ...localFeed.offers].map(row => [row.id, row.sourceEvidence.pdfSha256]),
+);
+
 export async function GET(request: NextRequest) {
+  const id = request.nextUrl.searchParams.get("id");
+  if (id) {
+    const jpeg = leafletOfferImage(id, imageSources.get(id));
+    if (!jpeg) return NextResponse.json({ ok: false, error: "Image not found" }, { status: 404 });
+    return new NextResponse(Uint8Array.from(Buffer.from(jpeg, "base64")), {
+      headers: { "Content-Type": "image/jpeg", "Cache-Control": "public, max-age=86400" },
+    });
+  }
   const source = String(request.nextUrl.searchParams.get("src") || "").trim();
   if (!source || !allowedImages.has(source)) {
     return NextResponse.json({ ok: false, error: "Image not allowed" }, { status: 404 });
