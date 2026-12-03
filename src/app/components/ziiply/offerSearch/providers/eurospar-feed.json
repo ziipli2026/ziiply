@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
-  "issue": "48/26",
+  "issue": "49/26",
   "validity": {
-    "from": "2026-11-26",
-    "to": "2026-11-29"
+    "from": "2026-12-03",
+    "to": "2026-12-06"
   },
   "stores": [
     "Iisalmi",
     "Joensuu",
     "Järvenpää",
-    "Kajaani Lehtikangas",
-    "Kemi Tervaharju",
+    "Kajaani",
+    "Kemi",
     "Masku",
     "Tornio",
     "Vanhakylä",
@@ -19,72 +19,23 @@
   "healthy": true,
   "offers": [
     {
-      "id": "eurospar:48/26:1:6",
-      "name": "arla kerma­ juusto 1 kg",
-      "category": "Maitotuotteet",
-      "offerPrice": 4.99,
-      "priceBasis": "single-unit",
-      "multiUnit": null,
-      "normalPrice": "6,99",
-      "normalUnit": null,
-      "unitPrice": null,
-      "unitPriceUnit": null,
-      "size": "1 kg",
-      "packCount": null,
-      "discountPercent": null,
-      "restriction": "Enintään",
-      "isWeightedProduct": false,
-      "offerUnit": null,
-      "eans": [],
-      "identityStatus": "leaflet-only",
-      "identityReason": "Publisher PDF; EAN not inferred",
-      "chain": "EUROSPAR",
-      "storeType": "EUROSPAR",
-      "source": "EUROSPAR tarjouslehti",
-      "issue": "48/26",
-      "validFrom": "2026-11-26",
-      "validTo": "2026-11-29",
-      "stores": [
-        "Iisalmi",
-        "Joensuu",
-        "Järvenpää",
-        "Kajaani Lehtikangas",
-        "Kemi Tervaharju",
-        "Masku",
-        "Tornio",
-        "Vanhakylä",
-        "Ylöjärvi"
-      ],
-      "page": 1,
-      "sourceEvidence": {
-        "pdfSha256": "ab3abbed171f80cd395e3e452ee620a2546a128caa37275a8b2be34a55c04867",
-        "heading": [
-          565.77880859375,
-          724.3497314453125
-        ],
-        "price": [
-          586.3973999023438,
-          825.8063354492188,
-          630.3173828125,
-          915.8063354492188
-        ]
-      }
-    },
-    {
-      "id": "eurospar:48/26:1:5",
-      "name": "valio oivariini 500–600 g",
-      "category": "Muut",
-      "offerPrice": 3.99,
-      "priceBasis": "single-unit",
-      "multiUnit": null,
-      "normalPrice": "4,19–4,39",
-      "normalUnit": null,
-      "unitPrice": "6,65–7,98",
+      "id": "eurospar:49/26:1:5",
+      "name": "fazer rukiinen riisi­ piirakka 70 g",
+      "category": "Leipomo",
+      "offerPrice": 3,
+      "priceBasis": "multi-buy-total",
+      "multiUnit": {
+        "quantity": 10,
+        "unit": "kpl"
+      },
+      "normalPrice": "0,39",
+      "normalUnit": "kpl",
+      "unitPrice": "4,29",
       "unitPriceUnit": "kg",
-      "size": "500–600 g",
+      "size": "70 g",
       "packCount": null,
       "discountPercent": null,
-      "restriction": "Enintään",
+      "restriction": null,
       "isWeightedProduct": false,
       "offerUnit": null,
       "eans": [],
@@ -93,15 +44,15 @@
       "chain": "EUROSPAR",
       "storeType": "EUROSPAR",
       "source": "EUROSPAR tarjouslehti",
-      "issue": "48/26",
-      "validFrom": "2026-11-26",
-      "validTo": "2026-11-29",
+      "issue": "49/26",
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
       "stores": [
         "Iisalmi",
         "Joensuu",
         "Järvenpää",
-        "Kajaani Lehtikangas",
-        "Kemi Tervaharju",
+        "Kajaani",
+        "Kemi",
         "Masku",
         "Tornio",
         "Vanhakylä",
@@ -109,31 +60,31 @@
       ],
       "page": 1,
       "sourceEvidence": {
-        "pdfSha256": "ab3abbed171f80cd395e3e452ee620a2546a128caa37275a8b2be34a55c04867",
+        "pdfSha256": "380ac87e076cc74f58d3efa5610ea218582d67b209ff6539d3b91847c277d74f",
         "heading": [
-          310.3937072753906,
-          724.3497314453125
+          310.6297912597656,
+          724.3239135742188
         ],
         "price": [
-          332.9732971191406,
-          825.0977172851562,
-          372.2132873535156,
-          915.0977172851562
+          331.7149963378906,
+          825.1525268554688,
+          370.9549865722656,
+          915.1525268554688
         ]
       }
     },
     {
-      "id": "eurospar:48/26:1:2",
-      "name": "atria juhlakinkku luuton pakaste",
-      "category": "Pakasteet",
-      "offerPrice": 5.99,
+      "id": "eurospar:49/26:1:3",
+      "name": "atria viljapossun juhlakinkku potkalla n. 7 kg",
+      "category": "Liha & makkarat",
+      "offerPrice": 3.99,
       "priceBasis": "per-kg",
       "multiUnit": null,
-      "normalPrice": "6,99",
+      "normalPrice": "5,99",
       "normalUnit": "kg",
       "unitPrice": null,
       "unitPriceUnit": null,
-      "size": null,
+      "size": "7 kg",
       "packCount": null,
       "discountPercent": null,
       "restriction": "Enintään",
@@ -145,15 +96,15 @@
       "chain": "EUROSPAR",
       "storeType": "EUROSPAR",
       "source": "EUROSPAR tarjouslehti",
-      "issue": "48/26",
-      "validFrom": "2026-11-26",
-      "validTo": "2026-11-29",
+      "issue": "49/26",
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
       "stores": [
         "Iisalmi",
         "Joensuu",
         "Järvenpää",
-        "Kajaani Lehtikangas",
-        "Kemi Tervaharju",
+        "Kajaani",
+        "Kemi",
         "Masku",
         "Tornio",
         "Vanhakylä",
@@ -161,22 +112,126 @@
       ],
       "page": 1,
       "sourceEvidence": {
-        "pdfSha256": "ab3abbed171f80cd395e3e452ee620a2546a128caa37275a8b2be34a55c04867",
+        "pdfSha256": "380ac87e076cc74f58d3efa5610ea218582d67b209ff6539d3b91847c277d74f",
         "heading": [
-          311.1023864746094,
-          480.8244323730469
+          311.3384094238281,
+          480.8241271972656
         ],
         "price": [
-          332.7720947265625,
-          583.2767333984375,
-          373.8121032714844,
-          673.2767333984375
+          333.9180908203125,
+          583.17626953125,
+          373.1580810546875,
+          673.17626953125
         ]
       }
     },
     {
-      "id": "eurospar:48/26:1:1",
-      "name": "kalaonni kirjolohifilee c-leikattu n. 700 g",
+      "id": "eurospar:49/26:1:4",
+      "name": "rönkä aito poron­ käristys 400 g",
+      "category": "Muut",
+      "offerPrice": 9.99,
+      "priceBasis": "single-unit",
+      "multiUnit": null,
+      "normalPrice": "15,79",
+      "normalUnit": null,
+      "unitPrice": "24,98",
+      "unitPriceUnit": "kg",
+      "size": "400 g",
+      "packCount": null,
+      "discountPercent": null,
+      "restriction": "Enintään",
+      "isWeightedProduct": false,
+      "offerUnit": null,
+      "eans": [],
+      "identityStatus": "leaflet-only",
+      "identityReason": "Publisher PDF; EAN not inferred",
+      "chain": "EUROSPAR",
+      "storeType": "EUROSPAR",
+      "source": "EUROSPAR tarjouslehti",
+      "issue": "49/26",
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "stores": [
+        "Iisalmi",
+        "Joensuu",
+        "Järvenpää",
+        "Kajaani",
+        "Kemi",
+        "Masku",
+        "Tornio",
+        "Vanhakylä",
+        "Ylöjärvi"
+      ],
+      "page": 1,
+      "sourceEvidence": {
+        "pdfSha256": "380ac87e076cc74f58d3efa5610ea218582d67b209ff6539d3b91847c277d74f",
+        "heading": [
+          56.692901611328125,
+          724.3239135742188
+        ],
+        "price": [
+          76.60099792480469,
+          825.93212890625,
+          121.60099792480469,
+          915.93212890625
+        ]
+      }
+    },
+    {
+      "id": "eurospar:49/26:1:6",
+      "name": "juustoportti leipäjuusto",
+      "category": "Leipomo",
+      "offerPrice": 5.99,
+      "priceBasis": "single-unit",
+      "multiUnit": null,
+      "normalPrice": "6,99",
+      "normalUnit": null,
+      "unitPrice": "11,98",
+      "unitPriceUnit": "kg",
+      "size": null,
+      "packCount": null,
+      "discountPercent": null,
+      "restriction": null,
+      "isWeightedProduct": false,
+      "offerUnit": null,
+      "eans": [],
+      "identityStatus": "leaflet-only",
+      "identityReason": "Publisher PDF; EAN not inferred",
+      "chain": "EUROSPAR",
+      "storeType": "EUROSPAR",
+      "source": "EUROSPAR tarjouslehti",
+      "issue": "49/26",
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "stores": [
+        "Iisalmi",
+        "Joensuu",
+        "Järvenpää",
+        "Kajaani",
+        "Kemi",
+        "Masku",
+        "Tornio",
+        "Vanhakylä",
+        "Ylöjärvi"
+      ],
+      "page": 1,
+      "sourceEvidence": {
+        "pdfSha256": "380ac87e076cc74f58d3efa5610ea218582d67b209ff6539d3b91847c277d74f",
+        "heading": [
+          565.98388671875,
+          724.3239135742188
+        ],
+        "price": [
+          587.6536254882812,
+          825.1525268554688,
+          628.693603515625,
+          915.1525268554688
+        ]
+      }
+    },
+    {
+      "id": "eurospar:49/26:1:2",
+      "name": "hyvä apaja kirjolohifile n. 1 kg",
       "category": "Kala",
       "offerPrice": 9.99,
       "priceBasis": "per-kg",
@@ -185,7 +240,7 @@
       "normalUnit": null,
       "unitPrice": null,
       "unitPriceUnit": null,
-      "size": "700 g",
+      "size": "1 kg",
       "packCount": null,
       "discountPercent": null,
       "restriction": "Enintään",
@@ -197,15 +252,15 @@
       "chain": "EUROSPAR",
       "storeType": "EUROSPAR",
       "source": "EUROSPAR tarjouslehti",
-      "issue": "48/26",
-      "validFrom": "2026-11-26",
-      "validTo": "2026-11-29",
+      "issue": "49/26",
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
       "stores": [
         "Iisalmi",
         "Joensuu",
         "Järvenpää",
-        "Kajaani Lehtikangas",
-        "Kemi Tervaharju",
+        "Kajaani",
+        "Kemi",
         "Masku",
         "Tornio",
         "Vanhakylä",
@@ -213,830 +268,29 @@
       ],
       "page": 1,
       "sourceEvidence": {
-        "pdfSha256": "ab3abbed171f80cd395e3e452ee620a2546a128caa37275a8b2be34a55c04867",
+        "pdfSha256": "380ac87e076cc74f58d3efa5610ea218582d67b209ff6539d3b91847c277d74f",
         "heading": [
-          56.76530075073242,
-          480.8244323730469
+          56.692901611328125,
+          480.8241271972656
         ],
         "price": [
-          76.67340087890625,
-          583.2767333984375,
-          121.67340087890625,
-          673.2767333984375
+          76.60099792480469,
+          583.17626953125,
+          121.60099792480469,
+          673.17626953125
         ]
       }
     },
     {
-      "id": "eurospar:48/26:1:3",
-      "name": "hk perinteinen aitonakki 360 g",
+      "id": "eurospar:49/26:1:1",
+      "name": "tumma ja vihreä rypäle 500 g",
       "category": "Muut",
-      "offerPrice": 2.99,
-      "priceBasis": "single-unit",
-      "multiUnit": null,
-      "normalPrice": "4,39",
-      "normalUnit": null,
-      "unitPrice": "8,31",
-      "unitPriceUnit": "kg",
-      "size": "360 g",
-      "packCount": null,
-      "discountPercent": null,
-      "restriction": "Enintään",
-      "isWeightedProduct": false,
-      "offerUnit": null,
-      "eans": [],
-      "identityStatus": "leaflet-only",
-      "identityReason": "Publisher PDF; EAN not inferred",
-      "chain": "EUROSPAR",
-      "storeType": "EUROSPAR",
-      "source": "EUROSPAR tarjouslehti",
-      "issue": "48/26",
-      "validFrom": "2026-11-26",
-      "validTo": "2026-11-29",
-      "stores": [
-        "Iisalmi",
-        "Joensuu",
-        "Järvenpää",
-        "Kajaani Lehtikangas",
-        "Kemi Tervaharju",
-        "Masku",
-        "Tornio",
-        "Vanhakylä",
-        "Ylöjärvi"
-      ],
-      "page": 1,
-      "sourceEvidence": {
-        "pdfSha256": "ab3abbed171f80cd395e3e452ee620a2546a128caa37275a8b2be34a55c04867",
-        "heading": [
-          565.77880859375,
-          480.8244323730469
-        ],
-        "price": [
-          587.6889038085938,
-          583.2767333984375,
-          629.4489135742188,
-          673.2767333984375
-        ]
-      }
-    },
-    {
-      "id": "eurospar:48/26:1:4",
-      "name": "porkkana, lanttu tai punajuuri",
-      "category": "Liha & makkarat",
-      "offerPrice": 1,
+      "offerPrice": 4,
       "priceBasis": "single-unit",
       "multiUnit": null,
       "normalPrice": null,
       "normalUnit": null,
-      "unitPrice": "0,50",
-      "unitPriceUnit": "kg",
-      "size": null,
-      "packCount": null,
-      "discountPercent": null,
-      "restriction": null,
-      "isWeightedProduct": false,
-      "offerUnit": null,
-      "eans": [],
-      "identityStatus": "leaflet-only",
-      "identityReason": "Publisher PDF; EAN not inferred",
-      "chain": "EUROSPAR",
-      "storeType": "EUROSPAR",
-      "source": "EUROSPAR tarjouslehti",
-      "issue": "48/26",
-      "validFrom": "2026-11-26",
-      "validTo": "2026-11-29",
-      "stores": [
-        "Iisalmi",
-        "Joensuu",
-        "Järvenpää",
-        "Kajaani Lehtikangas",
-        "Kemi Tervaharju",
-        "Masku",
-        "Tornio",
-        "Vanhakylä",
-        "Ylöjärvi"
-      ],
-      "page": 1,
-      "sourceEvidence": {
-        "pdfSha256": "ab3abbed171f80cd395e3e452ee620a2546a128caa37275a8b2be34a55c04867",
-        "heading": [
-          56.76530075073242,
-          712.97900390625
-        ],
-        "price": [
-          84.95020294189453,
-          825.8063354492188,
-          110.87020874023438,
-          915.8063354492188
-        ]
-      }
-    },
-    {
-      "id": "eurospar:48/26:2:5",
-      "name": "priima kreikkalainen maalaisleipä 560 g",
-      "category": "Leipomo",
-      "offerPrice": 2.49,
-      "priceBasis": "single-unit",
-      "multiUnit": null,
-      "normalPrice": "2,99",
-      "normalUnit": null,
-      "unitPrice": "4,45",
-      "unitPriceUnit": "kg",
-      "size": "560 g",
-      "packCount": null,
-      "discountPercent": null,
-      "restriction": null,
-      "isWeightedProduct": false,
-      "offerUnit": null,
-      "eans": [],
-      "identityStatus": "leaflet-only",
-      "identityReason": "Publisher PDF; EAN not inferred",
-      "chain": "EUROSPAR",
-      "storeType": "EUROSPAR",
-      "source": "EUROSPAR tarjouslehti",
-      "issue": "48/26",
-      "validFrom": "2026-11-26",
-      "validTo": "2026-11-29",
-      "stores": [
-        "Iisalmi",
-        "Joensuu",
-        "Järvenpää",
-        "Kajaani Lehtikangas",
-        "Kemi Tervaharju",
-        "Masku",
-        "Tornio",
-        "Vanhakylä",
-        "Ylöjärvi"
-      ],
-      "page": 2,
-      "sourceEvidence": {
-        "pdfSha256": "ab3abbed171f80cd395e3e452ee620a2546a128caa37275a8b2be34a55c04867",
-        "heading": [
-          566.7136840820312,
-          335.7806701660156
-        ],
-        "price": [
-          581.1168823242188,
-          463.6705322265625,
-          608.9569091796875,
-          523.6705322265625
-        ]
-      }
-    },
-    {
-      "id": "eurospar:48/26:2:8",
-      "name": "vaasan pipari­ munkki 50 g",
-      "category": "Leipomo",
-      "offerPrice": 1,
-      "priceBasis": "multi-buy-total",
-      "multiUnit": {
-        "quantity": 2,
-        "unit": "kpl"
-      },
-      "normalPrice": "0,79",
-      "normalUnit": "kpl",
-      "unitPrice": "10,00",
-      "unitPriceUnit": "kg",
-      "size": "50 g",
-      "packCount": null,
-      "discountPercent": null,
-      "restriction": null,
-      "isWeightedProduct": false,
-      "offerUnit": null,
-      "eans": [],
-      "identityStatus": "leaflet-only",
-      "identityReason": "Publisher PDF; EAN not inferred",
-      "chain": "EUROSPAR",
-      "storeType": "EUROSPAR",
-      "source": "EUROSPAR tarjouslehti",
-      "issue": "48/26",
-      "validFrom": "2026-11-26",
-      "validTo": "2026-11-29",
-      "stores": [
-        "Iisalmi",
-        "Joensuu",
-        "Järvenpää",
-        "Kajaani Lehtikangas",
-        "Kemi Tervaharju",
-        "Masku",
-        "Tornio",
-        "Vanhakylä",
-        "Ylöjärvi"
-      ],
-      "page": 2,
-      "sourceEvidence": {
-        "pdfSha256": "ab3abbed171f80cd395e3e452ee620a2546a128caa37275a8b2be34a55c04867",
-        "heading": [
-          566.7136840820312,
-          585.823486328125
-        ],
-        "price": [
-          585.0808715820312,
-          712.3233032226562,
-          602.3609008789062,
-          772.3233032226562
-        ]
-      }
-    },
-    {
-      "id": "eurospar:48/26:2:12",
-      "name": "snellman maatiaispossun rapea wieninleike 2 kpl/340 g",
-      "category": "Muut",
-      "offerPrice": 3.99,
-      "priceBasis": "single-unit",
-      "multiUnit": null,
-      "normalPrice": "4,99",
-      "normalUnit": null,
-      "unitPrice": "11,74",
-      "unitPriceUnit": "kg",
-      "size": "340 g",
-      "packCount": null,
-      "discountPercent": null,
-      "restriction": null,
-      "isWeightedProduct": false,
-      "offerUnit": null,
-      "eans": [],
-      "identityStatus": "leaflet-only",
-      "identityReason": "Publisher PDF; EAN not inferred",
-      "chain": "EUROSPAR",
-      "storeType": "EUROSPAR",
-      "source": "EUROSPAR tarjouslehti",
-      "issue": "48/26",
-      "validFrom": "2026-11-26",
-      "validTo": "2026-11-29",
-      "stores": [
-        "Iisalmi",
-        "Joensuu",
-        "Järvenpää",
-        "Kajaani Lehtikangas",
-        "Kemi Tervaharju",
-        "Masku",
-        "Tornio",
-        "Vanhakylä",
-        "Ylöjärvi"
-      ],
-      "page": 2,
-      "sourceEvidence": {
-        "pdfSha256": "ab3abbed171f80cd395e3e452ee620a2546a128caa37275a8b2be34a55c04867",
-        "heading": [
-          37.293399810791016,
-          876.3826293945312
-        ],
-        "price": [
-          52.11149978637695,
-          960.9223022460938,
-          78.27149963378906,
-          1020.9223022460938
-        ]
-      }
-    },
-    {
-      "id": "eurospar:48/26:2:10",
-      "name": "saarioinen ruukut",
-      "category": "Muut",
-      "offerPrice": 6.5,
-      "priceBasis": "multi-buy-total",
-      "multiUnit": {
-        "quantity": 2,
-        "unit": "kpl"
-      },
-      "normalPrice": "3,59",
-      "normalUnit": "kpl",
-      "unitPrice": "10,83",
-      "unitPriceUnit": "kg",
-      "size": null,
-      "packCount": null,
-      "discountPercent": null,
-      "restriction": null,
-      "isWeightedProduct": false,
-      "offerUnit": null,
-      "eans": [],
-      "identityStatus": "leaflet-only",
-      "identityReason": "Publisher PDF; EAN not inferred",
-      "chain": "EUROSPAR",
-      "storeType": "EUROSPAR",
-      "source": "EUROSPAR tarjouslehti",
-      "issue": "48/26",
-      "validFrom": "2026-11-26",
-      "validTo": "2026-11-29",
-      "stores": [
-        "Iisalmi",
-        "Joensuu",
-        "Järvenpää",
-        "Kajaani Lehtikangas",
-        "Kemi Tervaharju",
-        "Masku",
-        "Tornio",
-        "Vanhakylä",
-        "Ylöjärvi"
-      ],
-      "page": 2,
-      "sourceEvidence": {
-        "pdfSha256": "ab3abbed171f80cd395e3e452ee620a2546a128caa37275a8b2be34a55c04867",
-        "heading": [
-          289.24749755859375,
-          686.1607666015625
-        ],
-        "price": [
-          302.2593078613281,
-          765.342529296875,
-          332.2593078613281,
-          825.342529296875
-        ]
-      }
-    },
-    {
-      "id": "eurospar:48/26:2:9",
-      "name": "kariniemen kananpojan nuggetit tai poppikset 200 g",
-      "category": "Liha & makkarat",
-      "offerPrice": 4,
-      "priceBasis": "multi-buy-total",
-      "multiUnit": {
-        "quantity": 2,
-        "unit": "pkt"
-      },
-      "normalPrice": "2,19",
-      "normalUnit": "pkt",
-      "unitPrice": "10,00",
-      "unitPriceUnit": "kg",
-      "size": "200 g",
-      "packCount": null,
-      "discountPercent": null,
-      "restriction": null,
-      "isWeightedProduct": false,
-      "offerUnit": null,
-      "eans": [],
-      "identityStatus": "leaflet-only",
-      "identityReason": "Publisher PDF; EAN not inferred",
-      "chain": "EUROSPAR",
-      "storeType": "EUROSPAR",
-      "source": "EUROSPAR tarjouslehti",
-      "issue": "48/26",
-      "validFrom": "2026-11-26",
-      "validTo": "2026-11-29",
-      "stores": [
-        "Iisalmi",
-        "Joensuu",
-        "Järvenpää",
-        "Kajaani Lehtikangas",
-        "Kemi Tervaharju",
-        "Masku",
-        "Tornio",
-        "Vanhakylä",
-        "Ylöjärvi"
-      ],
-      "page": 2,
-      "sourceEvidence": {
-        "pdfSha256": "ab3abbed171f80cd395e3e452ee620a2546a128caa37275a8b2be34a55c04867",
-        "heading": [
-          37.293399810791016,
-          680.8027954101562
-        ],
-        "price": [
-          49.62770080566406,
-          765.342529296875,
-          78.90769958496094,
-          825.342529296875
-        ]
-      }
-    },
-    {
-      "id": "eurospar:48/26:2:13",
-      "name": "hk ohuen ohuet leikkeleet 300 g",
-      "category": "Muut",
-      "offerPrice": 7,
-      "priceBasis": "multi-buy-total",
-      "multiUnit": {
-        "quantity": 2,
-        "unit": "pkt"
-      },
-      "normalPrice": "3,79–3,99",
-      "normalUnit": "pkt",
-      "unitPrice": "11,67",
-      "unitPriceUnit": "kg",
-      "size": "300 g",
-      "packCount": null,
-      "discountPercent": null,
-      "restriction": null,
-      "isWeightedProduct": false,
-      "offerUnit": null,
-      "eans": [],
-      "identityStatus": "leaflet-only",
-      "identityReason": "Publisher PDF; EAN not inferred",
-      "chain": "EUROSPAR",
-      "storeType": "EUROSPAR",
-      "source": "EUROSPAR tarjouslehti",
-      "issue": "48/26",
-      "validFrom": "2026-11-26",
-      "validTo": "2026-11-29",
-      "stores": [
-        "Iisalmi",
-        "Joensuu",
-        "Järvenpää",
-        "Kajaani Lehtikangas",
-        "Kemi Tervaharju",
-        "Masku",
-        "Tornio",
-        "Vanhakylä",
-        "Ylöjärvi"
-      ],
-      "page": 2,
-      "sourceEvidence": {
-        "pdfSha256": "ab3abbed171f80cd395e3e452ee620a2546a128caa37275a8b2be34a55c04867",
-        "heading": [
-          289.1339111328125,
-          883.4390869140625
-        ],
-        "price": [
-          302.034912109375,
-          960.9223022460938,
-          329.034912109375,
-          1020.9223022460938
-        ]
-      }
-    },
-    {
-      "id": "eurospar:48/26:2:6",
-      "name": "kokkikartano kiusaukset",
-      "category": "Muut",
-      "offerPrice": 5.99,
-      "priceBasis": "single-unit",
-      "multiUnit": null,
-      "normalPrice": "6,59",
-      "normalUnit": null,
-      "unitPrice": "8,56–9,22",
-      "unitPriceUnit": "kg",
-      "size": null,
-      "packCount": null,
-      "discountPercent": null,
-      "restriction": null,
-      "isWeightedProduct": false,
-      "offerUnit": null,
-      "eans": [],
-      "identityStatus": "leaflet-only",
-      "identityReason": "Publisher PDF; EAN not inferred",
-      "chain": "EUROSPAR",
-      "storeType": "EUROSPAR",
-      "source": "EUROSPAR tarjouslehti",
-      "issue": "48/26",
-      "validFrom": "2026-11-26",
-      "validTo": "2026-11-29",
-      "stores": [
-        "Iisalmi",
-        "Joensuu",
-        "Järvenpää",
-        "Kajaani Lehtikangas",
-        "Kemi Tervaharju",
-        "Masku",
-        "Tornio",
-        "Vanhakylä",
-        "Ylöjärvi"
-      ],
-      "page": 2,
-      "sourceEvidence": {
-        "pdfSha256": "ab3abbed171f80cd395e3e452ee620a2546a128caa37275a8b2be34a55c04867",
-        "heading": [
-          36.850399017333984,
-          485.2230529785156
-        ],
-        "price": [
-          51.008399963378906,
-          569.7627563476562,
-          78.36840057373047,
-          629.7627563476562
-        ]
-      }
-    },
-    {
-      "id": "eurospar:48/26:2:3",
-      "name": "pouttu pikkukinkku 800 g",
-      "category": "Liha & makkarat",
-      "offerPrice": 5.99,
-      "priceBasis": "single-unit",
-      "multiUnit": null,
-      "normalPrice": "6,99",
-      "normalUnit": null,
-      "unitPrice": "7,49",
-      "unitPriceUnit": "kg",
-      "size": "800 g",
-      "packCount": null,
-      "discountPercent": null,
-      "restriction": null,
-      "isWeightedProduct": false,
-      "offerUnit": null,
-      "eans": [],
-      "identityStatus": "leaflet-only",
-      "identityReason": "Publisher PDF; EAN not inferred",
-      "chain": "EUROSPAR",
-      "storeType": "EUROSPAR",
-      "source": "EUROSPAR tarjouslehti",
-      "issue": "48/26",
-      "validFrom": "2026-11-26",
-      "validTo": "2026-11-29",
-      "stores": [
-        "Iisalmi",
-        "Joensuu",
-        "Järvenpää",
-        "Kajaani Lehtikangas",
-        "Kemi Tervaharju",
-        "Masku",
-        "Tornio",
-        "Vanhakylä",
-        "Ylöjärvi"
-      ],
-      "page": 2,
-      "sourceEvidence": {
-        "pdfSha256": "ab3abbed171f80cd395e3e452ee620a2546a128caa37275a8b2be34a55c04867",
-        "heading": [
-          36.850399017333984,
-          289.6432189941406
-        ],
-        "price": [
-          51.008399963378906,
-          374.18292236328125,
-          78.36840057373047,
-          434.18292236328125
-        ]
-      }
-    },
-    {
-      "id": "eurospar:48/26:2:2",
-      "name": "atria porsaan ulkofilee",
-      "category": "Liha & makkarat",
-      "offerPrice": 6.99,
-      "priceBasis": "per-kg",
-      "multiUnit": null,
-      "normalPrice": "8,99",
-      "normalUnit": "kg",
-      "unitPrice": null,
-      "unitPriceUnit": null,
-      "size": null,
-      "packCount": null,
-      "discountPercent": null,
-      "restriction": "Enintään 2 kpl/talous",
-      "isWeightedProduct": true,
-      "offerUnit": "kg",
-      "eans": [],
-      "identityStatus": "leaflet-only",
-      "identityReason": "Publisher PDF; EAN not inferred",
-      "chain": "EUROSPAR",
-      "storeType": "EUROSPAR",
-      "source": "EUROSPAR tarjouslehti",
-      "issue": "48/26",
-      "validFrom": "2026-11-26",
-      "validTo": "2026-11-29",
-      "stores": [
-        "Iisalmi",
-        "Joensuu",
-        "Järvenpää",
-        "Kajaani Lehtikangas",
-        "Kemi Tervaharju",
-        "Masku",
-        "Tornio",
-        "Vanhakylä",
-        "Ylöjärvi"
-      ],
-      "page": 2,
-      "sourceEvidence": {
-        "pdfSha256": "ab3abbed171f80cd395e3e452ee620a2546a128caa37275a8b2be34a55c04867",
-        "heading": [
-          36.850399017333984,
-          94.1317367553711
-        ],
-        "price": [
-          49.730201721191406,
-          178.60308837890625,
-          79.7302017211914,
-          238.60308837890625
-        ]
-      }
-    },
-    {
-      "id": "eurospar:48/26:2:1",
-      "name": "kariniemen kananpojan minuuttipihvit",
-      "category": "Liha & makkarat",
-      "offerPrice": 7.99,
-      "priceBasis": "single-unit",
-      "multiUnit": null,
-      "normalPrice": "8,99",
-      "normalUnit": null,
-      "unitPrice": "10,51–11,58",
-      "unitPriceUnit": "kg",
-      "size": null,
-      "packCount": null,
-      "discountPercent": null,
-      "restriction": null,
-      "isWeightedProduct": false,
-      "offerUnit": null,
-      "eans": [],
-      "identityStatus": "leaflet-only",
-      "identityReason": "Publisher PDF; EAN not inferred",
-      "chain": "EUROSPAR",
-      "storeType": "EUROSPAR",
-      "source": "EUROSPAR tarjouslehti",
-      "issue": "48/26",
-      "validFrom": "2026-11-26",
-      "validTo": "2026-11-29",
-      "stores": [
-        "Iisalmi",
-        "Joensuu",
-        "Järvenpää",
-        "Kajaani Lehtikangas",
-        "Kemi Tervaharju",
-        "Masku",
-        "Tornio",
-        "Vanhakylä",
-        "Ylöjärvi"
-      ],
-      "page": 2,
-      "sourceEvidence": {
-        "pdfSha256": "ab3abbed171f80cd395e3e452ee620a2546a128caa37275a8b2be34a55c04867",
-        "heading": [
-          289.24749755859375,
-          94.06356048583984
-        ],
-        "price": [
-          303.0184020996094,
-          178.60308837890625,
-          330.0184020996094,
-          238.60308837890625
-        ]
-      }
-    },
-    {
-      "id": "eurospar:48/26:2:4",
-      "name": "grandiosa kiviuuni­ pakaste­pizzat",
-      "category": "Pakasteet",
-      "offerPrice": 9,
-      "priceBasis": "multi-buy-total",
-      "multiUnit": {
-        "quantity": 3,
-        "unit": "kpl"
-      },
-      "normalPrice": "3,59",
-      "normalUnit": "kpl",
-      "unitPrice": "8,57–10,00",
-      "unitPriceUnit": "kg",
-      "size": null,
-      "packCount": null,
-      "discountPercent": null,
-      "restriction": "Enintään 1 erä/talous",
-      "isWeightedProduct": false,
-      "offerUnit": null,
-      "eans": [],
-      "identityStatus": "leaflet-only",
-      "identityReason": "Publisher PDF; EAN not inferred",
-      "chain": "EUROSPAR",
-      "storeType": "EUROSPAR",
-      "source": "EUROSPAR tarjouslehti",
-      "issue": "48/26",
-      "validFrom": "2026-11-26",
-      "validTo": "2026-11-29",
-      "stores": [
-        "Iisalmi",
-        "Joensuu",
-        "Järvenpää",
-        "Kajaani Lehtikangas",
-        "Kemi Tervaharju",
-        "Masku",
-        "Tornio",
-        "Vanhakylä",
-        "Ylöjärvi"
-      ],
-      "page": 2,
-      "sourceEvidence": {
-        "pdfSha256": "ab3abbed171f80cd395e3e452ee620a2546a128caa37275a8b2be34a55c04867",
-        "heading": [
-          289.1339111328125,
-          289.6432189941406
-        ],
-        "price": [
-          301.19781494140625,
-          374.18292236328125,
-          331.19781494140625,
-          434.18292236328125
-        ]
-      }
-    },
-    {
-      "id": "eurospar:48/26:2:7",
-      "name": "atria lanttu-, porkkana- ja peruna­ laatikot 400 g",
-      "category": "Liha & makkarat",
-      "offerPrice": 4,
-      "priceBasis": "multi-buy-total",
-      "multiUnit": {
-        "quantity": 2,
-        "unit": "kpl"
-      },
-      "normalPrice": "2,39",
-      "normalUnit": "kpl",
-      "unitPrice": "5,00",
-      "unitPriceUnit": "kg",
-      "size": "400 g",
-      "packCount": null,
-      "discountPercent": null,
-      "restriction": null,
-      "isWeightedProduct": false,
-      "offerUnit": null,
-      "eans": [],
-      "identityStatus": "leaflet-only",
-      "identityReason": "Publisher PDF; EAN not inferred",
-      "chain": "EUROSPAR",
-      "storeType": "EUROSPAR",
-      "source": "EUROSPAR tarjouslehti",
-      "issue": "48/26",
-      "validFrom": "2026-11-26",
-      "validTo": "2026-11-29",
-      "stores": [
-        "Iisalmi",
-        "Joensuu",
-        "Järvenpää",
-        "Kajaani Lehtikangas",
-        "Kemi Tervaharju",
-        "Masku",
-        "Tornio",
-        "Vanhakylä",
-        "Ylöjärvi"
-      ],
-      "page": 2,
-      "sourceEvidence": {
-        "pdfSha256": "ab3abbed171f80cd395e3e452ee620a2546a128caa37275a8b2be34a55c04867",
-        "heading": [
-          289.1339111328125,
-          485.2230529785156
-        ],
-        "price": [
-          301.4681091308594,
-          569.7627563476562,
-          330.74810791015625,
-          629.7627563476562
-        ]
-      }
-    },
-    {
-      "id": "eurospar:48/26:2:11",
-      "name": "vaasan lihapasteija",
-      "category": "Leipomo",
-      "offerPrice": 2,
-      "priceBasis": "multi-buy-total",
-      "multiUnit": {
-        "quantity": 3,
-        "unit": "kpl"
-      },
-      "normalPrice": "0,89",
-      "normalUnit": null,
-      "unitPrice": "8,89",
-      "unitPriceUnit": "kg",
-      "size": null,
-      "packCount": null,
-      "discountPercent": null,
-      "restriction": null,
-      "isWeightedProduct": false,
-      "offerUnit": null,
-      "eans": [],
-      "identityStatus": "leaflet-only",
-      "identityReason": "Publisher PDF; EAN not inferred",
-      "chain": "EUROSPAR",
-      "storeType": "EUROSPAR",
-      "source": "EUROSPAR tarjouslehti",
-      "issue": "48/26",
-      "validFrom": "2026-11-26",
-      "validTo": "2026-11-29",
-      "stores": [
-        "Iisalmi",
-        "Joensuu",
-        "Järvenpää",
-        "Kajaani Lehtikangas",
-        "Kemi Tervaharju",
-        "Masku",
-        "Tornio",
-        "Vanhakylä",
-        "Ylöjärvi"
-      ],
-      "page": 2,
-      "sourceEvidence": {
-        "pdfSha256": "ab3abbed171f80cd395e3e452ee620a2546a128caa37275a8b2be34a55c04867",
-        "heading": [
-          566.7136840820312,
-          833.2846069335938
-        ],
-        "price": [
-          579.9840087890625,
-          960.9223022460938,
-          607.8240356445312,
-          1020.9223022460938
-        ]
-      }
-    },
-    {
-      "id": "eurospar:48/26:3:2",
-      "name": "spar paghetti, penne, fusilli, simpukka pastat 500 g",
-      "category": "Muut",
-      "offerPrice": 0.99,
-      "priceBasis": "single-unit",
-      "multiUnit": null,
-      "normalPrice": null,
-      "normalUnit": null,
-      "unitPrice": "1,98",
+      "unitPrice": "4,00",
       "unitPriceUnit": "kg",
       "size": "500 g",
       "packCount": null,
@@ -1050,15 +304,752 @@
       "chain": "EUROSPAR",
       "storeType": "EUROSPAR",
       "source": "EUROSPAR tarjouslehti",
-      "issue": "48/26",
-      "validFrom": "2026-11-26",
-      "validTo": "2026-11-29",
+      "issue": "49/26",
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
       "stores": [
         "Iisalmi",
         "Joensuu",
         "Järvenpää",
-        "Kajaani Lehtikangas",
-        "Kemi Tervaharju",
+        "Kajaani",
+        "Kemi",
+        "Masku",
+        "Tornio",
+        "Vanhakylä",
+        "Ylöjärvi"
+      ],
+      "page": 1,
+      "sourceEvidence": {
+        "pdfSha256": "380ac87e076cc74f58d3efa5610ea218582d67b209ff6539d3b91847c277d74f",
+        "heading": [
+          565.5446166992188,
+          469.1648254394531
+        ],
+        "price": [
+          584.6785278320312,
+          583.17626953125,
+          628.5985107421875,
+          673.17626953125
+        ]
+      }
+    },
+    {
+      "id": "eurospar:49/26:2:13",
+      "name": "atria saunapalvi, keittokinkku- tai kalkkunaleike",
+      "category": "Liha & makkarat",
+      "offerPrice": 2.99,
+      "priceBasis": "single-unit",
+      "multiUnit": null,
+      "normalPrice": "3,79–3,99",
+      "normalUnit": null,
+      "unitPrice": "8,54–11,96",
+      "unitPriceUnit": "kg",
+      "size": null,
+      "packCount": null,
+      "discountPercent": null,
+      "restriction": null,
+      "isWeightedProduct": false,
+      "offerUnit": null,
+      "eans": [],
+      "identityStatus": "leaflet-only",
+      "identityReason": "Publisher PDF; EAN not inferred",
+      "chain": "EUROSPAR",
+      "storeType": "EUROSPAR",
+      "source": "EUROSPAR tarjouslehti",
+      "issue": "49/26",
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "stores": [
+        "Iisalmi",
+        "Joensuu",
+        "Järvenpää",
+        "Kajaani",
+        "Kemi",
+        "Masku",
+        "Tornio",
+        "Vanhakylä",
+        "Ylöjärvi"
+      ],
+      "page": 2,
+      "sourceEvidence": {
+        "pdfSha256": "380ac87e076cc74f58d3efa5610ea218582d67b209ff6539d3b91847c277d74f",
+        "heading": [
+          36.52429962158203,
+          881.3432006835938
+        ],
+        "price": [
+          50.784400939941406,
+          961.550537109375,
+          78.62440490722656,
+          1021.550537109375
+        ]
+      }
+    },
+    {
+      "id": "eurospar:49/26:2:12",
+      "name": "fazer ruispuikula 9 kpl/500 g",
+      "category": "Muut",
+      "offerPrice": 1.79,
+      "priceBasis": "single-unit",
+      "multiUnit": null,
+      "normalPrice": "1,95",
+      "normalUnit": null,
+      "unitPrice": "3,58",
+      "unitPriceUnit": "kg",
+      "size": "500 g",
+      "packCount": null,
+      "discountPercent": null,
+      "restriction": null,
+      "isWeightedProduct": false,
+      "offerUnit": null,
+      "eans": [],
+      "identityStatus": "leaflet-only",
+      "identityReason": "Publisher PDF; EAN not inferred",
+      "chain": "EUROSPAR",
+      "storeType": "EUROSPAR",
+      "source": "EUROSPAR tarjouslehti",
+      "issue": "49/26",
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "stores": [
+        "Iisalmi",
+        "Joensuu",
+        "Järvenpää",
+        "Kajaani",
+        "Kemi",
+        "Masku",
+        "Tornio",
+        "Vanhakylä",
+        "Ylöjärvi"
+      ],
+      "page": 2,
+      "sourceEvidence": {
+        "pdfSha256": "380ac87e076cc74f58d3efa5610ea218582d67b209ff6539d3b91847c277d74f",
+        "heading": [
+          288.9195861816406,
+          876.3826293945312
+        ],
+        "price": [
+          308.9732971191406,
+          961.550537109375,
+          326.2532958984375,
+          1021.550537109375
+        ]
+      }
+    },
+    {
+      "id": "eurospar:49/26:2:7",
+      "name": "hk kypsä pikkukinkku",
+      "category": "Liha & makkarat",
+      "offerPrice": 7.99,
+      "priceBasis": "single-unit",
+      "multiUnit": null,
+      "normalPrice": "8,99",
+      "normalUnit": null,
+      "unitPrice": null,
+      "unitPriceUnit": null,
+      "size": null,
+      "packCount": null,
+      "discountPercent": null,
+      "restriction": null,
+      "isWeightedProduct": false,
+      "offerUnit": null,
+      "eans": [],
+      "identityStatus": "leaflet-only",
+      "identityReason": "Publisher PDF; EAN not inferred",
+      "chain": "EUROSPAR",
+      "storeType": "EUROSPAR",
+      "source": "EUROSPAR tarjouslehti",
+      "issue": "49/26",
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "stores": [
+        "Iisalmi",
+        "Joensuu",
+        "Järvenpää",
+        "Kajaani",
+        "Kemi",
+        "Masku",
+        "Tornio",
+        "Vanhakylä",
+        "Ylöjärvi"
+      ],
+      "page": 2,
+      "sourceEvidence": {
+        "pdfSha256": "380ac87e076cc74f58d3efa5610ea218582d67b209ff6539d3b91847c277d74f",
+        "heading": [
+          288.9195861816406,
+          490.1836242675781
+        ],
+        "price": [
+          302.6903991699219,
+          569.7627563476562,
+          329.6903991699219,
+          629.7627563476562
+        ]
+      }
+    },
+    {
+      "id": "eurospar:49/26:2:6",
+      "name": "kariniemen kalkkuna­ fileerulla",
+      "category": "Muut",
+      "offerPrice": 13.99,
+      "priceBasis": "single-unit",
+      "multiUnit": null,
+      "normalPrice": "16,99",
+      "normalUnit": null,
+      "unitPrice": null,
+      "unitPriceUnit": null,
+      "size": null,
+      "packCount": null,
+      "discountPercent": null,
+      "restriction": null,
+      "isWeightedProduct": false,
+      "offerUnit": null,
+      "eans": [],
+      "identityStatus": "leaflet-only",
+      "identityReason": "Publisher PDF; EAN not inferred",
+      "chain": "EUROSPAR",
+      "storeType": "EUROSPAR",
+      "source": "EUROSPAR tarjouslehti",
+      "issue": "49/26",
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "stores": [
+        "Iisalmi",
+        "Joensuu",
+        "Järvenpää",
+        "Kajaani",
+        "Kemi",
+        "Masku",
+        "Tornio",
+        "Vanhakylä",
+        "Ylöjärvi"
+      ],
+      "page": 2,
+      "sourceEvidence": {
+        "pdfSha256": "380ac87e076cc74f58d3efa5610ea218582d67b209ff6539d3b91847c277d74f",
+        "heading": [
+          36.52429962158203,
+          485.3173522949219
+        ],
+        "price": [
+          51.87329864501953,
+          574.64453125,
+          84.16529846191406,
+          620.64453125
+        ]
+      }
+    },
+    {
+      "id": "eurospar:49/26:2:9",
+      "name": "korpela joulukinkku-, vanhanajan joulukinkku- tai kalkkuna­fileeviipaleet 400–500 g",
+      "category": "Liha & makkarat",
+      "offerPrice": 5.99,
+      "priceBasis": "single-unit",
+      "multiUnit": null,
+      "normalPrice": "6,99",
+      "normalUnit": null,
+      "unitPrice": "11,98–14,98",
+      "unitPriceUnit": "kg",
+      "size": "400–500 g",
+      "packCount": null,
+      "discountPercent": null,
+      "restriction": null,
+      "isWeightedProduct": false,
+      "offerUnit": null,
+      "eans": [],
+      "identityStatus": "leaflet-only",
+      "identityReason": "Publisher PDF; EAN not inferred",
+      "chain": "EUROSPAR",
+      "storeType": "EUROSPAR",
+      "source": "EUROSPAR tarjouslehti",
+      "issue": "49/26",
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "stores": [
+        "Iisalmi",
+        "Joensuu",
+        "Järvenpää",
+        "Kajaani",
+        "Kemi",
+        "Masku",
+        "Tornio",
+        "Vanhakylä",
+        "Ylöjärvi"
+      ],
+      "page": 2,
+      "sourceEvidence": {
+        "pdfSha256": "380ac87e076cc74f58d3efa5610ea218582d67b209ff6539d3b91847c277d74f",
+        "heading": [
+          36.52429962158203,
+          682.0572509765625
+        ],
+        "price": [
+          50.68230056762695,
+          763.9824829101562,
+          78.04230499267578,
+          823.9824829101562
+        ]
+      }
+    },
+    {
+      "id": "eurospar:49/26:2:10",
+      "name": "saarioinen lanttu-, porkkana- tai perunalaatikot",
+      "category": "Liha & makkarat",
+      "offerPrice": 3.49,
+      "priceBasis": "single-unit",
+      "multiUnit": null,
+      "normalPrice": "3,75",
+      "normalUnit": null,
+      "unitPrice": "8,73–9,97",
+      "unitPriceUnit": "kg",
+      "size": null,
+      "packCount": null,
+      "discountPercent": null,
+      "restriction": null,
+      "isWeightedProduct": false,
+      "offerUnit": null,
+      "eans": [],
+      "identityStatus": "leaflet-only",
+      "identityReason": "Publisher PDF; EAN not inferred",
+      "chain": "EUROSPAR",
+      "storeType": "EUROSPAR",
+      "source": "EUROSPAR tarjouslehti",
+      "issue": "49/26",
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "stores": [
+        "Iisalmi",
+        "Joensuu",
+        "Järvenpää",
+        "Kajaani",
+        "Kemi",
+        "Masku",
+        "Tornio",
+        "Vanhakylä",
+        "Ylöjärvi"
+      ],
+      "page": 2,
+      "sourceEvidence": {
+        "pdfSha256": "380ac87e076cc74f58d3efa5610ea218582d67b209ff6539d3b91847c277d74f",
+        "heading": [
+          288.9195861816406,
+          682.0572509765625
+        ],
+        "price": [
+          304.00970458984375,
+          763.9824829101562,
+          330.1697082519531,
+          823.9824829101562
+        ]
+      }
+    },
+    {
+      "id": "eurospar:49/26:2:4",
+      "name": "hk siniset lenkit",
+      "category": "Muut",
+      "offerPrice": 5,
+      "priceBasis": "multi-buy-total",
+      "multiUnit": {
+        "quantity": 2,
+        "unit": "kpl"
+      },
+      "normalPrice": "2,95–3,59",
+      "normalUnit": "kpl",
+      "unitPrice": "4,31–5,00",
+      "unitPriceUnit": "kg",
+      "size": null,
+      "packCount": null,
+      "discountPercent": null,
+      "restriction": null,
+      "isWeightedProduct": false,
+      "offerUnit": null,
+      "eans": [],
+      "identityStatus": "leaflet-only",
+      "identityReason": "Publisher PDF; EAN not inferred",
+      "chain": "EUROSPAR",
+      "storeType": "EUROSPAR",
+      "source": "EUROSPAR tarjouslehti",
+      "issue": "49/26",
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "stores": [
+        "Iisalmi",
+        "Joensuu",
+        "Järvenpää",
+        "Kajaani",
+        "Kemi",
+        "Masku",
+        "Tornio",
+        "Vanhakylä",
+        "Ylöjärvi"
+      ],
+      "page": 2,
+      "sourceEvidence": {
+        "pdfSha256": "380ac87e076cc74f58d3efa5610ea218582d67b209ff6539d3b91847c277d74f",
+        "heading": [
+          36.52429962158203,
+          289.6432189941406
+        ],
+        "price": [
+          49.63850021362305,
+          375.60382080078125,
+          76.99850463867188,
+          435.60382080078125
+        ]
+      }
+    },
+    {
+      "id": "eurospar:49/26:2:2",
+      "name": "hyvä apaja kylmäsavu- tai graavilohifilee",
+      "category": "Kala",
+      "offerPrice": 13.99,
+      "priceBasis": "single-unit",
+      "multiUnit": null,
+      "normalPrice": "16,99",
+      "normalUnit": null,
+      "unitPrice": "27,98",
+      "unitPriceUnit": "kg",
+      "size": null,
+      "packCount": null,
+      "discountPercent": null,
+      "restriction": "Enintään 2 pkt/talous.",
+      "isWeightedProduct": false,
+      "offerUnit": null,
+      "eans": [],
+      "identityStatus": "leaflet-only",
+      "identityReason": "Publisher PDF; EAN not inferred",
+      "chain": "EUROSPAR",
+      "storeType": "EUROSPAR",
+      "source": "EUROSPAR tarjouslehti",
+      "issue": "49/26",
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "stores": [
+        "Iisalmi",
+        "Joensuu",
+        "Järvenpää",
+        "Kajaani",
+        "Kemi",
+        "Masku",
+        "Tornio",
+        "Vanhakylä",
+        "Ylöjärvi"
+      ],
+      "page": 2,
+      "sourceEvidence": {
+        "pdfSha256": "380ac87e076cc74f58d3efa5610ea218582d67b209ff6539d3b91847c277d74f",
+        "heading": [
+          36.52429962158203,
+          94.06356048583984
+        ],
+        "price": [
+          51.87329864501953,
+          183.48501586914062,
+          84.16529846191406,
+          229.48501586914062
+        ]
+      }
+    },
+    {
+      "id": "eurospar:49/26:2:8",
+      "name": "fazer luumu- tai glögikuulat- tähtitorttu",
+      "category": "Hevi",
+      "offerPrice": 2,
+      "priceBasis": "multi-buy-total",
+      "multiUnit": {
+        "quantity": 3,
+        "unit": "kpl"
+      },
+      "normalPrice": "0,89",
+      "normalUnit": "kpl",
+      "unitPrice": "9,26–11,49",
+      "unitPriceUnit": "kg",
+      "size": null,
+      "packCount": null,
+      "discountPercent": null,
+      "restriction": null,
+      "isWeightedProduct": false,
+      "offerUnit": null,
+      "eans": [],
+      "identityStatus": "leaflet-only",
+      "identityReason": "Publisher PDF; EAN not inferred",
+      "chain": "EUROSPAR",
+      "storeType": "EUROSPAR",
+      "source": "EUROSPAR tarjouslehti",
+      "issue": "49/26",
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "stores": [
+        "Iisalmi",
+        "Joensuu",
+        "Järvenpää",
+        "Kajaani",
+        "Kemi",
+        "Masku",
+        "Tornio",
+        "Vanhakylä",
+        "Ylöjärvi"
+      ],
+      "page": 2,
+      "sourceEvidence": {
+        "pdfSha256": "380ac87e076cc74f58d3efa5610ea218582d67b209ff6539d3b91847c277d74f",
+        "heading": [
+          561.787109375,
+          591.5438232421875
+        ],
+        "price": [
+          575.057373046875,
+          722.4513549804688,
+          602.8973999023438,
+          782.4513549804688
+        ]
+      }
+    },
+    {
+      "id": "eurospar:49/26:2:5",
+      "name": "eesti pagar juustorulla 130 g",
+      "category": "Maitotuotteet",
+      "offerPrice": 2,
+      "priceBasis": "multi-buy-total",
+      "multiUnit": {
+        "quantity": 3,
+        "unit": "kpl"
+      },
+      "normalPrice": "0,99",
+      "normalUnit": "kpl",
+      "unitPrice": "5,13",
+      "unitPriceUnit": "kg",
+      "size": "130 g",
+      "packCount": null,
+      "discountPercent": null,
+      "restriction": null,
+      "isWeightedProduct": false,
+      "offerUnit": null,
+      "eans": [],
+      "identityStatus": "leaflet-only",
+      "identityReason": "Publisher PDF; EAN not inferred",
+      "chain": "EUROSPAR",
+      "storeType": "EUROSPAR",
+      "source": "EUROSPAR tarjouslehti",
+      "issue": "49/26",
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "stores": [
+        "Iisalmi",
+        "Joensuu",
+        "Järvenpää",
+        "Kajaani",
+        "Kemi",
+        "Masku",
+        "Tornio",
+        "Vanhakylä",
+        "Ylöjärvi"
+      ],
+      "page": 2,
+      "sourceEvidence": {
+        "pdfSha256": "380ac87e076cc74f58d3efa5610ea218582d67b209ff6539d3b91847c277d74f",
+        "heading": [
+          561.7871704101562,
+          341.7963562011719
+        ],
+        "price": [
+          575.057373046875,
+          473.591796875,
+          602.8973999023438,
+          533.591796875
+        ]
+      }
+    },
+    {
+      "id": "eurospar:49/26:2:11",
+      "name": "vaasan pitaleipä 100 g",
+      "category": "Leipomo",
+      "offerPrice": 0.79,
+      "priceBasis": "single-unit",
+      "multiUnit": null,
+      "normalPrice": "0,99",
+      "normalUnit": null,
+      "unitPrice": "7,90",
+      "unitPriceUnit": "kg",
+      "size": "100 g",
+      "packCount": null,
+      "discountPercent": null,
+      "restriction": null,
+      "isWeightedProduct": false,
+      "offerUnit": null,
+      "eans": [],
+      "identityStatus": "leaflet-only",
+      "identityReason": "Publisher PDF; EAN not inferred",
+      "chain": "EUROSPAR",
+      "storeType": "EUROSPAR",
+      "source": "EUROSPAR tarjouslehti",
+      "issue": "49/26",
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "stores": [
+        "Iisalmi",
+        "Joensuu",
+        "Järvenpää",
+        "Kajaani",
+        "Kemi",
+        "Masku",
+        "Tornio",
+        "Vanhakylä",
+        "Ylöjärvi"
+      ],
+      "page": 2,
+      "sourceEvidence": {
+        "pdfSha256": "380ac87e076cc74f58d3efa5610ea218582d67b209ff6539d3b91847c277d74f",
+        "heading": [
+          561.787109375,
+          841.5230102539062
+        ],
+        "price": [
+          575.2227172851562,
+          961.550537109375,
+          607.022705078125,
+          1021.550537109375
+        ]
+      }
+    },
+    {
+      "id": "eurospar:49/26:2:3",
+      "name": "atria perinteinen karjalan­ paisti 700 g",
+      "category": "Muut",
+      "offerPrice": 7.99,
+      "priceBasis": "single-unit",
+      "multiUnit": null,
+      "normalPrice": "8,99",
+      "normalUnit": null,
+      "unitPrice": "11,41",
+      "unitPriceUnit": "kg",
+      "size": "700 g",
+      "packCount": null,
+      "discountPercent": null,
+      "restriction": "Enintään 2 pkt/talous.",
+      "isWeightedProduct": false,
+      "offerUnit": null,
+      "eans": [],
+      "identityStatus": "leaflet-only",
+      "identityReason": "Publisher PDF; EAN not inferred",
+      "chain": "EUROSPAR",
+      "storeType": "EUROSPAR",
+      "source": "EUROSPAR tarjouslehti",
+      "issue": "49/26",
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "stores": [
+        "Iisalmi",
+        "Joensuu",
+        "Järvenpää",
+        "Kajaani",
+        "Kemi",
+        "Masku",
+        "Tornio",
+        "Vanhakylä",
+        "Ylöjärvi"
+      ],
+      "page": 2,
+      "sourceEvidence": {
+        "pdfSha256": "380ac87e076cc74f58d3efa5610ea218582d67b209ff6539d3b91847c277d74f",
+        "heading": [
+          288.9195861816406,
+          289.3950500488281
+        ],
+        "price": [
+          302.6903991699219,
+          392.0076904296875,
+          329.6903991699219,
+          452.0076904296875
+        ]
+      }
+    },
+    {
+      "id": "eurospar:49/26:2:1",
+      "name": "atria porsaan kasslerpala n. 2,5 kg",
+      "category": "Liha & makkarat",
+      "offerPrice": 5.99,
+      "priceBasis": "per-kg",
+      "multiUnit": null,
+      "normalPrice": "7,99",
+      "normalUnit": "kg",
+      "unitPrice": null,
+      "unitPriceUnit": null,
+      "size": "2,5 kg",
+      "packCount": null,
+      "discountPercent": null,
+      "restriction": "Enintään 2 kpl/talous.",
+      "isWeightedProduct": true,
+      "offerUnit": "kg",
+      "eans": [],
+      "identityStatus": "leaflet-only",
+      "identityReason": "Publisher PDF; EAN not inferred",
+      "chain": "EUROSPAR",
+      "storeType": "EUROSPAR",
+      "source": "EUROSPAR tarjouslehti",
+      "issue": "49/26",
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "stores": [
+        "Iisalmi",
+        "Joensuu",
+        "Järvenpää",
+        "Kajaani",
+        "Kemi",
+        "Masku",
+        "Tornio",
+        "Vanhakylä",
+        "Ylöjärvi"
+      ],
+      "page": 2,
+      "sourceEvidence": {
+        "pdfSha256": "380ac87e076cc74f58d3efa5610ea218582d67b209ff6539d3b91847c277d74f",
+        "heading": [
+          288.9195861816406,
+          93.7561264038086
+        ],
+        "price": [
+          303.0775146484375,
+          178.60308837890625,
+          330.4375305175781,
+          238.60308837890625
+        ]
+      }
+    },
+    {
+      "id": "eurospar:49/26:3:10",
+      "name": "elonen suomi-leivos 2 kpl/160 g",
+      "category": "Leipomo",
+      "offerPrice": 3.99,
+      "priceBasis": "single-unit",
+      "multiUnit": null,
+      "normalPrice": null,
+      "normalUnit": null,
+      "unitPrice": "24,94",
+      "unitPriceUnit": "kg",
+      "size": "160 g",
+      "packCount": null,
+      "discountPercent": null,
+      "restriction": null,
+      "isWeightedProduct": false,
+      "offerUnit": null,
+      "eans": [],
+      "identityStatus": "leaflet-only",
+      "identityReason": "Publisher PDF; EAN not inferred",
+      "chain": "EUROSPAR",
+      "storeType": "EUROSPAR",
+      "source": "EUROSPAR tarjouslehti",
+      "issue": "49/26",
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "stores": [
+        "Iisalmi",
+        "Joensuu",
+        "Järvenpää",
+        "Kajaani",
+        "Kemi",
         "Masku",
         "Tornio",
         "Vanhakylä",
@@ -1066,29 +1057,350 @@
       ],
       "page": 3,
       "sourceEvidence": {
-        "pdfSha256": "ab3abbed171f80cd395e3e452ee620a2546a128caa37275a8b2be34a55c04867",
+        "pdfSha256": "380ac87e076cc74f58d3efa5610ea218582d67b209ff6539d3b91847c277d74f",
         "heading": [
-          438.47149658203125,
-          98.3147201538086
+          26.065799713134766,
+          867.9644165039062
         ],
         "price": [
-          450.62530517578125,
-          154.8140869140625,
-          482.42529296875,
-          214.8140869140625
+          40.8838996887207,
+          964.5194091796875,
+          67.04389953613281,
+          1024.5194091796875
         ]
       }
     },
     {
-      "id": "eurospar:48/26:3:8",
-      "name": "spar sea shell konvehdit 250 g",
+      "id": "eurospar:49/26:3:12",
+      "name": "ingman creamy-jäätelöt 825–1800 ml ja magnumit 440 ml",
+      "category": "Pakasteet",
+      "offerPrice": 10,
+      "priceBasis": "multi-buy-total",
+      "multiUnit": {
+        "quantity": 3,
+        "unit": "pkt"
+      },
+      "normalPrice": "4,49–6,29",
+      "normalUnit": "pkt",
+      "unitPrice": "1,85–7,58",
+      "unitPriceUnit": "l",
+      "size": "825–1800 ml",
+      "packCount": null,
+      "discountPercent": null,
+      "restriction": null,
+      "isWeightedProduct": false,
+      "offerUnit": null,
+      "eans": [],
+      "identityStatus": "leaflet-only",
+      "identityReason": "Publisher PDF; EAN not inferred",
+      "chain": "EUROSPAR",
+      "storeType": "EUROSPAR",
+      "source": "EUROSPAR tarjouslehti",
+      "issue": "49/26",
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "stores": [
+        "Iisalmi",
+        "Joensuu",
+        "Järvenpää",
+        "Kajaani",
+        "Kemi",
+        "Masku",
+        "Tornio",
+        "Vanhakylä",
+        "Ylöjärvi"
+      ],
+      "page": 3,
+      "sourceEvidence": {
+        "pdfSha256": "380ac87e076cc74f58d3efa5610ea218582d67b209ff6539d3b91847c277d74f",
+        "heading": [
+          437.51971435546875,
+          867.9644165039062
+        ],
+        "price": [
+          450.05340576171875,
+          969.4011840820312,
+          486.7154235839844,
+          1015.4011840820312
+        ]
+      }
+    },
+    {
+      "id": "eurospar:49/26:3:6",
+      "name": "myllyn paras torttutaikinalevy 1 kg tai voitaikina 500 g",
       "category": "Muut",
-      "offerPrice": 3.99,
+      "offerPrice": 2.99,
       "priceBasis": "single-unit",
       "multiUnit": null,
-      "normalPrice": "4,99",
+      "normalPrice": "3,29–3,79",
       "normalUnit": null,
-      "unitPrice": "15,96",
+      "unitPrice": "2,99–5,98",
+      "unitPriceUnit": "kg",
+      "size": "1 kg",
+      "packCount": null,
+      "discountPercent": null,
+      "restriction": null,
+      "isWeightedProduct": false,
+      "offerUnit": null,
+      "eans": [],
+      "identityStatus": "leaflet-only",
+      "identityReason": "Publisher PDF; EAN not inferred",
+      "chain": "EUROSPAR",
+      "storeType": "EUROSPAR",
+      "source": "EUROSPAR tarjouslehti",
+      "issue": "49/26",
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "stores": [
+        "Iisalmi",
+        "Joensuu",
+        "Järvenpää",
+        "Kajaani",
+        "Kemi",
+        "Masku",
+        "Tornio",
+        "Vanhakylä",
+        "Ylöjärvi"
+      ],
+      "page": 3,
+      "sourceEvidence": {
+        "pdfSha256": "380ac87e076cc74f58d3efa5610ea218582d67b209ff6539d3b91847c277d74f",
+        "heading": [
+          25.452299118041992,
+          660.2839965820312
+        ],
+        "price": [
+          39.712398529052734,
+          756.8956909179688,
+          67.55239868164062,
+          816.8956909179688
+        ]
+      }
+    },
+    {
+      "id": "eurospar:49/26:3:8",
+      "name": "valio glögi 1 l",
+      "category": "Muut",
+      "offerPrice": 4,
+      "priceBasis": "single-unit",
+      "multiUnit": null,
+      "normalPrice": "2,29",
+      "normalUnit": null,
+      "unitPrice": "2,00",
+      "unitPriceUnit": "l",
+      "size": null,
+      "packCount": null,
+      "discountPercent": null,
+      "restriction": null,
+      "isWeightedProduct": false,
+      "offerUnit": null,
+      "eans": [],
+      "identityStatus": "leaflet-only",
+      "identityReason": "Publisher PDF; EAN not inferred",
+      "chain": "EUROSPAR",
+      "storeType": "EUROSPAR",
+      "source": "EUROSPAR tarjouslehti",
+      "issue": "49/26",
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "stores": [
+        "Iisalmi",
+        "Joensuu",
+        "Järvenpää",
+        "Kajaani",
+        "Kemi",
+        "Masku",
+        "Tornio",
+        "Vanhakylä",
+        "Ylöjärvi"
+      ],
+      "page": 3,
+      "sourceEvidence": {
+        "pdfSha256": "380ac87e076cc74f58d3efa5610ea218582d67b209ff6539d3b91847c277d74f",
+        "heading": [
+          438.45208740234375,
+          660.2839965820312
+        ],
+        "price": [
+          450.7862854003906,
+          756.8956909179688,
+          480.0662841796875,
+          816.8956909179688
+        ]
+      }
+    },
+    {
+      "id": "eurospar:49/26:3:11",
+      "name": "valio herkuttelu- kolmiojuustot",
+      "category": "Maitotuotteet",
+      "offerPrice": 5.49,
+      "priceBasis": "single-unit",
+      "multiUnit": null,
+      "normalPrice": "6,55–6,75",
+      "normalUnit": null,
+      "unitPrice": "18,30",
+      "unitPriceUnit": "kg",
+      "size": null,
+      "packCount": null,
+      "discountPercent": null,
+      "restriction": null,
+      "isWeightedProduct": false,
+      "offerUnit": null,
+      "eans": [],
+      "identityStatus": "leaflet-only",
+      "identityReason": "Publisher PDF; EAN not inferred",
+      "chain": "EUROSPAR",
+      "storeType": "EUROSPAR",
+      "source": "EUROSPAR tarjouslehti",
+      "issue": "49/26",
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "stores": [
+        "Iisalmi",
+        "Joensuu",
+        "Järvenpää",
+        "Kajaani",
+        "Kemi",
+        "Masku",
+        "Tornio",
+        "Vanhakylä",
+        "Ylöjärvi"
+      ],
+      "page": 3,
+      "sourceEvidence": {
+        "pdfSha256": "380ac87e076cc74f58d3efa5610ea218582d67b209ff6539d3b91847c277d74f",
+        "heading": [
+          231.73159790039062,
+          867.9644165039062
+        ],
+        "price": [
+          246.15260314941406,
+          964.5194091796875,
+          273.5126037597656,
+          1024.5194091796875
+        ]
+      }
+    },
+    {
+      "id": "eurospar:49/26:3:9",
+      "name": "valio maitojuoma kiehu 1 l",
+      "category": "Maitotuotteet",
+      "offerPrice": 3.5,
+      "priceBasis": "single-unit",
+      "multiUnit": null,
+      "normalPrice": "2,39",
+      "normalUnit": null,
+      "unitPrice": "1,75",
+      "unitPriceUnit": "l",
+      "size": null,
+      "packCount": null,
+      "discountPercent": null,
+      "restriction": null,
+      "isWeightedProduct": false,
+      "offerUnit": null,
+      "eans": [],
+      "identityStatus": "leaflet-only",
+      "identityReason": "Publisher PDF; EAN not inferred",
+      "chain": "EUROSPAR",
+      "storeType": "EUROSPAR",
+      "source": "EUROSPAR tarjouslehti",
+      "issue": "49/26",
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "stores": [
+        "Iisalmi",
+        "Joensuu",
+        "Järvenpää",
+        "Kajaani",
+        "Kemi",
+        "Masku",
+        "Tornio",
+        "Vanhakylä",
+        "Ylöjärvi"
+      ],
+      "page": 3,
+      "sourceEvidence": {
+        "pdfSha256": "380ac87e076cc74f58d3efa5610ea218582d67b209ff6539d3b91847c277d74f",
+        "heading": [
+          644.1522216796875,
+          660.2839965820312
+        ],
+        "price": [
+          659.0783081054688,
+          756.8956909179688,
+          685.23828125,
+          816.8956909179688
+        ]
+      }
+    },
+    {
+      "id": "eurospar:49/26:3:13",
+      "name": "valio profeel proteiinivanukkaat ja - mousset 150–185 g",
+      "category": "Maitotuotteet",
+      "offerPrice": 5,
+      "priceBasis": "multi-buy-total",
+      "multiUnit": {
+        "quantity": 4,
+        "unit": "kpl"
+      },
+      "normalPrice": "1,44–1,49",
+      "normalUnit": "kpl",
+      "unitPrice": "6,76–8,33",
+      "unitPriceUnit": "kg",
+      "size": "150–185 g",
+      "packCount": null,
+      "discountPercent": null,
+      "restriction": null,
+      "isWeightedProduct": false,
+      "offerUnit": null,
+      "eans": [],
+      "identityStatus": "leaflet-only",
+      "identityReason": "Publisher PDF; EAN not inferred",
+      "chain": "EUROSPAR",
+      "storeType": "EUROSPAR",
+      "source": "EUROSPAR tarjouslehti",
+      "issue": "49/26",
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "stores": [
+        "Iisalmi",
+        "Joensuu",
+        "Järvenpää",
+        "Kajaani",
+        "Kemi",
+        "Masku",
+        "Tornio",
+        "Vanhakylä",
+        "Ylöjärvi"
+      ],
+      "page": 3,
+      "sourceEvidence": {
+        "pdfSha256": "380ac87e076cc74f58d3efa5610ea218582d67b209ff6539d3b91847c277d74f",
+        "heading": [
+          644.1724853515625,
+          867.9644165039062
+        ],
+        "price": [
+          657.2866821289062,
+          964.5194091796875,
+          684.6466674804688,
+          1024.5194091796875
+        ]
+      }
+    },
+    {
+      "id": "eurospar:49/26:3:7",
+      "name": "valio oltermanni 250 g",
+      "category": "Muut",
+      "offerPrice": 4,
+      "priceBasis": "multi-buy-total",
+      "multiUnit": {
+        "quantity": 2,
+        "unit": "kpl"
+      },
+      "normalPrice": "2,49",
+      "normalUnit": "kpl",
+      "unitPrice": "8,00",
       "unitPriceUnit": "kg",
       "size": "250 g",
       "packCount": null,
@@ -1102,15 +1414,15 @@
       "chain": "EUROSPAR",
       "storeType": "EUROSPAR",
       "source": "EUROSPAR tarjouslehti",
-      "issue": "48/26",
-      "validFrom": "2026-11-26",
-      "validTo": "2026-11-29",
+      "issue": "49/26",
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
       "stores": [
         "Iisalmi",
         "Joensuu",
         "Järvenpää",
-        "Kajaani Lehtikangas",
-        "Kemi Tervaharju",
+        "Kajaani",
+        "Kemi",
         "Masku",
         "Tornio",
         "Vanhakylä",
@@ -1118,184 +1430,239 @@
       ],
       "page": 3,
       "sourceEvidence": {
-        "pdfSha256": "ab3abbed171f80cd395e3e452ee620a2546a128caa37275a8b2be34a55c04867",
+        "pdfSha256": "380ac87e076cc74f58d3efa5610ea218582d67b209ff6539d3b91847c277d74f",
+        "heading": [
+          231.73159790039062,
+          660.2839965820312
+        ],
+        "price": [
+          244.06590270996094,
+          756.8956909179688,
+          273.3459167480469,
+          816.8956909179688
+        ]
+      }
+    },
+    {
+      "id": "eurospar:49/26:3:3",
+      "name": "spar cookies 150–200 g",
+      "category": "Muut",
+      "offerPrice": 3,
+      "priceBasis": "multi-buy-total",
+      "multiUnit": {
+        "quantity": 2,
+        "unit": "kpl"
+      },
+      "normalPrice": "1,59–1,99",
+      "normalUnit": "kpl",
+      "unitPrice": "7,50–10,00",
+      "unitPriceUnit": "kg",
+      "size": "150–200 g",
+      "packCount": null,
+      "discountPercent": null,
+      "restriction": null,
+      "isWeightedProduct": false,
+      "offerUnit": null,
+      "eans": [],
+      "identityStatus": "leaflet-only",
+      "identityReason": "Publisher PDF; EAN not inferred",
+      "chain": "EUROSPAR",
+      "storeType": "EUROSPAR",
+      "source": "EUROSPAR tarjouslehti",
+      "issue": "49/26",
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "stores": [
+        "Iisalmi",
+        "Joensuu",
+        "Järvenpää",
+        "Kajaani",
+        "Kemi",
+        "Masku",
+        "Tornio",
+        "Vanhakylä",
+        "Ylöjärvi"
+      ],
+      "page": 3,
+      "sourceEvidence": {
+        "pdfSha256": "380ac87e076cc74f58d3efa5610ea218582d67b209ff6539d3b91847c277d74f",
+        "heading": [
+          438.47149658203125,
+          261.3075256347656
+        ],
+        "price": [
+          452.23968505859375,
+          321.26434326171875,
+          478.3996887207031,
+          381.26434326171875
+        ]
+      }
+    },
+    {
+      "id": "eurospar:49/26:3:5",
+      "name": "spar duo levite",
+      "category": "Muut",
+      "offerPrice": 2.59,
+      "priceBasis": "single-unit",
+      "multiUnit": null,
+      "normalPrice": null,
+      "normalUnit": null,
+      "unitPrice": "6,48",
+      "unitPriceUnit": "kg",
+      "size": null,
+      "packCount": null,
+      "discountPercent": null,
+      "restriction": null,
+      "isWeightedProduct": false,
+      "offerUnit": null,
+      "eans": [],
+      "identityStatus": "leaflet-only",
+      "identityReason": "Publisher PDF; EAN not inferred",
+      "chain": "EUROSPAR",
+      "storeType": "EUROSPAR",
+      "source": "EUROSPAR tarjouslehti",
+      "issue": "49/26",
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "stores": [
+        "Iisalmi",
+        "Joensuu",
+        "Järvenpää",
+        "Kajaani",
+        "Kemi",
+        "Masku",
+        "Tornio",
+        "Vanhakylä",
+        "Ylöjärvi"
+      ],
+      "page": 3,
+      "sourceEvidence": {
+        "pdfSha256": "380ac87e076cc74f58d3efa5610ea218582d67b209ff6539d3b91847c277d74f",
         "heading": [
           438.47149658203125,
           428.3821105957031
         ],
         "price": [
-          453.28961181640625,
+          453.3848876953125,
           486.29803466796875,
-          479.4496154785156,
+          481.2248840332031,
           546.2980346679688
         ]
       }
     },
     {
-      "id": "eurospar:48/26:3:3",
-      "name": "vihreä keiju jääsalaatti",
-      "category": "Hevi",
+      "id": "eurospar:49/26:3:2",
+      "name": "spar pikakahvi classic 100 g",
+      "category": "Muut",
+      "offerPrice": 3.29,
+      "priceBasis": "single-unit",
+      "multiUnit": null,
+      "normalPrice": null,
+      "normalUnit": null,
+      "unitPrice": "32,90",
+      "unitPriceUnit": "kg",
+      "size": "100 g",
+      "packCount": null,
+      "discountPercent": null,
+      "restriction": null,
+      "isWeightedProduct": false,
+      "offerUnit": null,
+      "eans": [],
+      "identityStatus": "leaflet-only",
+      "identityReason": "Publisher PDF; EAN not inferred",
+      "chain": "EUROSPAR",
+      "storeType": "EUROSPAR",
+      "source": "EUROSPAR tarjouslehti",
+      "issue": "49/26",
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "stores": [
+        "Iisalmi",
+        "Joensuu",
+        "Järvenpää",
+        "Kajaani",
+        "Kemi",
+        "Masku",
+        "Tornio",
+        "Vanhakylä",
+        "Ylöjärvi"
+      ],
+      "page": 3,
+      "sourceEvidence": {
+        "pdfSha256": "380ac87e076cc74f58d3efa5610ea218582d67b209ff6539d3b91847c277d74f",
+        "heading": [
+          438.47149658203125,
+          98.3147201538086
+        ],
+        "price": [
+          454.0445861816406,
+          154.73199462890625,
+          480.20458984375,
+          214.73199462890625
+        ]
+      }
+    },
+    {
+      "id": "eurospar:49/26:3:4",
+      "name": "porkkana- ja lanttusose 1 kg",
+      "category": "Liha & makkarat",
+      "offerPrice": 3.69,
+      "priceBasis": "single-unit",
+      "multiUnit": null,
+      "normalPrice": "4,99",
+      "normalUnit": null,
+      "unitPrice": null,
+      "unitPriceUnit": null,
+      "size": "1 kg",
+      "packCount": null,
+      "discountPercent": null,
+      "restriction": null,
+      "isWeightedProduct": false,
+      "offerUnit": null,
+      "eans": [],
+      "identityStatus": "leaflet-only",
+      "identityReason": "Publisher PDF; EAN not inferred",
+      "chain": "EUROSPAR",
+      "storeType": "EUROSPAR",
+      "source": "EUROSPAR tarjouslehti",
+      "issue": "49/26",
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "stores": [
+        "Iisalmi",
+        "Joensuu",
+        "Järvenpää",
+        "Kajaani",
+        "Kemi",
+        "Masku",
+        "Tornio",
+        "Vanhakylä",
+        "Ylöjärvi"
+      ],
+      "page": 3,
+      "sourceEvidence": {
+        "pdfSha256": "380ac87e076cc74f58d3efa5610ea218582d67b209ff6539d3b91847c277d74f",
+        "heading": [
+          30.026100158691406,
+          417.0114440917969
+        ],
+        "price": [
+          44.92380142211914,
+          486.29803466796875,
+          71.08380126953125,
+          546.2980346679688
+        ]
+      }
+    },
+    {
+      "id": "eurospar:49/26:3:1",
+      "name": "hevin euron päivät",
+      "category": "Muut",
       "offerPrice": 1,
       "priceBasis": "single-unit",
       "multiUnit": null,
       "normalPrice": null,
       "normalUnit": null,
-      "unitPrice": "10,00",
-      "unitPriceUnit": "kg",
-      "size": null,
-      "packCount": null,
-      "discountPercent": null,
-      "restriction": null,
-      "isWeightedProduct": false,
-      "offerUnit": null,
-      "eans": [],
-      "identityStatus": "leaflet-only",
-      "identityReason": "Publisher PDF; EAN not inferred",
-      "chain": "EUROSPAR",
-      "storeType": "EUROSPAR",
-      "source": "EUROSPAR tarjouslehti",
-      "issue": "48/26",
-      "validFrom": "2026-11-26",
-      "validTo": "2026-11-29",
-      "stores": [
-        "Iisalmi",
-        "Joensuu",
-        "Järvenpää",
-        "Kajaani Lehtikangas",
-        "Kemi Tervaharju",
-        "Masku",
-        "Tornio",
-        "Vanhakylä",
-        "Ylöjärvi"
-      ],
-      "page": 3,
-      "sourceEvidence": {
-        "pdfSha256": "ab3abbed171f80cd395e3e452ee620a2546a128caa37275a8b2be34a55c04867",
-        "heading": [
-          223.22860717773438,
-          98.34590911865234
-        ],
-        "price": [
-          241.59579467773438,
-          154.8140869140625,
-          258.87579345703125,
-          214.8140869140625
-        ]
-      }
-    },
-    {
-      "id": "eurospar:48/26:3:7",
-      "name": "makea pensasmustikka 125 g",
-      "category": "Muut",
-      "offerPrice": 1.99,
-      "priceBasis": "single-unit",
-      "multiUnit": null,
-      "normalPrice": null,
-      "normalUnit": null,
-      "unitPrice": "15,92",
-      "unitPriceUnit": "kg",
-      "size": "125 g",
-      "packCount": null,
-      "discountPercent": null,
-      "restriction": null,
-      "isWeightedProduct": false,
-      "offerUnit": null,
-      "eans": [],
-      "identityStatus": "leaflet-only",
-      "identityReason": "Publisher PDF; EAN not inferred",
-      "chain": "EUROSPAR",
-      "storeType": "EUROSPAR",
-      "source": "EUROSPAR tarjouslehti",
-      "issue": "48/26",
-      "validFrom": "2026-11-26",
-      "validTo": "2026-11-29",
-      "stores": [
-        "Iisalmi",
-        "Joensuu",
-        "Järvenpää",
-        "Kajaani Lehtikangas",
-        "Kemi Tervaharju",
-        "Masku",
-        "Tornio",
-        "Vanhakylä",
-        "Ylöjärvi"
-      ],
-      "page": 3,
-      "sourceEvidence": {
-        "pdfSha256": "ab3abbed171f80cd395e3e452ee620a2546a128caa37275a8b2be34a55c04867",
-        "heading": [
-          26.139801025390625,
-          417.1824645996094
-        ],
-        "price": [
-          45.5010986328125,
-          486.29803466796875,
-          62.781097412109375,
-          546.2980346679688
-        ]
-      }
-    },
-    {
-      "id": "eurospar:48/26:3:10",
-      "name": "elonen pipari-karpalo- kermapulla 2 kpl/210 g",
-      "category": "Leipomo",
-      "offerPrice": 3.99,
-      "priceBasis": "single-unit",
-      "multiUnit": null,
-      "normalPrice": "4,49",
-      "normalUnit": null,
-      "unitPrice": "19,00",
-      "unitPriceUnit": "kg",
-      "size": "210 g",
-      "packCount": null,
-      "discountPercent": null,
-      "restriction": null,
-      "isWeightedProduct": false,
-      "offerUnit": null,
-      "eans": [],
-      "identityStatus": "leaflet-only",
-      "identityReason": "Publisher PDF; EAN not inferred",
-      "chain": "EUROSPAR",
-      "storeType": "EUROSPAR",
-      "source": "EUROSPAR tarjouslehti",
-      "issue": "48/26",
-      "validFrom": "2026-11-26",
-      "validTo": "2026-11-29",
-      "stores": [
-        "Iisalmi",
-        "Joensuu",
-        "Järvenpää",
-        "Kajaani Lehtikangas",
-        "Kemi Tervaharju",
-        "Masku",
-        "Tornio",
-        "Vanhakylä",
-        "Ylöjärvi"
-      ],
-      "page": 3,
-      "sourceEvidence": {
-        "pdfSha256": "ab3abbed171f80cd395e3e452ee620a2546a128caa37275a8b2be34a55c04867",
-        "heading": [
-          24.86400032043457,
-          660.2485961914062
-        ],
-        "price": [
-          39.68220138549805,
-          755.1100463867188,
-          65.84220123291016,
-          815.1100463867188
-        ]
-      }
-    },
-    {
-      "id": "eurospar:48/26:3:17",
-      "name": "valio hehku- juomat",
-      "category": "Muut",
-      "offerPrice": 2.79,
-      "priceBasis": "single-unit",
-      "multiUnit": null,
-      "normalPrice": "2,99",
-      "normalUnit": null,
       "unitPrice": null,
       "unitPriceUnit": null,
       "size": null,
@@ -1310,15 +1677,15 @@
       "chain": "EUROSPAR",
       "storeType": "EUROSPAR",
       "source": "EUROSPAR tarjouslehti",
-      "issue": "48/26",
-      "validFrom": "2026-11-26",
-      "validTo": "2026-11-29",
+      "issue": "49/26",
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
       "stores": [
         "Iisalmi",
         "Joensuu",
         "Järvenpää",
-        "Kajaani Lehtikangas",
-        "Kemi Tervaharju",
+        "Kajaani",
+        "Kemi",
         "Masku",
         "Tornio",
         "Vanhakylä",
@@ -1326,603 +1693,16 @@
       ],
       "page": 3,
       "sourceEvidence": {
-        "pdfSha256": "ab3abbed171f80cd395e3e452ee620a2546a128caa37275a8b2be34a55c04867",
+        "pdfSha256": "380ac87e076cc74f58d3efa5610ea218582d67b209ff6539d3b91847c277d74f",
         "heading": [
-          644.739501953125,
-          867.849609375
+          27.329999923706055,
+          86.9448471069336
         ],
         "price": [
-          659.8494262695312,
-          962.1100463867188,
-          687.689453125,
-          1022.1100463867188
-        ]
-      }
-    },
-    {
-      "id": "eurospar:48/26:3:13",
-      "name": "arla kalinka- jogurtti",
-      "category": "Maitotuotteet",
-      "offerPrice": 5,
-      "priceBasis": "multi-buy-total",
-      "multiUnit": {
-        "quantity": 10,
-        "unit": "kpl"
-      },
-      "normalPrice": "0,59",
-      "normalUnit": "kpl",
-      "unitPrice": "3,33",
-      "unitPriceUnit": "kg",
-      "size": null,
-      "packCount": null,
-      "discountPercent": null,
-      "restriction": null,
-      "isWeightedProduct": false,
-      "offerUnit": null,
-      "eans": [],
-      "identityStatus": "leaflet-only",
-      "identityReason": "Publisher PDF; EAN not inferred",
-      "chain": "EUROSPAR",
-      "storeType": "EUROSPAR",
-      "source": "EUROSPAR tarjouslehti",
-      "issue": "48/26",
-      "validFrom": "2026-11-26",
-      "validTo": "2026-11-29",
-      "stores": [
-        "Iisalmi",
-        "Joensuu",
-        "Järvenpää",
-        "Kajaani Lehtikangas",
-        "Kemi Tervaharju",
-        "Masku",
-        "Tornio",
-        "Vanhakylä",
-        "Ylöjärvi"
-      ],
-      "page": 3,
-      "sourceEvidence": {
-        "pdfSha256": "ab3abbed171f80cd395e3e452ee620a2546a128caa37275a8b2be34a55c04867",
-        "heading": [
-          644.739501953125,
-          660.2485961914062
-        ],
-        "price": [
-          657.8536987304688,
-          755.1100463867188,
-          685.2136840820312,
-          815.1100463867188
-        ]
-      }
-    },
-    {
-      "id": "eurospar:48/26:3:16",
-      "name": "forssan punajuuri-, italian- ja perunasalaatti 400 g",
-      "category": "Hevi",
-      "offerPrice": 4,
-      "priceBasis": "multi-buy-total",
-      "multiUnit": {
-        "quantity": 2,
-        "unit": "kpl"
-      },
-      "normalPrice": "2,49",
-      "normalUnit": "kpl",
-      "unitPrice": "5,00",
-      "unitPriceUnit": "kg",
-      "size": "400 g",
-      "packCount": null,
-      "discountPercent": null,
-      "restriction": null,
-      "isWeightedProduct": false,
-      "offerUnit": null,
-      "eans": [],
-      "identityStatus": "leaflet-only",
-      "identityReason": "Publisher PDF; EAN not inferred",
-      "chain": "EUROSPAR",
-      "storeType": "EUROSPAR",
-      "source": "EUROSPAR tarjouslehti",
-      "issue": "48/26",
-      "validFrom": "2026-11-26",
-      "validTo": "2026-11-29",
-      "stores": [
-        "Iisalmi",
-        "Joensuu",
-        "Järvenpää",
-        "Kajaani Lehtikangas",
-        "Kemi Tervaharju",
-        "Masku",
-        "Tornio",
-        "Vanhakylä",
-        "Ylöjärvi"
-      ],
-      "page": 3,
-      "sourceEvidence": {
-        "pdfSha256": "ab3abbed171f80cd395e3e452ee620a2546a128caa37275a8b2be34a55c04867",
-        "heading": [
-          438.45208740234375,
-          867.849609375
-        ],
-        "price": [
-          450.7862854003906,
-          962.1100463867188,
-          480.0662841796875,
-          1022.1100463867188
-        ]
-      }
-    },
-    {
-      "id": "eurospar:48/26:3:14",
-      "name": "porokylän korpikulkijan palaleivät",
-      "category": "Leipomo",
-      "offerPrice": 1.79,
-      "priceBasis": "single-unit",
-      "multiUnit": null,
-      "normalPrice": "2,19",
-      "normalUnit": null,
-      "unitPrice": "5,42–6,63",
-      "unitPriceUnit": "kg",
-      "size": null,
-      "packCount": null,
-      "discountPercent": null,
-      "restriction": null,
-      "isWeightedProduct": false,
-      "offerUnit": null,
-      "eans": [],
-      "identityStatus": "leaflet-only",
-      "identityReason": "Publisher PDF; EAN not inferred",
-      "chain": "EUROSPAR",
-      "storeType": "EUROSPAR",
-      "source": "EUROSPAR tarjouslehti",
-      "issue": "48/26",
-      "validFrom": "2026-11-26",
-      "validTo": "2026-11-29",
-      "stores": [
-        "Iisalmi",
-        "Joensuu",
-        "Järvenpää",
-        "Kajaani Lehtikangas",
-        "Kemi Tervaharju",
-        "Masku",
-        "Tornio",
-        "Vanhakylä",
-        "Ylöjärvi"
-      ],
-      "page": 3,
-      "sourceEvidence": {
-        "pdfSha256": "ab3abbed171f80cd395e3e452ee620a2546a128caa37275a8b2be34a55c04867",
-        "heading": [
-          24.358600616455078,
-          867.849609375
-        ],
-        "price": [
-          44.41230010986328,
-          962.1100463867188,
-          61.692298889160156,
-          1022.1100463867188
-        ]
-      }
-    },
-    {
-      "id": "eurospar:48/26:3:15",
-      "name": "valio viola tuorejuusto 200 g",
-      "category": "Maitotuotteet",
-      "offerPrice": 4,
-      "priceBasis": "multi-buy-total",
-      "multiUnit": {
-        "quantity": 2,
-        "unit": "kpl"
-      },
-      "normalPrice": "2,39",
-      "normalUnit": "kpl",
-      "unitPrice": "10,00",
-      "unitPriceUnit": "kg",
-      "size": "200 g",
-      "packCount": null,
-      "discountPercent": null,
-      "restriction": null,
-      "isWeightedProduct": false,
-      "offerUnit": null,
-      "eans": [],
-      "identityStatus": "leaflet-only",
-      "identityReason": "Publisher PDF; EAN not inferred",
-      "chain": "EUROSPAR",
-      "storeType": "EUROSPAR",
-      "source": "EUROSPAR tarjouslehti",
-      "issue": "48/26",
-      "validFrom": "2026-11-26",
-      "validTo": "2026-11-29",
-      "stores": [
-        "Iisalmi",
-        "Joensuu",
-        "Järvenpää",
-        "Kajaani Lehtikangas",
-        "Kemi Tervaharju",
-        "Masku",
-        "Tornio",
-        "Vanhakylä",
-        "Ylöjärvi"
-      ],
-      "page": 3,
-      "sourceEvidence": {
-        "pdfSha256": "ab3abbed171f80cd395e3e452ee620a2546a128caa37275a8b2be34a55c04867",
-        "heading": [
-          231.4481964111328,
-          867.849609375
-        ],
-        "price": [
-          243.7823944091797,
-          962.1100463867188,
-          273.0624084472656,
-          1022.1100463867188
-        ]
-      }
-    },
-    {
-      "id": "eurospar:48/26:3:12",
-      "name": "valio kerros­ viili 200 g",
-      "category": "Muut",
-      "offerPrice": 3,
-      "priceBasis": "multi-buy-total",
-      "multiUnit": {
-        "quantity": 4,
-        "unit": "kpl"
-      },
-      "normalPrice": "0,95",
-      "normalUnit": "kpl",
-      "unitPrice": "3,75",
-      "unitPriceUnit": "kg",
-      "size": "200 g",
-      "packCount": null,
-      "discountPercent": null,
-      "restriction": null,
-      "isWeightedProduct": false,
-      "offerUnit": null,
-      "eans": [],
-      "identityStatus": "leaflet-only",
-      "identityReason": "Publisher PDF; EAN not inferred",
-      "chain": "EUROSPAR",
-      "storeType": "EUROSPAR",
-      "source": "EUROSPAR tarjouslehti",
-      "issue": "48/26",
-      "validFrom": "2026-11-26",
-      "validTo": "2026-11-29",
-      "stores": [
-        "Iisalmi",
-        "Joensuu",
-        "Järvenpää",
-        "Kajaani Lehtikangas",
-        "Kemi Tervaharju",
-        "Masku",
-        "Tornio",
-        "Vanhakylä",
-        "Ylöjärvi"
-      ],
-      "page": 3,
-      "sourceEvidence": {
-        "pdfSha256": "ab3abbed171f80cd395e3e452ee620a2546a128caa37275a8b2be34a55c04867",
-        "heading": [
-          436.7380065917969,
-          660.2485961914062
-        ],
-        "price": [
-          450.50628662109375,
-          755.1100463867188,
-          476.6662902832031,
-          815.1100463867188
-        ]
-      }
-    },
-    {
-      "id": "eurospar:48/26:3:11",
-      "name": "fazer maito- ja makusuklaalevyt",
-      "category": "Maitotuotteet",
-      "offerPrice": 11,
-      "priceBasis": "multi-buy-total",
-      "multiUnit": {
-        "quantity": 5,
-        "unit": "kpl"
-      },
-      "normalPrice": "3,75–3,99",
-      "normalUnit": "kpl",
-      "unitPrice": "11,00–12,22",
-      "unitPriceUnit": "kg",
-      "size": null,
-      "packCount": null,
-      "discountPercent": null,
-      "restriction": null,
-      "isWeightedProduct": false,
-      "offerUnit": null,
-      "eans": [],
-      "identityStatus": "leaflet-only",
-      "identityReason": "Publisher PDF; EAN not inferred",
-      "chain": "EUROSPAR",
-      "storeType": "EUROSPAR",
-      "source": "EUROSPAR tarjouslehti",
-      "issue": "48/26",
-      "validFrom": "2026-11-26",
-      "validTo": "2026-11-29",
-      "stores": [
-        "Iisalmi",
-        "Joensuu",
-        "Järvenpää",
-        "Kajaani Lehtikangas",
-        "Kemi Tervaharju",
-        "Masku",
-        "Tornio",
-        "Vanhakylä",
-        "Ylöjärvi"
-      ],
-      "page": 3,
-      "sourceEvidence": {
-        "pdfSha256": "ab3abbed171f80cd395e3e452ee620a2546a128caa37275a8b2be34a55c04867",
-        "heading": [
-          231.44810485839844,
-          660.2485961914062
-        ],
-        "price": [
-          249.435302734375,
-          759.9918212890625,
-          275.10333251953125,
-          805.9918212890625
-        ]
-      }
-    },
-    {
-      "id": "eurospar:48/26:3:6",
-      "name": "spar pastakastike",
-      "category": "Muut",
-      "offerPrice": 1.69,
-      "priceBasis": "single-unit",
-      "multiUnit": null,
-      "normalPrice": "1,69–1,99",
-      "normalUnit": null,
-      "unitPrice": "4,23–4,33",
-      "unitPriceUnit": "kg",
-      "size": null,
-      "packCount": null,
-      "discountPercent": null,
-      "restriction": null,
-      "isWeightedProduct": false,
-      "offerUnit": null,
-      "eans": [],
-      "identityStatus": "leaflet-only",
-      "identityReason": "Publisher PDF; EAN not inferred",
-      "chain": "EUROSPAR",
-      "storeType": "EUROSPAR",
-      "source": "EUROSPAR tarjouslehti",
-      "issue": "48/26",
-      "validFrom": "2026-11-26",
-      "validTo": "2026-11-29",
-      "stores": [
-        "Iisalmi",
-        "Joensuu",
-        "Järvenpää",
-        "Kajaani Lehtikangas",
-        "Kemi Tervaharju",
-        "Masku",
-        "Tornio",
-        "Vanhakylä",
-        "Ylöjärvi"
-      ],
-      "page": 3,
-      "sourceEvidence": {
-        "pdfSha256": "ab3abbed171f80cd395e3e452ee620a2546a128caa37275a8b2be34a55c04867",
-        "heading": [
-          438.47149658203125,
-          263.3484191894531
-        ],
-        "price": [
-          457.9678039550781,
-          321.26434326171875,
-          475.247802734375,
-          381.26434326171875
-        ]
-      }
-    },
-    {
-      "id": "eurospar:48/26:3:1",
-      "name": "makea mango",
-      "category": "Muut",
-      "offerPrice": 2.99,
-      "priceBasis": "per-kg",
-      "multiUnit": null,
-      "normalPrice": null,
-      "normalUnit": null,
-      "unitPrice": null,
-      "unitPriceUnit": null,
-      "size": null,
-      "packCount": null,
-      "discountPercent": null,
-      "restriction": null,
-      "isWeightedProduct": true,
-      "offerUnit": "kg",
-      "eans": [],
-      "identityStatus": "leaflet-only",
-      "identityReason": "Publisher PDF; EAN not inferred",
-      "chain": "EUROSPAR",
-      "storeType": "EUROSPAR",
-      "source": "EUROSPAR tarjouslehti",
-      "issue": "48/26",
-      "validFrom": "2026-11-26",
-      "validTo": "2026-11-29",
-      "stores": [
-        "Iisalmi",
-        "Joensuu",
-        "Järvenpää",
-        "Kajaani Lehtikangas",
-        "Kemi Tervaharju",
-        "Masku",
-        "Tornio",
-        "Vanhakylä",
-        "Ylöjärvi"
-      ],
-      "page": 3,
-      "sourceEvidence": {
-        "pdfSha256": "ab3abbed171f80cd395e3e452ee620a2546a128caa37275a8b2be34a55c04867",
-        "heading": [
-          26.141498565673828,
-          86.9765853881836
-        ],
-        "price": [
-          40.40420150756836,
-          154.8140869140625,
-          68.24420166015625,
-          214.8140869140625
-        ]
-      }
-    },
-    {
-      "id": "eurospar:48/26:3:5",
-      "name": "granaattiomena",
-      "category": "Hevi",
-      "offerPrice": 3.99,
-      "priceBasis": "per-kg",
-      "multiUnit": null,
-      "normalPrice": null,
-      "normalUnit": null,
-      "unitPrice": null,
-      "unitPriceUnit": null,
-      "size": null,
-      "packCount": null,
-      "discountPercent": null,
-      "restriction": null,
-      "isWeightedProduct": true,
-      "offerUnit": "kg",
-      "eans": [],
-      "identityStatus": "leaflet-only",
-      "identityReason": "Publisher PDF; EAN not inferred",
-      "chain": "EUROSPAR",
-      "storeType": "EUROSPAR",
-      "source": "EUROSPAR tarjouslehti",
-      "issue": "48/26",
-      "validFrom": "2026-11-26",
-      "validTo": "2026-11-29",
-      "stores": [
-        "Iisalmi",
-        "Joensuu",
-        "Järvenpää",
-        "Kajaani Lehtikangas",
-        "Kemi Tervaharju",
-        "Masku",
-        "Tornio",
-        "Vanhakylä",
-        "Ylöjärvi"
-      ],
-      "page": 3,
-      "sourceEvidence": {
-        "pdfSha256": "ab3abbed171f80cd395e3e452ee620a2546a128caa37275a8b2be34a55c04867",
-        "heading": [
-          223.22840881347656,
-          251.95974731445312
-        ],
-        "price": [
-          238.0467071533203,
-          321.26434326171875,
-          264.2066955566406,
-          381.26434326171875
-        ]
-      }
-    },
-    {
-      "id": "eurospar:48/26:3:4",
-      "name": "omena punainen 1 kg",
-      "category": "Hevi",
-      "offerPrice": 1.19,
-      "priceBasis": "single-unit",
-      "multiUnit": null,
-      "normalPrice": null,
-      "normalUnit": null,
-      "unitPrice": null,
-      "unitPriceUnit": null,
-      "size": "1 kg",
-      "packCount": null,
-      "discountPercent": null,
-      "restriction": null,
-      "isWeightedProduct": false,
-      "offerUnit": null,
-      "eans": [],
-      "identityStatus": "leaflet-only",
-      "identityReason": "Publisher PDF; EAN not inferred",
-      "chain": "EUROSPAR",
-      "storeType": "EUROSPAR",
-      "source": "EUROSPAR tarjouslehti",
-      "issue": "48/26",
-      "validFrom": "2026-11-26",
-      "validTo": "2026-11-29",
-      "stores": [
-        "Iisalmi",
-        "Joensuu",
-        "Järvenpää",
-        "Kajaani Lehtikangas",
-        "Kemi Tervaharju",
-        "Masku",
-        "Tornio",
-        "Vanhakylä",
-        "Ylöjärvi"
-      ],
-      "page": 3,
-      "sourceEvidence": {
-        "pdfSha256": "ab3abbed171f80cd395e3e452ee620a2546a128caa37275a8b2be34a55c04867",
-        "heading": [
-          26.14209747314453,
-          251.95974731445312
-        ],
-        "price": [
-          48.829898834228516,
-          321.26434326171875,
-          66.10990142822266,
-          381.26434326171875
-        ]
-      }
-    },
-    {
-      "id": "eurospar:48/26:3:9",
-      "name": "myrttinen mauste- ja suolakurkut sekä chilisuola­kurkut 500–550 g",
-      "category": "Muut",
-      "offerPrice": 4.99,
-      "priceBasis": "single-unit",
-      "multiUnit": null,
-      "normalPrice": null,
-      "normalUnit": null,
-      "unitPrice": "9,07-9,98",
-      "unitPriceUnit": "kg",
-      "size": "500–550 g",
-      "packCount": null,
-      "discountPercent": null,
-      "restriction": null,
-      "isWeightedProduct": false,
-      "offerUnit": null,
-      "eans": [],
-      "identityStatus": "leaflet-only",
-      "identityReason": "Publisher PDF; EAN not inferred",
-      "chain": "EUROSPAR",
-      "storeType": "EUROSPAR",
-      "source": "EUROSPAR tarjouslehti",
-      "issue": "48/26",
-      "validFrom": "2026-11-26",
-      "validTo": "2026-11-29",
-      "stores": [
-        "Iisalmi",
-        "Joensuu",
-        "Järvenpää",
-        "Kajaani Lehtikangas",
-        "Kemi Tervaharju",
-        "Masku",
-        "Tornio",
-        "Vanhakylä",
-        "Ylöjärvi"
-      ],
-      "page": 3,
-      "sourceEvidence": {
-        "pdfSha256": "ab3abbed171f80cd395e3e452ee620a2546a128caa37275a8b2be34a55c04867",
-        "heading": [
-          223.22860717773438,
-          428.5514221191406
-        ],
-        "price": [
-          236.55259704589844,
-          486.29803466796875,
-          265.8326110839844,
-          546.2980346679688
+          55.51490020751953,
+          278.7535705566406,
+          81.43490600585938,
+          368.7535705566406
         ]
       }
     }
