@@ -5,8 +5,7 @@ import {fuelDatabaseConfig} from "../../../../lib/fuelDatabase";
 import {recordFuelPhotoCorrection} from "../../../../lib/fuelPhotoLearning";
 export const dynamic="force-dynamic";
 export async function POST(req:NextRequest){
-  // Production collection is enabled only after the registry migration is verified.
-  const database=fuelDatabaseConfig();
+  const database=fuelDatabaseConfig(process.env,req.nextUrl.hostname);
   if(!database.connection)return NextResponse.json({error:"Hintailmoitukset eivät ole tällä hetkellä käytettävissä."},{status:503});
   if(req.headers.get("origin")!==req.nextUrl.origin)return NextResponse.json({error:"Virheellinen lähetyslähde."},{status:403});
   if(Number(req.headers.get("content-length")||0)>1600000)return NextResponse.json({error:"Kuva on liian suuri."},{status:413});
