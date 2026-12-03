@@ -57,6 +57,9 @@ const normEurosparStore = (value: unknown) =>
   norm(value)
     .replace(/^tokmanni\s*[-–—]?\s*eurospar\s+/u, "")
     .replace(/^eurospar\s+/u, "")
+    .replace(/^(joensuu) raatekangas$/u, "$1")
+    .replace(/^(kajaani) lehtikangas$/u, "$1")
+    .replace(/^(kemi) tervaharju$/u, "$1")
     .trim();
 const num = (value: unknown) => {
   if (value == null || value === "") return null;
