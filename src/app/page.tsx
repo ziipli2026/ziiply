@@ -3016,13 +3016,19 @@ function MobilePage() {
   // Explicit picker locks for independent chains; GPS defaults never write these.
   const independentManualStoreRefV791 = useRef<Record<string, string>>({});
   function readIndependentManualStoreV791(chain: string) {
+    const inMemory = independentManualStoreRefV791.current[chain];
+    if (inMemory) return inMemory;
     try {
       const saved = JSON.parse(window.localStorage.getItem("ziiply-independent-manual-stores-v791") || "{}");
       return String(saved?.[chain] || "");
     } catch { return independentManualStoreRefV791.current[chain] || ""; }
   }
   function setIndependentManualStoreV791(chain: string, store: StoreSearchItem) {
-    const next = { ...independentManualStoreRefV791.current, [chain]: String(store.id) };
+    const next = {
+      LIDL: readIndependentManualStoreV791("LIDL"),
+      SPAR: readIndependentManualStoreV791("SPAR"),
+      [chain]: String(store.id),
+    };
     independentManualStoreRefV791.current = next;
     try { window.localStorage.setItem("ziiply-independent-manual-stores-v791", JSON.stringify(next)); } catch {}
   }
@@ -17310,6 +17316,7 @@ function stopOwnLocationV306(message = "GPS pois päältä") {
     } else if (chain === "LIDL") {
       setSelectedLidlStoreV750(gpsStore);
     } else {
+      setIndependentManualStoreV791("SPAR", gpsStore);
       const gpsChain = String(gpsStore.chain || gpsStore.type || "").toUpperCase();
       if (gpsChain === "EUROSPAR") {
         setSelectedEurosparStoreV751({ ...gpsStore, chain: "EUROSPAR" });
@@ -20460,12 +20467,13 @@ function stopOwnLocationV306(message = "GPS pois päältä") {
         setEurosparStoreOptionsV751(options);
         setTokmanniStoreOptionsV756(tokmanniOptions);
 
-        // GPS follows the same visible-card rule as S/K: the chain card
-        // always reflects the nearest store for the current own-location result.
-        // Manual picker choices are preserved only outside GPS mode.
-        if (gpsCoordsV320) {
-          const manualId = readIndependentManualStoreV791("SPAR");
-          const nearest = allOptions.find(store => manualId && sameStoreIdV93(store.id, manualId)) || allOptions[0] || null;
+        // A location refresh may omit the manually selected store, for example outside 50 km.
+        // Keep the existing selection until the user picks a different store.
+        const manualId = readIndependentManualStoreV791("SPAR");
+        const manualStore = manualId ? allOptions.find(store => sameStoreIdV93(store.id, manualId)) : undefined;
+        if (manualId && !manualStore) return;
+        if (manualStore || gpsCoordsV320) {
+          const nearest = manualStore || allOptions[0] || null;
           if (nearest && String(nearest.chain || "").toUpperCase() === "EUROSPAR") {
             setSelectedEurosparStoreV751({ ...nearest, chain: "EUROSPAR" });
             setSelectedTokmanniStoreV756(null);
@@ -22300,6 +22308,7 @@ function stopOwnLocationV306(message = "GPS pois päältä") {
                         getDistanceLabel={(option) => String(option.distance || "")}
                         getStoreKey={(option, index) => `spar-${String(option.chain || option.type || "store").toLowerCase()}-${option.id || index}-${normalize(option.name || "")}`}
                         onSelectStore={(option) => {
+                          setIndependentManualStoreV791("SPAR", option as StoreSearchItem);
                           const optionChain = String(option.chain || option.type || "").toUpperCase();
                           if (optionChain === "EUROSPAR") {
                             const source = eurosparStoreOptionsV751.find((item) => sameStoreIdV93(item.id, option.id)) || option as StoreSearchItem;
