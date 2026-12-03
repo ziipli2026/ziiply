@@ -1,3 +1,4 @@
+import { classifySharedProductCategory } from "../sharedProductCategory";
 import bundledFeed from "./eurospar-feed.json";
 // EUROSPAR provider backed by the validated bundled Ruokasanomat feed.
 
@@ -85,6 +86,10 @@ export function adaptEurosparFeed(feed: Feed, storeName: string, date: string): 
     const stores = Array.isArray(raw.stores) ? raw.stores.map(String) : [];
     if (!stores.some((store) => normEurosparStore(store) === wanted)) return [];
 
+    const title = String(raw.name ?? "").replace(/\u00ad\s*/gu, "");
+    const category = classifySharedProductCategory(title) ?? String(raw.category || "Muut");
+    if (category === "Koti & vapaa-aika") return [];
+
     const price = num(raw.offerPrice);
     const multi = raw.multiUnit && typeof raw.multiUnit === "object"
       ? raw.multiUnit as { quantity?: unknown; unit?: unknown }
@@ -117,7 +122,7 @@ export function adaptEurosparFeed(feed: Feed, storeName: string, date: string): 
 
     const offer: EurosparOffer = {
       id: String(raw.id ?? ""),
-      title: String(raw.name ?? ""),
+      title,
       price,
       priceText: `${price.toFixed(2).replace(".", ",")} €${priceBasis === "per-kg" ? " / kg" : ""}`,
       comparisonUnit: raw.unitPriceUnit ? String(raw.unitPriceUnit) : priceBasis === "per-kg" ? "kg" : null,
@@ -145,7 +150,7 @@ export function adaptEurosparFeed(feed: Feed, storeName: string, date: string): 
       restriction: raw.restriction ? String(raw.restriction) : null,
       validFrom: raw.validFrom ? String(raw.validFrom) : from,
       validTo: raw.validTo ? String(raw.validTo) : to,
-      category: raw.category ? String(raw.category) : "Muut",
+      category,
       eans: Array.isArray(raw.eans) ? raw.eans.map(String) : [],
       identityStatus: raw.identityStatus ? String(raw.identityStatus) : null,
       chain: "EUROSPAR",
