@@ -1,3 +1,5 @@
+import { classifyUnambiguousOfferForm } from "./sharedProductCategory";
+
 export function isTokmanniSeasoningCategory(category: string) {
   const leaf = category.trim().toLowerCase().split("/").at(-1);
   return leaf === "maustepussit" || leaf === "maustepurkit" ||
@@ -12,6 +14,8 @@ export function classifyTokmanniOfferCategory(title: string) {
   if (/shampoo|suihku|saippua|deodor|hammastahna|hammasharja|kosmeti|seerumi|huulivoi|intiimi|kosteuspyyhe|manikyyri|pedikyyri|vaippa/.test(s)) return "Hygienia & kosmetiikka";
   if (/koira|kissa|lemmik|pedigree|whiskas|sheba|purina|friskies/.test(s)) return "Lemmikit";
   if (/piltti|lastenateria|lastenruoka|vauvanruoka|hedelmäsose|marjasose|\b\d+\s*kk\b/.test(s)) return "Lastenruoat";
+  const productForm = classifyUnambiguousOfferForm(s);
+  if (productForm) return productForm;
   if (/jäätel|ice cream|pakaste|pakastettu|keittojuures|pinaattikeitto/.test(s)) return "Pakasteet";
   // Tokmanni puts flavour and preparation notes after the pack size on many cards.
   const product = s.split(/\d+(?:[.,]\d+)?\s*(?:kg|g|ml|cl|dl|l|kpl)\b/u, 1)[0];
