@@ -1,12 +1,28 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { stripTypeScriptTypes } from 'node:module';
+const sharedSource=fs.readFileSync('src/app/components/ziiply/offerSearch/sharedProductCategory.ts','utf8');
+const sharedUrl='data:text/javascript;base64,'+Buffer.from(stripTypeScriptTypes(sharedSource)).toString('base64');
 const source=fs.readFileSync('src/app/components/ziiply/offerSearch/providers/eurosparProvider.ts','utf8')
+  .replace('"../sharedProductCategory"', JSON.stringify(sharedUrl))
+  .replace('import localFeed from "./eurospar-mantsala-feed.json";','const localFeed = {};')
+  .replace('import { leafletOfferImage } from "./eurosparLeafletImages";','const leafletOfferImage = () => undefined;')
   .replace('import bundledFeed from "./eurospar-feed.json";','const bundledFeed = {};');
 const {adaptEurosparFeed}=await import('data:text/javascript;base64,'+Buffer.from(stripTypeScriptTypes(source)).toString('base64'));
 const feed=JSON.parse(fs.readFileSync('src/app/components/ziiply/offerSearch/providers/eurospar-feed.json','utf8'));
 const rows=adaptEurosparFeed(feed,'Tokmanni-EUROSPAR Järvenpää',feed.validity.from);
-assert.equal(rows.length,feed.offers.length);
+assert.equal(rows.length,feed.offers.filter(offer => offer.stores.includes('Järvenpää') && !/^(?:hevin\s+)?euron päivät$/iu.test(offer.name.trim())).length);
+const categoryCases = [
+ ['maito- ja makusuklaalevyt', 'Makeiset & keksit'],
+ ['porkkana, lanttu tai punajuuri', 'Hevi'],
+ ['lanttu-, porkkana- ja perunalaatikot', 'Valmisruoka'],
+ ['öljykynttilä', null],
+ ['hevin euron päivät', null],
+];
+for (const [name, expected] of categoryCases) {
+ const [row] = adaptEurosparFeed({...feed, offers:[{...feed.offers[0],name,stores:['Järvenpää']}]},'Järvenpää',feed.validity.from);
+ assert.equal(row?.category ?? null, expected, name);
+}
 assert.equal(adaptEurosparFeed(feed,'Hyvinkää',feed.validity.from).length,0);
 assert.equal(adaptEurosparFeed(feed,'Järvenpää','2000-01-01').length,0);
 assert.equal(adaptEurosparFeed(feed,'Järvenpää','2100-01-01').length,0);
@@ -59,3 +75,16 @@ for(const patch of [{normalPrice:null},{normalPrice:'2,00',normalUnit:'kg'},{nor
  assert.equal(row.normalPrice,null);assert.equal(row.normalPriceText,null);
 }
 console.log('PASS EUROSPAR normal-price totals, ranges, actual mobile display and legacy cache compatibility');
+
+const local = JSON.parse(fs.readFileSync('src/app/components/ziiply/offerSearch/providers/eurospar-mantsala-feed.json','utf8'));
+const thursday = adaptEurosparFeed(local, 'Tokmanni-EUROSPAR Mäntsälä', '2026-12-03');
+const friday = adaptEurosparFeed(local, 'Mäntsälä', '2026-12-04');
+const weekend = adaptEurosparFeed(local, 'Mäntsälä', '2026-12-05');
+assert.equal(thursday.length, 57);
+assert.equal(friday.length, 57);
+assert.equal(weekend.length, 57);
+assert.ok(thursday.some(row => row.title.startsWith('Kalaonni') && row.price === 7.99));
+assert.ok(!friday.some(row => row.title.startsWith('Kalaonni')));
+assert.ok(weekend.some(row => row.title.startsWith('Arla normaalisuolainen') && row.offerQuantity === 2));
+assert.equal(adaptEurosparFeed(local, 'Järvenpää', '2026-12-03').length, 0);
+assert.equal(adaptEurosparFeed(local, 'Mäntsälä', '2026-12-07').length, 0);
