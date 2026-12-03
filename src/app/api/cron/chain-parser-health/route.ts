@@ -31,8 +31,13 @@ export async function GET(request:Request){
     measure("K-MARKET","k-market-hakalantori",()=>searchKMarketOffers(MASTER,{storeName:"K-Market Hakalantori",kStoreName:"K-Market Hakalantori",storeId:"aETRYhoN",kStoreId:"aETRYhoN"} as any)),
   ]);
   const sparOffers=Array.isArray((eurosparFeed as any).offers)?(eurosparFeed as any).offers:[];
-  const sparHealthy=Boolean((eurosparFeed as any).healthy)&&sparOffers.length>0;
-  await recordPublicationRun({chain:"TOKMANNI-SPAR",source:"eurospar-validated-feed",ok:sparHealthy,count:sparOffers.length,outcome:sparHealthy?"validated-feed-ok":"validated-feed-empty-or-unhealthy",details:{issue:(eurosparFeed as any).issue,validity:(eurosparFeed as any).validity,missingPrice:sparOffers.filter((x:any)=>!x.offerPrice).length,missingImage:sparOffers.filter((x:any)=>!x.imageUrl).length,missingCategory:sparOffers.filter((x:any)=>!x.category).length}});
-  results.push({chain:"TOKMANNI-SPAR",source:"eurospar-validated-feed",ok:sparHealthy,count:sparOffers.length});
+  const todayFi = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Helsinki", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+  const validity = eurosparFeed.validity;
+  const active = validity.from <= todayFi && todayFi <= validity.to;
+  const sparHealthy = active && eurosparFeed.healthy && sparOffers.length > 0;
+  const sparCount = active ? sparOffers.length : 0;
+  const sparOutcome = !active ? "validated-feed-outside-validity" : sparHealthy ? "validated-feed-ok" : "validated-feed-empty-or-unhealthy";
+  await recordPublicationRun({chain:"TOKMANNI-SPAR",source:"eurospar-validated-feed",ok:sparHealthy,count:sparCount,outcome:sparOutcome,details:{issue:(eurosparFeed as any).issue,validity:(eurosparFeed as any).validity,missingPrice:sparOffers.filter((x:any)=>!x.offerPrice).length,missingImage:sparOffers.filter((x:any)=>!x.imageUrl).length,missingCategory:sparOffers.filter((x:any)=>!x.category).length}});
+  results.push({chain:"TOKMANNI-SPAR",source:"eurospar-validated-feed",ok:sparHealthy,count:sparCount});
   return NextResponse.json({ok:results.every(x=>x.ok),results});
 }
