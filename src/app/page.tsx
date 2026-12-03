@@ -8971,132 +8971,6 @@ function stopOwnLocationV306(message = "GPS pois päältä") {
     }
   }
 
-  // V544_GOSTA_CATEGORY_COUNTS_USE_CARD_DEDUPE_EXACTLY
-  // Kategoriamaärät ja näkyvät tarjouskortit käyttävät nyt samaa dedupe-avainta.
-  // Tärkeä korjaus: item.id EI ole EAN-fallback, koska silloin jokainen rivi on aina uniikki
-  // ja page-tason categoryOfferCounts laskettiin raakatuotteista (esim. 82) vaikka kortti näytti 67.
-  function normalizeGostaCardDedupeTextV544(value: unknown) {
-    return String(value ?? "")
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .toLowerCase()
-      .replace(/[^a-z0-9åäö\s-]/gi, " ")
-      .replace(/\s+/g, " ")
-      .trim();
-  }
-
-  function getGostaCardVisibleNameV544(item: any) {
-    const source = item?.__sourceOfferSearchResult || item;
-    return String(
-      item?.name ||
-        item?.title ||
-        item?.productName ||
-        source?.name ||
-        source?.title ||
-        source?.productName ||
-        "",
-    ).trim();
-  }
-
-  function getGostaCardTitleRootV544(item: any) {
-    const stopWords = new Set([
-      "snellman", "snellmanin", "atria", "hk", "kotimaista", "pirkka",
-      "rainbow", "xtra", "coop", "nopea", "ohut", "murea", "suikale",
-      "pala", "viipale", "marinoitu", "maustettu", "grilli", "grillattu",
-      "pakkaus", "rasia", "tuore", "tuotettu", "suomi", "suomalainen",
-      "kg", "g",
-    ]);
-
-    const normalized = normalizeGostaCardDedupeTextV544(getGostaCardVisibleNameV544(item))
-      .replace(/\b\d+[,.]?\d*\s*(g|kg|ml|l|kpl|pkt|ps|plo|prk)\b/g, " ")
-      .replace(/\b\d+\s*x\s*\d+\b/g, " ")
-      .replace(/\s+/g, " ")
-      .trim();
-
-    return normalized
-      .split(/\s+/)
-      .filter((word) => word.length > 2 && !stopWords.has(word))
-      .slice(0, 2)
-      .join(" ");
-  }
-
-  function getGostaPageDedupeKeyV544(item: any) {
-    const source = item?.__sourceOfferSearchResult || item;
-    const ean = normalizeGostaCardDedupeTextV544(
-      source?.ean || source?.gtin || source?.barcode || item?.ean || "",
-    );
-
-    // Tjek leaflet rows are separate offers even when regional and local titles/prices match.
-    if ((source?.source === "etarjouslehdet" || source?.source === "K-Citymarket kauppakohtainen julkaisu" || source?.provider === "kcitymarket-local") && source?.offerId && source?.debug?.publicationId) {
-      return `tjek:${String(source.storeId || source.debug?.tjekStoreId || "")}:${String(source.debug.publicationId)}:${String(source.offerId)}:${String(source.campaignType || item?.campaignType || "offer")}`;
-    }
-
-    if (ean) return `ean:${ean}`;
-
-    const visibleName = normalizeGostaCardDedupeTextV544(getGostaCardVisibleNameV544(item))
-      .replace(/\b\d+[,.]?\d*\s*(g|kg|ml|l|kpl|pkt|ps|plo|prk)\b/g, " ")
-      .replace(/\b\d+\s*x\s*\d+\b/g, " ")
-      .replace(/\s+/g, " ")
-      .trim();
-
-    const visiblePrice = normalizeGostaCardDedupeTextV544(
-      item?.offerPrice ?? item?.price ?? source?.priceText ?? "",
-    );
-
-    if (visibleName && visiblePrice) return `visible:${visibleName}|${visiblePrice}`;
-
-    const root = getGostaCardTitleRootV544(item);
-    return root ? `root:${root}` : "";
-  }
-
-  function dedupeGostaCardItemsV166<T extends any>(items: T[]) {
-    const seen = new Set<string>();
-    const seenRoots = new Set<string>();
-    const unique: T[] = [];
-
-    for (const item of items) {
-      const source = (item as any)?.__sourceOfferSearchResult || item;
-      const ean = normalizeGostaCardDedupeTextV544(
-        source?.ean || source?.gtin || source?.barcode || (item as any)?.ean || "",
-      );
-      const key = getGostaPageDedupeKeyV544(item);
-
-      // Preserve publication-specific Tjek offers before EAN/root fallback dedupe.
-      if ((source?.source === "etarjouslehdet" || source?.source === "K-Citymarket kauppakohtainen julkaisu" || source?.provider === "kcitymarket-local") && source?.offerId && source?.debug?.publicationId) {
-        if (seen.has(key)) continue;
-        seen.add(key);
-        unique.push(item);
-        continue;
-      }
-
-      // V534: jos EAN on olemassa, se on tuotteen yksilöllinen dedupe-avain.
-      // Älä käytä root+hinta-avainta EAN-tuotteisiin, koska se yhdistää eri
-      // tuotevariantteja saman kampanjan sisällä.
-      if (ean) {
-        if (key && seen.has(key)) continue;
-        if (key) seen.add(key);
-        unique.push(item);
-        continue;
-      }
-
-      // Fallback vain tuotteille, joilta EAN puuttuu.
-      const root = getGostaCardTitleRootV544(item);
-      const price = normalizeGostaCardDedupeTextV544(
-        (item as any)?.offerPrice ?? (item as any)?.price ?? source?.priceText ?? "",
-      );
-      const rootKey = root && price ? `${root}|${price}` : "";
-
-      if ((key && seen.has(key)) || (rootKey && seenRoots.has(rootKey))) continue;
-
-      if (key) seen.add(key);
-      if (rootKey) seenRoots.add(rootKey);
-      unique.push(item);
-    }
-
-    return unique;
-  }
-
-
   const filteredOffers = useMemo<ZiiplyOffer[]>(() => {
     // V28: vanha tarjoushakumoottori ei enää tuota osumia page-rungossa.
     // Tarjouslehtisiin perustuva lista rakennetaan myöhemmin erillisessä kortti-/helper-toteutuksessa.
@@ -9192,32 +9066,25 @@ function stopOwnLocationV306(message = "GPS pois päältä") {
   }, [visibleOfferSearchResultsV106, activeStores?.kStoreId]);
 
   const gostaOfferCardItemsV163 = useMemo(() => {
-    return dedupeGostaCardItemsV166(
-      visibleOfferSearchResultsV106.map((item: any) => {
-        const mapped = mapZiiplyGostaOfferToCardOfferV147(item);
-        const key = String(item?.id || item?.title || "").trim();
-        const meta = gostaCitymarketProductMetaV750[key];
-        return meta ? { ...mapped, ...meta } : mapped;
-      }),
-    );
+    return visibleOfferSearchResultsV106.map((item: any) => {
+      const mapped = mapZiiplyGostaOfferToCardOfferV147(item);
+      const key = String(item?.id || item?.title || "").trim();
+      const meta = gostaCitymarketProductMetaV750[key];
+      return meta ? { ...mapped, ...meta } : mapped;
+    });
   }, [visibleOfferSearchResultsV106, gostaCitymarketProductMetaV750]);
 
   const gostaCategoryOfferCountsV163 = useMemo(() => {
     const counts: Record<string, number> = {};
 
-    // V533: määrät lasketaan täsmälleen samasta master-listasta ja samalla
-    // dedupe-logiikalla kuin avattavat kortit. Aiemmin laskenta käytti raakadataa,
-    // jolloin kahdesta kaupasta / lähteestä tulleet samat tarjoukset nostivat
-    // tuoteryhmän lukemaa suuremmaksi kuin varsinainen avattu lista.
+    // Count the shared offer list so distinct product variants keep their own cards.
     const countSourceResults = gostaMasterOfferResultsV528.length > 0
       ? cleanZiiplyGostaOfferResultsV146(gostaMasterOfferResultsV528.filter((item: any) =>
           gostaContentTabV1 === "campaigns" ? item?.campaignType === "campaign" : item?.campaignType !== "campaign"
         ))
       : cleanOfferSearchResultsV106;
 
-    const countCardItems = dedupeGostaCardItemsV166(
-      countSourceResults.map(mapZiiplyGostaOfferToCardOfferV147),
-    );
+    const countCardItems = countSourceResults.map(mapZiiplyGostaOfferToCardOfferV147);
 
     for (const cardOffer of countCardItems) {
       const category = String(cardOffer.category || "").trim();
