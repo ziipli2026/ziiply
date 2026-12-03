@@ -1,3 +1,5 @@
+import { classifyUnambiguousOfferForm } from "./sharedProductCategory";
+
 /** Tjek source department is category evidence, not EAN identity. */
 export const TJEK_DEPARTMENT_CATEGORIES: Readonly<Record<string,string>> = Object.freeze({
   'fruits-and-vegetables':'Hevi',
@@ -32,20 +34,18 @@ export function isTjekNonGroceryDepartment(slug: unknown): boolean {
  * Keep these narrowly scoped, source-verified product exclusions separate from
  * broad department rules; never classify food by an old inferred category. */
 const TJEK_NON_GROCERY_TITLE_PATTERN =
-  /HIUSTENMUOTOILULAITTEET|PARRANAJOKONE|SÄHKÖHAMMASHARJA|LED-VALOMASKI|\bTRIMMERI\b|LIHASHUOLTOVASARA|DIAGNOSTIIKKAVAAKA|\bPÖLYHUISKAA\b|VAIHTOTERÄ|PERHOSORKIDEA|\bYÖASUJA\b/i;
+  /HIUSTENMUOTOILULAITTEET|PARRANAJOKONE|SÄHKÖHAMMASHARJA|LED-VALOMASKI|\bTRIMMERI\b|DIAGNOSTIIKKAVAAKA|\bPÖLYHUISKAA\b|VAIHTOTERÄ|PERHOSORKIDEA|\bYÖASUJA\b/i;
 
 export function filterTjekGroceryRows<T extends {title?: unknown;name?: unknown;debug?: {tjekDepartmentSlug?: unknown};tjekDepartmentSlug?: unknown}>(rows: T[]): T[] {
   return rows.filter(row => {
     const slug = row.debug?.tjekDepartmentSlug ?? row.tjekDepartmentSlug;
     if (isTjekNonGroceryDepartment(slug)) return false;
-    // Only apply title exclusions when the source department is verified.
-    if (typeof slug !== 'string' || !slug) return true;
     const title = typeof row.title === 'string' ? row.title : typeof row.name === 'string' ? row.name : '';
     // Garden merchandise and electrical grooming accessories are not grocery offers.
     if (slug === 'garden' && /(?:PERHOSORKIDEA|KUKKAKIMPPU|SÄHKÖSAVUSTIN)/i.test(title)) return false;
     if (slug === 'beauty' && /(?:KASVOHARJA|VAIHTOHARJAT)/i.test(title)) return false;
     if (slug === 'other' && /(?:TOPPATAKKI|COLLEGEHUPPARI|COLLEGEPAITA|COLLEGEHOUSUT|FLANELLIHOUSUT|\bNEULE\b|NASTAKENGÄT|PITOPOHJAKENGÄT|FLEECEVAATTEET|LÄMMITTELYTAKKI|NAHKA-NILKKURIT|TALVIKENGÄT|TOPPAHOUSUT|YÖASUJA)/i.test(title)) return false;
-    return !TJEK_NON_GROCERY_TITLE_PATTERN.test(title);
+    return classifyUnambiguousOfferForm(title) !== 'Koti & vapaa-aika' && !TJEK_NON_GROCERY_TITLE_PATTERN.test(title);
   });
 }
 
@@ -65,7 +65,7 @@ export function normalizeTjekGroceryCategories<T extends {
     const title = typeof row.title === 'string' ? row.title : typeof row.name === 'string' ? row.name : '';
     const otherCategory = slug === 'other' && /(?:MEIKINKIINNITYSSUIHKE|NESTESAIPPUOIDEN TÄYTTÖPUSSIT)/i.test(title)
       ? 'Hygienia & kosmetiikka' : null;
-    const mapped = tjekDepartmentCategory(slug) ?? otherCategory;
+    const mapped = classifyUnambiguousOfferForm(title) ?? tjekDepartmentCategory(slug) ?? otherCategory;
     if (!mapped) return row;
     if (row.category === mapped && row.categoryPath === mapped
       && row.productGroup === mapped && row.mainCategory === mapped
