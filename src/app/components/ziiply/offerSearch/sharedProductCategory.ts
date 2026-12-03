@@ -8,7 +8,7 @@ const specificGroceryForms: Array<[RegExp, string]> = [
   [/(?:^|\s)(?:mäti|sillifilee\p{L}*|matjessillifilee\p{L}*|graavisiika\p{L}*|rapuviettelys)(?=\s|$)/u, "Kala"],
   [/(?:^|\s)(?:peruna|persimon|ruusukaali|munakoiso|jääsalaatti|porkkana|lanttu|punajuuri|pensasmustikka)(?=\s|$)/u, "Hevi"],
   [/(?:^|\s)(?:kinder bueno|suklaalevy\p{L}*|marmeladimakeinen\p{L}*|pallopipari\p{L}*)(?=\s|$)/u, "Makeiset & keksit"],
-  [/(?:^|\s)(?:pringles|\p{L}*perunalastu\p{L}*|\p{L}*sadonkorjuupuuro\p{L}*|sadonkorjuu puuro|puurohiutale\p{L}*)(?=\s|$)/u, "Kuivatuotteet"],
+  [/(?:^|\s)(?:pringles|\p{L}*perunalastu\p{L}*|\p{L}*sadonkorjuupuuro\p{L}*|sadonkorjuu puuro|duo levite|puurohiutale\p{L}*)(?=\s|$)/u, "Kuivatuotteet"],
   [/(?:^|\s)(?:oivariini|aura gold|kerros viili|kerrosviili)(?=\s|$)/u, "Maitotuotteet"],
   [/(?:^|\s)(?:pepsi|pommac|jaffa|lemonade)(?=\s|$)/u, "Juomat"],
   [/(?:^|\s)(?:\p{L}*karjalanpaisti|\p{L}*ulkofileepala|\p{L}*fileeleike|\p{L}*wieninleike|\p{L}*leikkelelajitelma|\p{L}*aitonakki|leikkeleet)(?=\s|$)/u, "Liha & makkarat"],
@@ -42,6 +42,7 @@ const everydayOfferCategories = new Set([
 export function classifyUnambiguousOfferForm(title: string): string | null {
   const normalized = title.normalize("NFKC").toLocaleLowerCase("fi-FI")
     .replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+  if (/^(?:hevin\s+)?euron päivät$/u.test(normalized)) return null;
   if (durableProduct.test(normalized) || /(?:^|\s)(?:amaryllis|hyasintti|joulutähti|orkidea)(?=\s|$)/u.test(normalized)) return "Koti & vapaa-aika";
   if (/(?:^|\s)(?:koiran|kissan|lemmikin)(?:\s+|\p{L}*)(?:ruoka|herkku)\p{L}*(?=\s|$)/u.test(normalized)) return "Lemmikit";
   for (const [pattern, category] of specificGroceryForms) {
