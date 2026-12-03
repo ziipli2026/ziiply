@@ -185,12 +185,12 @@
     },
     {
       "id": "427201",
-      "name": "Tokmanni Kemi Tervaharju",
+      "name": "Tokmanni-EUROSPAR Kemi Tervaharju",
       "city": "Kemi",
       "address": "Kiveliönkatu 28 94600 Kemi",
       "latitude": 65.7438956,
       "longitude": 24.5854352,
-      "chain": "TOKMANNI"
+      "chain": "EUROSPAR"
     },
     {
       "id": "426680",
@@ -743,12 +743,12 @@
     },
     {
       "id": "673",
-      "name": "Tokmanni Kajaani Lehtikangas",
+      "name": "Tokmanni-EUROSPAR Kajaani Lehtikangas",
       "city": "Kajaani",
       "address": "Kasarminkatu 18 87100 Kajaani",
       "latitude": 64.2179242,
       "longitude": 27.7429656,
-      "chain": "TOKMANNI"
+      "chain": "EUROSPAR"
     },
     {
       "id": "674",
@@ -1220,12 +1220,12 @@
     },
     {
       "id": "606",
-      "name": "Tokmanni Vanhakylä",
+      "name": "Tokmanni-EUROSPAR Vanhakylä",
       "city": "Gammelby",
       "address": "Heskerintie 17 07740 Gammelby",
       "latitude": 60.484553,
       "longitude": 25.888531,
-      "chain": "TOKMANNI"
+      "chain": "EUROSPAR"
     },
     {
       "id": "607",
