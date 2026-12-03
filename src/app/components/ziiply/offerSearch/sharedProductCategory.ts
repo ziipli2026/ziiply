@@ -2,6 +2,7 @@
 const durableProduct = /lihashuoltovasar|hierontavasar|lattiakaivonsuoja|öljykynttilä|smoothiekone|tehosekoitin|juomasekoitin|kahvinkeitin|vedenkeitin|leivänpaahdin|kananmunakeitin|monitoimileikkuri|ruokalämmitin|lämmitysalusta|keittiökone|keittiötarvikesetti|leikkiruoka|pöytägrilli|leipomosetti|pehmolelu|keräilyhahmo|avaimenperä|jäätelökärry|makeiskoju|(?:^|\s)(?:kukkia|kukkakimpp\p{L}*|ruusukimpp\p{L}*|krysanteemikimpp\p{L}*)(?=\s|$)/u;
 
 const specificGroceryForms: Array<[RegExp, string]> = [
+  [/(?:^|\s)(?:jauhetut\s+kahvit|jauhettu\s+kahvi|suodatinkahvi\p{L}*|kahvipavut|kahvipapu|kahvikapseli\p{L}*|kahvit?)(?=\s|$)/u, "Kahvi & tee"],
   [/(?:^|\s)\p{L}*glögi\p{L}*(?=\s|$)/u, "Juomat"],
   [/nenäliina/u, "Kodinhoito"],
   [/raastesalaat|majoneesisalaat/u, "Valmisruoka"],
