@@ -1229,12 +1229,12 @@
     },
     {
       "id": "607",
-      "name": "Tokmanni Mäntsälä",
+      "name": "Tokmanni-EUROSPAR Mäntsälä",
       "city": "Mäntsälä",
       "address": "Maisalantie 9 04600 Mäntsälä",
       "latitude": 60.6238681,
       "longitude": 25.2864051,
-      "chain": "TOKMANNI"
+      "chain": "EUROSPAR"
     },
     {
       "id": "608",
