@@ -87,6 +87,7 @@ export function adaptEurosparFeed(feed: Feed, storeName: string, date: string): 
     if (!stores.some((store) => normEurosparStore(store) === wanted)) return [];
 
     const title = String(raw.name ?? "").replace(/\u00ad\s*/gu, "");
+    if (/^(?:hevin\s+)?euron päivät$/iu.test(title.trim())) return [];
     const category = classifySharedProductCategory(title) ?? String(raw.category || "Muut");
     if (category === "Koti & vapaa-aika") return [];
 
