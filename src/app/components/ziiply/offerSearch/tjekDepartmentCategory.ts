@@ -1,3 +1,5 @@
+import { classifyUnambiguousOfferForm } from "./sharedProductCategory";
+
 /** Tjek source department is category evidence, not EAN identity. */
 export const TJEK_DEPARTMENT_CATEGORIES: Readonly<Record<string,string>> = Object.freeze({
   'fruits-and-vegetables':'Hevi',
@@ -32,14 +34,14 @@ export function isTjekNonGroceryDepartment(slug: unknown): boolean {
  * Keep these narrowly scoped, source-verified product exclusions separate from
  * broad department rules; never classify food by an old inferred category. */
 const TJEK_NON_GROCERY_TITLE_PATTERN =
-  /HIUSTENMUOTOILULAITTEET|PARRANAJOKONE|SÄHKÖHAMMASHARJA|LED-VALOMASKI|\bTRIMMERI\b|LIHASHUOLTOVASARA|DIAGNOSTIIKKAVAAKA|\bPÖLYHUISKAA\b|VAIHTOTERÄ|PERHOSORKIDEA|\bYÖASUJA\b/i;
+  /HIUSTENMUOTOILULAITTEET|PARRANAJOKONE|SÄHKÖHAMMASHARJA|LED-VALOMASKI|\bTRIMMERI\b|DIAGNOSTIIKKAVAAKA|\bPÖLYHUISKAA\b|VAIHTOTERÄ|PERHOSORKIDEA|\bYÖASUJA\b/i;
 
 export function filterTjekGroceryRows<T extends {title?: unknown;name?: unknown;debug?: {tjekDepartmentSlug?: unknown};tjekDepartmentSlug?: unknown}>(rows: T[]): T[] {
   return rows.filter(row => {
     const slug = row.debug?.tjekDepartmentSlug ?? row.tjekDepartmentSlug;
     if (isTjekNonGroceryDepartment(slug)) return false;
     const title = typeof row.title === 'string' ? row.title : typeof row.name === 'string' ? row.name : '';
-    if (TJEK_NON_GROCERY_TITLE_PATTERN.test(title)) return false;
+    if (classifyUnambiguousOfferForm(title) === 'Koti & vapaa-aika' || TJEK_NON_GROCERY_TITLE_PATTERN.test(title)) return false;
     // Garden merchandise and electrical grooming accessories are not grocery offers.
     if (slug === 'garden' && /(?:PERHOSORKIDEA|KUKKAKIMPPU|SÄHKÖSAVUSTIN)/i.test(title)) return false;
     if (slug === 'beauty' && /(?:KASVOHARJA|VAIHTOHARJAT)/i.test(title)) return false;
@@ -64,16 +66,7 @@ export function normalizeTjekGroceryCategories<T extends {
     const title = typeof row.title === 'string' ? row.title : typeof row.name === 'string' ? row.name : '';
     const otherCategory = slug === 'other' && /(?:MEIKINKIINNITYSSUIHKE|NESTESAIPPUOIDEN TÄYTTÖPUSSIT)/i.test(title)
       ? 'Hygienia & kosmetiikka' : null;
-    const productForms: ReadonlyArray<readonly [RegExp, string]> = [
-      [/glögi(?:tiiviste|juoma)?/i, 'Juomat'],
-      [/\b(?:nenäliina|nenäliinat)\b/i, 'Kodinhoito'],
-      [/raastesalaat(?:ti|it)|majoneesisalaat(?:ti|it)/i, 'Valmisruoka'],
-      [/(?:muikun|siian|kirjolohen|lohen)\s*mäti/i, 'Kala'],
-      [/\buunifilee\b/i, 'Liha & makkarat'],
-      [/perunalastut|juustosnacksit/i, 'Makeiset & keksit'],
-    ];
-    const productCategory = productForms.find(([pattern]) => pattern.test(title))?.[1];
-    const mapped = productCategory ?? tjekDepartmentCategory(slug) ?? otherCategory;
+    const mapped = classifyUnambiguousOfferForm(title) ?? tjekDepartmentCategory(slug) ?? otherCategory;
     if (!mapped) return row;
     if (row.category === mapped && row.categoryPath === mapped
       && row.productGroup === mapped && row.mainCategory === mapped
