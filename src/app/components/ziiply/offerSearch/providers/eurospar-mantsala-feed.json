@@ -1,0 +1,1262 @@
+{
+  "schemaVersion": 1,
+  "healthy": true,
+  "validity": {
+    "from": "2026-12-03",
+    "to": "2026-12-06"
+  },
+  "stores": [
+    "Mäntsälä"
+  ],
+  "offers": [
+    {
+      "id": "mantsala-20261203-1-1",
+      "name": "Kalaonni kirjolohifilee C-leikkuu n. 700 g",
+      "category": "Kala",
+      "offerPrice": 7.99,
+      "priceBasis": "per-kg",
+      "multiUnit": null,
+      "stores": [
+        "Mäntsälä"
+      ],
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-03",
+      "restriction": "Enintään 1 kpl/talous",
+      "page": 1,
+      "sourceEvidence": {
+        "pdfSha256": "bc39d89e441462d85c4c282172e7fe36055a062443de6fe137902ef8b678af6b",
+        "source": "https://tarjoussanomat.tokmanni.fi/myymalakohtaiset/"
+      }
+    },
+    {
+      "id": "mantsala-20261203-1-2",
+      "name": "Fazer maito- tai makusuklaalevyt 160–200 g",
+      "category": "Makeiset & keksit",
+      "offerPrice": 10.0,
+      "priceBasis": "multi-buy-total",
+      "multiUnit": {
+        "quantity": 5,
+        "unit": "kpl"
+      },
+      "stores": [
+        "Mäntsälä"
+      ],
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-03",
+      "restriction": "Enintään 1 erä/talous",
+      "page": 1,
+      "sourceEvidence": {
+        "pdfSha256": "bc39d89e441462d85c4c282172e7fe36055a062443de6fe137902ef8b678af6b",
+        "source": "https://tarjoussanomat.tokmanni.fi/myymalakohtaiset/"
+      }
+    },
+    {
+      "id": "mantsala-20261203-1-3",
+      "name": "Banaani 1. lk",
+      "category": "Hevi",
+      "offerPrice": 0.79,
+      "priceBasis": "per-kg",
+      "multiUnit": null,
+      "stores": [
+        "Mäntsälä"
+      ],
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-03",
+      "restriction": "Enintään 2 kg/talous",
+      "page": 1,
+      "sourceEvidence": {
+        "pdfSha256": "bc39d89e441462d85c4c282172e7fe36055a062443de6fe137902ef8b678af6b",
+        "source": "https://tarjoussanomat.tokmanni.fi/myymalakohtaiset/"
+      }
+    },
+    {
+      "id": "mantsala-20261203-1-4",
+      "name": "Atria porsaan ulkofilee n. 1,5 kg",
+      "category": "Liha & makkarat",
+      "offerPrice": 4.99,
+      "priceBasis": "per-kg",
+      "multiUnit": null,
+      "stores": [
+        "Mäntsälä"
+      ],
+      "validFrom": "2026-12-04",
+      "validTo": "2026-12-04",
+      "restriction": "Enintään 1 kpl/talous",
+      "page": 1,
+      "sourceEvidence": {
+        "pdfSha256": "bc39d89e441462d85c4c282172e7fe36055a062443de6fe137902ef8b678af6b",
+        "source": "https://tarjoussanomat.tokmanni.fi/myymalakohtaiset/"
+      }
+    },
+    {
+      "id": "mantsala-20261203-1-5",
+      "name": "Arla kermajuusto 1 kg",
+      "category": "Maitotuotteet",
+      "offerPrice": 3.99,
+      "priceBasis": "single-unit",
+      "multiUnit": null,
+      "stores": [
+        "Mäntsälä"
+      ],
+      "validFrom": "2026-12-04",
+      "validTo": "2026-12-04",
+      "restriction": "Enintään 1 kpl/talous",
+      "page": 1,
+      "sourceEvidence": {
+        "pdfSha256": "bc39d89e441462d85c4c282172e7fe36055a062443de6fe137902ef8b678af6b",
+        "source": "https://tarjoussanomat.tokmanni.fi/myymalakohtaiset/"
+      }
+    },
+    {
+      "id": "mantsala-20261203-1-6",
+      "name": "Hartwall Jaffa Appelsiini sokeriton 18 × 0,33 l",
+      "category": "Juomat",
+      "offerPrice": 6.99,
+      "priceBasis": "single-unit",
+      "multiUnit": null,
+      "stores": [
+        "Mäntsälä"
+      ],
+      "validFrom": "2026-12-04",
+      "validTo": "2026-12-04",
+      "restriction": "Hinta sisältää pantin. Enintään 1 kpl/talous",
+      "page": 1,
+      "sourceEvidence": {
+        "pdfSha256": "bc39d89e441462d85c4c282172e7fe36055a062443de6fe137902ef8b678af6b",
+        "source": "https://tarjoussanomat.tokmanni.fi/myymalakohtaiset/"
+      }
+    },
+    {
+      "id": "mantsala-20261203-1-7",
+      "name": "Atria naudan takuumurea ulkofileepala n. 800 g",
+      "category": "Liha & makkarat",
+      "offerPrice": 16.99,
+      "priceBasis": "per-kg",
+      "multiUnit": null,
+      "stores": [
+        "Mäntsälä"
+      ],
+      "validFrom": "2026-12-05",
+      "validTo": "2026-12-06",
+      "restriction": "Enintään 1 kpl/talous",
+      "page": 1,
+      "sourceEvidence": {
+        "pdfSha256": "bc39d89e441462d85c4c282172e7fe36055a062443de6fe137902ef8b678af6b",
+        "source": "https://tarjoussanomat.tokmanni.fi/myymalakohtaiset/"
+      }
+    },
+    {
+      "id": "mantsala-20261203-1-8",
+      "name": "Arla normaalisuolainen voi 500 g",
+      "category": "Maitotuotteet",
+      "offerPrice": 5.0,
+      "priceBasis": "multi-buy-total",
+      "multiUnit": {
+        "quantity": 2,
+        "unit": "kpl"
+      },
+      "stores": [
+        "Mäntsälä"
+      ],
+      "validFrom": "2026-12-05",
+      "validTo": "2026-12-06",
+      "restriction": "Enintään 1 erä/talous",
+      "page": 1,
+      "sourceEvidence": {
+        "pdfSha256": "bc39d89e441462d85c4c282172e7fe36055a062443de6fe137902ef8b678af6b",
+        "source": "https://tarjoussanomat.tokmanni.fi/myymalakohtaiset/"
+      }
+    },
+    {
+      "id": "mantsala-20261203-1-9",
+      "name": "Tumma ja vihreä rypäle 500 g",
+      "category": "Hevi",
+      "offerPrice": 3.5,
+      "priceBasis": "multi-buy-total",
+      "multiUnit": {
+        "quantity": 2,
+        "unit": "rs"
+      },
+      "stores": [
+        "Mäntsälä"
+      ],
+      "validFrom": "2026-12-05",
+      "validTo": "2026-12-06",
+      "restriction": null,
+      "page": 1,
+      "sourceEvidence": {
+        "pdfSha256": "bc39d89e441462d85c4c282172e7fe36055a062443de6fe137902ef8b678af6b",
+        "source": "https://tarjoussanomat.tokmanni.fi/myymalakohtaiset/"
+      }
+    },
+    {
+      "id": "mantsala-20261203-2-1",
+      "name": "Avokado 800 g",
+      "category": "Hevi",
+      "offerPrice": 2.99,
+      "priceBasis": "single-unit",
+      "multiUnit": null,
+      "stores": [
+        "Mäntsälä"
+      ],
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "restriction": null,
+      "page": 2,
+      "sourceEvidence": {
+        "pdfSha256": "bc39d89e441462d85c4c282172e7fe36055a062443de6fe137902ef8b678af6b",
+        "source": "https://tarjoussanomat.tokmanni.fi/myymalakohtaiset/"
+      }
+    },
+    {
+      "id": "mantsala-20261203-2-2",
+      "name": "Makea persimoni 1. lk",
+      "category": "Hevi",
+      "offerPrice": 2.49,
+      "priceBasis": "per-kg",
+      "multiUnit": null,
+      "stores": [
+        "Mäntsälä"
+      ],
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "restriction": null,
+      "page": 2,
+      "sourceEvidence": {
+        "pdfSha256": "bc39d89e441462d85c4c282172e7fe36055a062443de6fe137902ef8b678af6b",
+        "source": "https://tarjoussanomat.tokmanni.fi/myymalakohtaiset/"
+      }
+    },
+    {
+      "id": "mantsala-20261203-2-3",
+      "name": "Makea miniluumutomaatti 250 g",
+      "category": "Hevi",
+      "offerPrice": 4.0,
+      "priceBasis": "multi-buy-total",
+      "multiUnit": {
+        "quantity": 3,
+        "unit": "rs"
+      },
+      "stores": [
+        "Mäntsälä"
+      ],
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "restriction": null,
+      "page": 2,
+      "sourceEvidence": {
+        "pdfSha256": "bc39d89e441462d85c4c282172e7fe36055a062443de6fe137902ef8b678af6b",
+        "source": "https://tarjoussanomat.tokmanni.fi/myymalakohtaiset/"
+      }
+    },
+    {
+      "id": "mantsala-20261203-2-4",
+      "name": "Klementiini 1. lk",
+      "category": "Hevi",
+      "offerPrice": 1.99,
+      "priceBasis": "per-kg",
+      "multiUnit": null,
+      "stores": [
+        "Mäntsälä"
+      ],
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "restriction": null,
+      "page": 2,
+      "sourceEvidence": {
+        "pdfSha256": "bc39d89e441462d85c4c282172e7fe36055a062443de6fe137902ef8b678af6b",
+        "source": "https://tarjoussanomat.tokmanni.fi/myymalakohtaiset/"
+      }
+    },
+    {
+      "id": "mantsala-20261203-2-5",
+      "name": "Uusitalon Rosamunda uuni- ja muusiperuna",
+      "category": "Hevi",
+      "offerPrice": 1.0,
+      "priceBasis": "per-kg",
+      "multiUnit": null,
+      "stores": [
+        "Mäntsälä"
+      ],
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "restriction": null,
+      "page": 2,
+      "sourceEvidence": {
+        "pdfSha256": "bc39d89e441462d85c4c282172e7fe36055a062443de6fe137902ef8b678af6b",
+        "source": "https://tarjoussanomat.tokmanni.fi/myymalakohtaiset/"
+      }
+    },
+    {
+      "id": "mantsala-20261203-2-6",
+      "name": "Järvikylän tilli tai persilja ruukussa",
+      "category": "Hevi",
+      "offerPrice": 1.0,
+      "priceBasis": "single-unit",
+      "multiUnit": null,
+      "stores": [
+        "Mäntsälä"
+      ],
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "restriction": null,
+      "page": 2,
+      "sourceEvidence": {
+        "pdfSha256": "bc39d89e441462d85c4c282172e7fe36055a062443de6fe137902ef8b678af6b",
+        "source": "https://tarjoussanomat.tokmanni.fi/myymalakohtaiset/"
+      }
+    },
+    {
+      "id": "mantsala-20261203-2-7",
+      "name": "Tamsin jääsalaatti 100 g",
+      "category": "Hevi",
+      "offerPrice": 1.0,
+      "priceBasis": "single-unit",
+      "multiUnit": null,
+      "stores": [
+        "Mäntsälä"
+      ],
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "restriction": null,
+      "page": 2,
+      "sourceEvidence": {
+        "pdfSha256": "bc39d89e441462d85c4c282172e7fe36055a062443de6fe137902ef8b678af6b",
+        "source": "https://tarjoussanomat.tokmanni.fi/myymalakohtaiset/"
+      }
+    },
+    {
+      "id": "mantsala-20261203-2-8",
+      "name": "Shampion omena",
+      "category": "Hevi",
+      "offerPrice": 1.0,
+      "priceBasis": "per-kg",
+      "multiUnit": null,
+      "stores": [
+        "Mäntsälä"
+      ],
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "restriction": null,
+      "page": 2,
+      "sourceEvidence": {
+        "pdfSha256": "bc39d89e441462d85c4c282172e7fe36055a062443de6fe137902ef8b678af6b",
+        "source": "https://tarjoussanomat.tokmanni.fi/myymalakohtaiset/"
+      }
+    },
+    {
+      "id": "mantsala-20261203-2-9",
+      "name": "Keräkaali",
+      "category": "Hevi",
+      "offerPrice": 1.0,
+      "priceBasis": "per-kg",
+      "multiUnit": null,
+      "stores": [
+        "Mäntsälä"
+      ],
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "restriction": null,
+      "page": 2,
+      "sourceEvidence": {
+        "pdfSha256": "bc39d89e441462d85c4c282172e7fe36055a062443de6fe137902ef8b678af6b",
+        "source": "https://tarjoussanomat.tokmanni.fi/myymalakohtaiset/"
+      }
+    },
+    {
+      "id": "mantsala-20261203-2-10",
+      "name": "Porkkana 1 kg",
+      "category": "Hevi",
+      "offerPrice": 1.0,
+      "priceBasis": "single-unit",
+      "multiUnit": null,
+      "stores": [
+        "Mäntsälä"
+      ],
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "restriction": null,
+      "page": 2,
+      "sourceEvidence": {
+        "pdfSha256": "bc39d89e441462d85c4c282172e7fe36055a062443de6fe137902ef8b678af6b",
+        "source": "https://tarjoussanomat.tokmanni.fi/myymalakohtaiset/"
+      }
+    },
+    {
+      "id": "mantsala-20261203-2-11",
+      "name": "Sipuli 1 kg",
+      "category": "Hevi",
+      "offerPrice": 1.0,
+      "priceBasis": "single-unit",
+      "multiUnit": null,
+      "stores": [
+        "Mäntsälä"
+      ],
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "restriction": null,
+      "page": 2,
+      "sourceEvidence": {
+        "pdfSha256": "bc39d89e441462d85c4c282172e7fe36055a062443de6fe137902ef8b678af6b",
+        "source": "https://tarjoussanomat.tokmanni.fi/myymalakohtaiset/"
+      }
+    },
+    {
+      "id": "mantsala-20261203-2-12",
+      "name": "Ruusukaali 400 g",
+      "category": "Hevi",
+      "offerPrice": 1.0,
+      "priceBasis": "single-unit",
+      "multiUnit": null,
+      "stores": [
+        "Mäntsälä"
+      ],
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "restriction": null,
+      "page": 2,
+      "sourceEvidence": {
+        "pdfSha256": "bc39d89e441462d85c4c282172e7fe36055a062443de6fe137902ef8b678af6b",
+        "source": "https://tarjoussanomat.tokmanni.fi/myymalakohtaiset/"
+      }
+    },
+    {
+      "id": "mantsala-20261203-2-13",
+      "name": "Hetki Sinulle salaattisekoitukset 80 g",
+      "category": "Hevi",
+      "offerPrice": 1.0,
+      "priceBasis": "single-unit",
+      "multiUnit": null,
+      "stores": [
+        "Mäntsälä"
+      ],
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "restriction": null,
+      "page": 2,
+      "sourceEvidence": {
+        "pdfSha256": "bc39d89e441462d85c4c282172e7fe36055a062443de6fe137902ef8b678af6b",
+        "source": "https://tarjoussanomat.tokmanni.fi/myymalakohtaiset/"
+      }
+    },
+    {
+      "id": "mantsala-20261203-2-14",
+      "name": "Sitruuna 500 g",
+      "category": "Hevi",
+      "offerPrice": 1.0,
+      "priceBasis": "single-unit",
+      "multiUnit": null,
+      "stores": [
+        "Mäntsälä"
+      ],
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "restriction": null,
+      "page": 2,
+      "sourceEvidence": {
+        "pdfSha256": "bc39d89e441462d85c4c282172e7fe36055a062443de6fe137902ef8b678af6b",
+        "source": "https://tarjoussanomat.tokmanni.fi/myymalakohtaiset/"
+      }
+    },
+    {
+      "id": "mantsala-20261203-3-1",
+      "name": "Fazer Puikula täysjyväruis 6 kpl 330 g",
+      "category": "Leipomo",
+      "offerPrice": 0.99,
+      "priceBasis": "single-unit",
+      "multiUnit": null,
+      "stores": [
+        "Mäntsälä"
+      ],
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "restriction": null,
+      "page": 3,
+      "sourceEvidence": {
+        "pdfSha256": "bc39d89e441462d85c4c282172e7fe36055a062443de6fe137902ef8b678af6b",
+        "source": "https://tarjoussanomat.tokmanni.fi/myymalakohtaiset/"
+      }
+    },
+    {
+      "id": "mantsala-20261203-3-2",
+      "name": "Fazer Iso voicroissant 90 g",
+      "category": "Leipomo",
+      "offerPrice": 1.0,
+      "priceBasis": "multi-buy-total",
+      "multiUnit": {
+        "quantity": 2,
+        "unit": "kpl"
+      },
+      "stores": [
+        "Mäntsälä"
+      ],
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "restriction": null,
+      "page": 3,
+      "sourceEvidence": {
+        "pdfSha256": "bc39d89e441462d85c4c282172e7fe36055a062443de6fe137902ef8b678af6b",
+        "source": "https://tarjoussanomat.tokmanni.fi/myymalakohtaiset/"
+      }
+    },
+    {
+      "id": "mantsala-20261203-3-3",
+      "name": "Fazer Luumutähtitorttu 58 g",
+      "category": "Leipomo",
+      "offerPrice": 2.0,
+      "priceBasis": "multi-buy-total",
+      "multiUnit": {
+        "quantity": 4,
+        "unit": "kpl"
+      },
+      "stores": [
+        "Mäntsälä"
+      ],
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "restriction": null,
+      "page": 3,
+      "sourceEvidence": {
+        "pdfSha256": "bc39d89e441462d85c4c282172e7fe36055a062443de6fe137902ef8b678af6b",
+        "source": "https://tarjoussanomat.tokmanni.fi/myymalakohtaiset/"
+      }
+    },
+    {
+      "id": "mantsala-20261203-3-4",
+      "name": "Fazer Marjapiirakat 2 kpl 140 g",
+      "category": "Leipomo",
+      "offerPrice": 1.0,
+      "priceBasis": "single-unit",
+      "multiUnit": null,
+      "stores": [
+        "Mäntsälä"
+      ],
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "restriction": "Enintään 5 pkt/talous",
+      "page": 3,
+      "sourceEvidence": {
+        "pdfSha256": "bc39d89e441462d85c4c282172e7fe36055a062443de6fe137902ef8b678af6b",
+        "source": "https://tarjoussanomat.tokmanni.fi/myymalakohtaiset/"
+      }
+    },
+    {
+      "id": "mantsala-20261203-3-5",
+      "name": "Vaasan Valkosipulivoipatonki 175 g",
+      "category": "Leipomo",
+      "offerPrice": 0.99,
+      "priceBasis": "single-unit",
+      "multiUnit": null,
+      "stores": [
+        "Mäntsälä"
+      ],
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "restriction": null,
+      "page": 3,
+      "sourceEvidence": {
+        "pdfSha256": "bc39d89e441462d85c4c282172e7fe36055a062443de6fe137902ef8b678af6b",
+        "source": "https://tarjoussanomat.tokmanni.fi/myymalakohtaiset/"
+      }
+    },
+    {
+      "id": "mantsala-20261203-3-6",
+      "name": "Jokioinen Aamiaissämpylä 10 kpl 480 g",
+      "category": "Leipomo",
+      "offerPrice": 1.99,
+      "priceBasis": "single-unit",
+      "multiUnit": null,
+      "stores": [
+        "Mäntsälä"
+      ],
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "restriction": null,
+      "page": 3,
+      "sourceEvidence": {
+        "pdfSha256": "bc39d89e441462d85c4c282172e7fe36055a062443de6fe137902ef8b678af6b",
+        "source": "https://tarjoussanomat.tokmanni.fi/myymalakohtaiset/"
+      }
+    },
+    {
+      "id": "mantsala-20261203-3-7",
+      "name": "Jokioisten Hillomunkki 10 kpl 600 g",
+      "category": "Leipomo",
+      "offerPrice": 2.99,
+      "priceBasis": "single-unit",
+      "multiUnit": null,
+      "stores": [
+        "Mäntsälä"
+      ],
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "restriction": "Enintään 2 pss/talous",
+      "page": 3,
+      "sourceEvidence": {
+        "pdfSha256": "bc39d89e441462d85c4c282172e7fe36055a062443de6fe137902ef8b678af6b",
+        "source": "https://tarjoussanomat.tokmanni.fi/myymalakohtaiset/"
+      }
+    },
+    {
+      "id": "mantsala-20261203-3-8",
+      "name": "Pågen Gifflar Kaneli 260 g",
+      "category": "Leipomo",
+      "offerPrice": 1.0,
+      "priceBasis": "single-unit",
+      "multiUnit": null,
+      "stores": [
+        "Mäntsälä"
+      ],
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "restriction": null,
+      "page": 3,
+      "sourceEvidence": {
+        "pdfSha256": "bc39d89e441462d85c4c282172e7fe36055a062443de6fe137902ef8b678af6b",
+        "source": "https://tarjoussanomat.tokmanni.fi/myymalakohtaiset/"
+      }
+    },
+    {
+      "id": "mantsala-20261203-4-1",
+      "name": "Kariniemen Kananpojan fileesuikaleet 250–300 g",
+      "category": "Liha & makkarat",
+      "offerPrice": 10.0,
+      "priceBasis": "multi-buy-total",
+      "multiUnit": {
+        "quantity": 5,
+        "unit": "pkt"
+      },
+      "stores": [
+        "Mäntsälä"
+      ],
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "restriction": "Enintään 2 erää/talous",
+      "page": 4,
+      "sourceEvidence": {
+        "pdfSha256": "bc39d89e441462d85c4c282172e7fe36055a062443de6fe137902ef8b678af6b",
+        "source": "https://tarjoussanomat.tokmanni.fi/myymalakohtaiset/"
+      }
+    },
+    {
+      "id": "mantsala-20261203-4-2",
+      "name": "Myllyn Paras Torttutaikina 500 g",
+      "category": "Pakasteet",
+      "offerPrice": 0.99,
+      "priceBasis": "single-unit",
+      "multiUnit": null,
+      "stores": [
+        "Mäntsälä"
+      ],
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "restriction": null,
+      "page": 4,
+      "sourceEvidence": {
+        "pdfSha256": "bc39d89e441462d85c4c282172e7fe36055a062443de6fe137902ef8b678af6b",
+        "source": "https://tarjoussanomat.tokmanni.fi/myymalakohtaiset/"
+      }
+    },
+    {
+      "id": "mantsala-20261203-4-3",
+      "name": "HK Amerikan pekoni 170 g",
+      "category": "Liha & makkarat",
+      "offerPrice": 4.0,
+      "priceBasis": "multi-buy-total",
+      "multiUnit": {
+        "quantity": 2,
+        "unit": "pkt"
+      },
+      "stores": [
+        "Mäntsälä"
+      ],
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "restriction": "Enintään 1 erä/talous",
+      "page": 4,
+      "sourceEvidence": {
+        "pdfSha256": "bc39d89e441462d85c4c282172e7fe36055a062443de6fe137902ef8b678af6b",
+        "source": "https://tarjoussanomat.tokmanni.fi/myymalakohtaiset/"
+      }
+    },
+    {
+      "id": "mantsala-20261203-4-4",
+      "name": "Snellman Ohuen Ohuet palvi- tai keittokinkku 270 g",
+      "category": "Liha & makkarat",
+      "offerPrice": 4.0,
+      "priceBasis": "multi-buy-total",
+      "multiUnit": {
+        "quantity": 2,
+        "unit": "pkt"
+      },
+      "stores": [
+        "Mäntsälä"
+      ],
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "restriction": "Enintään 1 erä/talous",
+      "page": 4,
+      "sourceEvidence": {
+        "pdfSha256": "bc39d89e441462d85c4c282172e7fe36055a062443de6fe137902ef8b678af6b",
+        "source": "https://tarjoussanomat.tokmanni.fi/myymalakohtaiset/"
+      }
+    },
+    {
+      "id": "mantsala-20261203-4-5",
+      "name": "Saarioinen pizzat 200 g",
+      "category": "Valmisruoka",
+      "offerPrice": 1.0,
+      "priceBasis": "single-unit",
+      "multiUnit": null,
+      "stores": [
+        "Mäntsälä"
+      ],
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "restriction": "Enintään 3 kpl/talous",
+      "page": 4,
+      "sourceEvidence": {
+        "pdfSha256": "bc39d89e441462d85c4c282172e7fe36055a062443de6fe137902ef8b678af6b",
+        "source": "https://tarjoussanomat.tokmanni.fi/myymalakohtaiset/"
+      }
+    },
+    {
+      "id": "mantsala-20261203-4-6",
+      "name": "HK Aitonakki Perinteinen 360 g",
+      "category": "Liha & makkarat",
+      "offerPrice": 5.0,
+      "priceBasis": "multi-buy-total",
+      "multiUnit": {
+        "quantity": 2,
+        "unit": "pkt"
+      },
+      "stores": [
+        "Mäntsälä"
+      ],
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "restriction": "Enintään 1 erä/talous",
+      "page": 4,
+      "sourceEvidence": {
+        "pdfSha256": "bc39d89e441462d85c4c282172e7fe36055a062443de6fe137902ef8b678af6b",
+        "source": "https://tarjoussanomat.tokmanni.fi/myymalakohtaiset/"
+      }
+    },
+    {
+      "id": "mantsala-20261203-5-1",
+      "name": "Juustoportti leipäjuusto 500 g",
+      "category": "Maitotuotteet",
+      "offerPrice": 4.99,
+      "priceBasis": "single-unit",
+      "multiUnit": null,
+      "stores": [
+        "Mäntsälä"
+      ],
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "restriction": "Enintään 2 kpl/talous",
+      "page": 5,
+      "sourceEvidence": {
+        "pdfSha256": "bc39d89e441462d85c4c282172e7fe36055a062443de6fe137902ef8b678af6b",
+        "source": "https://tarjoussanomat.tokmanni.fi/myymalakohtaiset/"
+      }
+    },
+    {
+      "id": "mantsala-20261203-5-2",
+      "name": "Fazer Aito kaurajuoma Barista UHT 1 l",
+      "category": "Maitotuotteet",
+      "offerPrice": 1.0,
+      "priceBasis": "single-unit",
+      "multiUnit": null,
+      "stores": [
+        "Mäntsälä"
+      ],
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "restriction": "Enintään 2 kpl/talous",
+      "page": 5,
+      "sourceEvidence": {
+        "pdfSha256": "bc39d89e441462d85c4c282172e7fe36055a062443de6fe137902ef8b678af6b",
+        "source": "https://tarjoussanomat.tokmanni.fi/myymalakohtaiset/"
+      }
+    },
+    {
+      "id": "mantsala-20261203-5-3",
+      "name": "Kieku Vapaa kananmuna S/M10 530 g",
+      "category": "Maitotuotteet",
+      "offerPrice": 1.49,
+      "priceBasis": "single-unit",
+      "multiUnit": null,
+      "stores": [
+        "Mäntsälä"
+      ],
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "restriction": "Enintään 2 rasiaa/talous",
+      "page": 5,
+      "sourceEvidence": {
+        "pdfSha256": "bc39d89e441462d85c4c282172e7fe36055a062443de6fe137902ef8b678af6b",
+        "source": "https://tarjoussanomat.tokmanni.fi/myymalakohtaiset/"
+      }
+    },
+    {
+      "id": "mantsala-20261203-5-4",
+      "name": "Herkkutilan juustoviipaleet 350–400 g",
+      "category": "Maitotuotteet",
+      "offerPrice": 10.0,
+      "priceBasis": "multi-buy-total",
+      "multiUnit": {
+        "quantity": 3,
+        "unit": "pkt"
+      },
+      "stores": [
+        "Mäntsälä"
+      ],
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "restriction": "Enintään 2 erää/talous",
+      "page": 5,
+      "sourceEvidence": {
+        "pdfSha256": "bc39d89e441462d85c4c282172e7fe36055a062443de6fe137902ef8b678af6b",
+        "source": "https://tarjoussanomat.tokmanni.fi/myymalakohtaiset/"
+      }
+    },
+    {
+      "id": "mantsala-20261203-5-5",
+      "name": "Valio Oivariini 350–400 g",
+      "category": "Maitotuotteet",
+      "offerPrice": 2.79,
+      "priceBasis": "single-unit",
+      "multiUnit": null,
+      "stores": [
+        "Mäntsälä"
+      ],
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "restriction": "Enintään 2 rasiaa/talous",
+      "page": 5,
+      "sourceEvidence": {
+        "pdfSha256": "bc39d89e441462d85c4c282172e7fe36055a062443de6fe137902ef8b678af6b",
+        "source": "https://tarjoussanomat.tokmanni.fi/myymalakohtaiset/"
+      }
+    },
+    {
+      "id": "mantsala-20261203-5-6",
+      "name": "Arla Kalinka jogurtti 150 g",
+      "category": "Maitotuotteet",
+      "offerPrice": 4.0,
+      "priceBasis": "multi-buy-total",
+      "multiUnit": {
+        "quantity": 10,
+        "unit": "prk"
+      },
+      "stores": [
+        "Mäntsälä"
+      ],
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "restriction": null,
+      "page": 5,
+      "sourceEvidence": {
+        "pdfSha256": "bc39d89e441462d85c4c282172e7fe36055a062443de6fe137902ef8b678af6b",
+        "source": "https://tarjoussanomat.tokmanni.fi/myymalakohtaiset/"
+      }
+    },
+    {
+      "id": "mantsala-20261203-5-7",
+      "name": "Fazer Aito kaurajogurtti 400 g",
+      "category": "Maitotuotteet",
+      "offerPrice": 1.79,
+      "priceBasis": "single-unit",
+      "multiUnit": null,
+      "stores": [
+        "Mäntsälä"
+      ],
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "restriction": "Enintään 6 kpl/talous",
+      "page": 5,
+      "sourceEvidence": {
+        "pdfSha256": "bc39d89e441462d85c4c282172e7fe36055a062443de6fe137902ef8b678af6b",
+        "source": "https://tarjoussanomat.tokmanni.fi/myymalakohtaiset/"
+      }
+    },
+    {
+      "id": "mantsala-20261203-5-8",
+      "name": "Valio Aurajuusto 170 g",
+      "category": "Maitotuotteet",
+      "offerPrice": 2.79,
+      "priceBasis": "single-unit",
+      "multiUnit": null,
+      "stores": [
+        "Mäntsälä"
+      ],
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "restriction": "Enintään 3 kpl/talous",
+      "page": 5,
+      "sourceEvidence": {
+        "pdfSha256": "bc39d89e441462d85c4c282172e7fe36055a062443de6fe137902ef8b678af6b",
+        "source": "https://tarjoussanomat.tokmanni.fi/myymalakohtaiset/"
+      }
+    },
+    {
+      "id": "mantsala-20261203-6-1",
+      "name": "Namipäivä irtokarkki",
+      "category": "Makeiset & keksit",
+      "offerPrice": 4.99,
+      "priceBasis": "per-kg",
+      "multiUnit": null,
+      "stores": [
+        "Mäntsälä"
+      ],
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "restriction": null,
+      "page": 6,
+      "sourceEvidence": {
+        "pdfSha256": "bc39d89e441462d85c4c282172e7fe36055a062443de6fe137902ef8b678af6b",
+        "source": "https://tarjoussanomat.tokmanni.fi/myymalakohtaiset/"
+      }
+    },
+    {
+      "id": "mantsala-20261203-6-2",
+      "name": "Meira Kulta Katriina Perinteinen suodatinkahvi 500 g",
+      "category": "Kahvi & tee",
+      "offerPrice": 2.99,
+      "priceBasis": "single-unit",
+      "multiUnit": null,
+      "stores": [
+        "Mäntsälä"
+      ],
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "restriction": "Enintään 1 pkt/talous",
+      "page": 6,
+      "sourceEvidence": {
+        "pdfSha256": "bc39d89e441462d85c4c282172e7fe36055a062443de6fe137902ef8b678af6b",
+        "source": "https://tarjoussanomat.tokmanni.fi/myymalakohtaiset/"
+      }
+    },
+    {
+      "id": "mantsala-20261203-6-3",
+      "name": "Fazer Favourites suklaakonvehtisekoitus 430 g",
+      "category": "Makeiset & keksit",
+      "offerPrice": 6.49,
+      "priceBasis": "single-unit",
+      "multiUnit": null,
+      "stores": [
+        "Mäntsälä"
+      ],
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "restriction": null,
+      "page": 6,
+      "sourceEvidence": {
+        "pdfSha256": "bc39d89e441462d85c4c282172e7fe36055a062443de6fe137902ef8b678af6b",
+        "source": "https://tarjoussanomat.tokmanni.fi/myymalakohtaiset/"
+      }
+    },
+    {
+      "id": "mantsala-20261203-6-4",
+      "name": "Fazer Vihreitä kuulia tai Finlandia-marmeladit 500 g",
+      "category": "Makeiset & keksit",
+      "offerPrice": 10.0,
+      "priceBasis": "multi-buy-total",
+      "multiUnit": {
+        "quantity": 2,
+        "unit": "kpl"
+      },
+      "stores": [
+        "Mäntsälä"
+      ],
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "restriction": "Enintään 2 erää/talous",
+      "page": 6,
+      "sourceEvidence": {
+        "pdfSha256": "bc39d89e441462d85c4c282172e7fe36055a062443de6fe137902ef8b678af6b",
+        "source": "https://tarjoussanomat.tokmanni.fi/myymalakohtaiset/"
+      }
+    },
+    {
+      "id": "mantsala-20261203-6-5",
+      "name": "Fazer Crunchy -keksit 150 g",
+      "category": "Makeiset & keksit",
+      "offerPrice": 1.79,
+      "priceBasis": "single-unit",
+      "multiUnit": null,
+      "stores": [
+        "Mäntsälä"
+      ],
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "restriction": "Enintään 1 pkt/talous",
+      "page": 6,
+      "sourceEvidence": {
+        "pdfSha256": "bc39d89e441462d85c4c282172e7fe36055a062443de6fe137902ef8b678af6b",
+        "source": "https://tarjoussanomat.tokmanni.fi/myymalakohtaiset/"
+      }
+    },
+    {
+      "id": "mantsala-20261203-6-6",
+      "name": "Novelle Vadelma-veriappelsiini 24 × 0,33 l",
+      "category": "Juomat",
+      "offerPrice": 6.99,
+      "priceBasis": "single-unit",
+      "multiUnit": null,
+      "stores": [
+        "Mäntsälä"
+      ],
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "restriction": "Hinta sisältää pantit",
+      "page": 6,
+      "sourceEvidence": {
+        "pdfSha256": "bc39d89e441462d85c4c282172e7fe36055a062443de6fe137902ef8b678af6b",
+        "source": "https://tarjoussanomat.tokmanni.fi/myymalakohtaiset/"
+      }
+    },
+    {
+      "id": "mantsala-20261203-7-1",
+      "name": "SPAR teippivaippa 22–26 kpl",
+      "category": "Hygienia & kosmetiikka",
+      "offerPrice": 3.0,
+      "priceBasis": "single-unit",
+      "multiUnit": null,
+      "stores": [
+        "Mäntsälä"
+      ],
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "restriction": null,
+      "page": 7,
+      "sourceEvidence": {
+        "pdfSha256": "bc39d89e441462d85c4c282172e7fe36055a062443de6fe137902ef8b678af6b",
+        "source": "https://tarjoussanomat.tokmanni.fi/myymalakohtaiset/"
+      }
+    },
+    {
+      "id": "mantsala-20261203-7-2",
+      "name": "SPAR stroopvohvelit 400 g",
+      "category": "Makeiset & keksit",
+      "offerPrice": 1.99,
+      "priceBasis": "single-unit",
+      "multiUnit": null,
+      "stores": [
+        "Mäntsälä"
+      ],
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "restriction": null,
+      "page": 7,
+      "sourceEvidence": {
+        "pdfSha256": "bc39d89e441462d85c4c282172e7fe36055a062443de6fe137902ef8b678af6b",
+        "source": "https://tarjoussanomat.tokmanni.fi/myymalakohtaiset/"
+      }
+    },
+    {
+      "id": "mantsala-20261203-7-3",
+      "name": "SPAR spaghetti, penne, fusilli tai simpukkapasta 500 g",
+      "category": "Kuivatuotteet",
+      "offerPrice": 0.79,
+      "priceBasis": "single-unit",
+      "multiUnit": null,
+      "stores": [
+        "Mäntsälä"
+      ],
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "restriction": null,
+      "page": 7,
+      "sourceEvidence": {
+        "pdfSha256": "bc39d89e441462d85c4c282172e7fe36055a062443de6fe137902ef8b678af6b",
+        "source": "https://tarjoussanomat.tokmanni.fi/myymalakohtaiset/"
+      }
+    },
+    {
+      "id": "mantsala-20261203-7-4",
+      "name": "SPAR tomaattimurska 400 g",
+      "category": "Kuivatuotteet",
+      "offerPrice": 0.69,
+      "priceBasis": "single-unit",
+      "multiUnit": null,
+      "stores": [
+        "Mäntsälä"
+      ],
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "restriction": null,
+      "page": 7,
+      "sourceEvidence": {
+        "pdfSha256": "bc39d89e441462d85c4c282172e7fe36055a062443de6fe137902ef8b678af6b",
+        "source": "https://tarjoussanomat.tokmanni.fi/myymalakohtaiset/"
+      }
+    },
+    {
+      "id": "mantsala-20261203-7-5",
+      "name": "SPAR oliiviöljy 500 ml",
+      "category": "Kuivatuotteet",
+      "offerPrice": 2.99,
+      "priceBasis": "single-unit",
+      "multiUnit": null,
+      "stores": [
+        "Mäntsälä"
+      ],
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "restriction": null,
+      "page": 7,
+      "sourceEvidence": {
+        "pdfSha256": "bc39d89e441462d85c4c282172e7fe36055a062443de6fe137902ef8b678af6b",
+        "source": "https://tarjoussanomat.tokmanni.fi/myymalakohtaiset/"
+      }
+    },
+    {
+      "id": "mantsala-20261203-7-6",
+      "name": "SPAR mikropopcorn 3-pack 270 g",
+      "category": "Kuivatuotteet",
+      "offerPrice": 1.79,
+      "priceBasis": "single-unit",
+      "multiUnit": null,
+      "stores": [
+        "Mäntsälä"
+      ],
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "restriction": null,
+      "page": 7,
+      "sourceEvidence": {
+        "pdfSha256": "bc39d89e441462d85c4c282172e7fe36055a062443de6fe137902ef8b678af6b",
+        "source": "https://tarjoussanomat.tokmanni.fi/myymalakohtaiset/"
+      }
+    },
+    {
+      "id": "mantsala-20261203-7-7",
+      "name": "SPAR Crick Cracker 100 g",
+      "category": "Kuivatuotteet",
+      "offerPrice": 1.0,
+      "priceBasis": "multi-buy-total",
+      "multiUnit": {
+        "quantity": 2,
+        "unit": "pkt"
+      },
+      "stores": [
+        "Mäntsälä"
+      ],
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "restriction": null,
+      "page": 7,
+      "sourceEvidence": {
+        "pdfSha256": "bc39d89e441462d85c4c282172e7fe36055a062443de6fe137902ef8b678af6b",
+        "source": "https://tarjoussanomat.tokmanni.fi/myymalakohtaiset/"
+      }
+    },
+    {
+      "id": "mantsala-20261203-7-8",
+      "name": "SPAR perunalastut 170 g",
+      "category": "Kuivatuotteet",
+      "offerPrice": 2.5,
+      "priceBasis": "multi-buy-total",
+      "multiUnit": {
+        "quantity": 2,
+        "unit": "pkt"
+      },
+      "stores": [
+        "Mäntsälä"
+      ],
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "restriction": null,
+      "page": 7,
+      "sourceEvidence": {
+        "pdfSha256": "bc39d89e441462d85c4c282172e7fe36055a062443de6fe137902ef8b678af6b",
+        "source": "https://tarjoussanomat.tokmanni.fi/myymalakohtaiset/"
+      }
+    },
+    {
+      "id": "mantsala-20261203-7-9",
+      "name": "SPAR tonnikalapala öljyssä 190/140 g MSC",
+      "category": "Kala",
+      "offerPrice": 3.0,
+      "priceBasis": "multi-buy-total",
+      "multiUnit": {
+        "quantity": 2,
+        "unit": "kpl"
+      },
+      "stores": [
+        "Mäntsälä"
+      ],
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "restriction": null,
+      "page": 7,
+      "sourceEvidence": {
+        "pdfSha256": "bc39d89e441462d85c4c282172e7fe36055a062443de6fe137902ef8b678af6b",
+        "source": "https://tarjoussanomat.tokmanni.fi/myymalakohtaiset/"
+      }
+    },
+    {
+      "id": "mantsala-20261203-8-1",
+      "name": "Real Bird auringonkukansiemen 20 kg linnuille",
+      "category": "Lemmikit",
+      "offerPrice": 19.99,
+      "priceBasis": "single-unit",
+      "multiUnit": null,
+      "stores": [
+        "Mäntsälä"
+      ],
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "restriction": null,
+      "page": 8,
+      "sourceEvidence": {
+        "pdfSha256": "bc39d89e441462d85c4c282172e7fe36055a062443de6fe137902ef8b678af6b",
+        "source": "https://tarjoussanomat.tokmanni.fi/myymalakohtaiset/"
+      }
+    },
+    {
+      "id": "mantsala-20261203-8-2",
+      "name": "Lambi WC-paperi 16 rl ja talouspaperi 8 rl",
+      "category": "Kodinhoito",
+      "offerPrice": 10.0,
+      "priceBasis": "multi-buy-total",
+      "multiUnit": {
+        "quantity": 2,
+        "unit": "pkt"
+      },
+      "stores": [
+        "Mäntsälä"
+      ],
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "restriction": "Yhteishinta 1 WC-paperipakkaus ja 1 talouspaperipakkaus",
+      "page": 8,
+      "sourceEvidence": {
+        "pdfSha256": "bc39d89e441462d85c4c282172e7fe36055a062443de6fe137902ef8b678af6b",
+        "source": "https://tarjoussanomat.tokmanni.fi/myymalakohtaiset/"
+      }
+    },
+    {
+      "id": "mantsala-20261203-8-3",
+      "name": "SPAR käsisaippua N°1 Milk & Honey 500 ml",
+      "category": "Hygienia & kosmetiikka",
+      "offerPrice": 1.0,
+      "priceBasis": "single-unit",
+      "multiUnit": null,
+      "stores": [
+        "Mäntsälä"
+      ],
+      "validFrom": "2026-12-03",
+      "validTo": "2026-12-06",
+      "restriction": null,
+      "page": 8,
+      "sourceEvidence": {
+        "pdfSha256": "bc39d89e441462d85c4c282172e7fe36055a062443de6fe137902ef8b678af6b",
+        "source": "https://tarjoussanomat.tokmanni.fi/myymalakohtaiset/"
+      }
+    }
+  ],
+  "reviewedCategories": true
+}
