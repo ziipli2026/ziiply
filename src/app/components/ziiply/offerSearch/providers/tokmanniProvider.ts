@@ -160,6 +160,7 @@ function mapBlock(block: string, index: number): TokmanniOffer | null {
   const candidateImageUrl = absoluteUrl(decodeEntities(rawImageUrl));
   const imageUrl = candidateImageUrl && candidateImageUrl !== TOKMANNI_OFFERS_URL && !candidateImageUrl.startsWith("data:") && !/placeholder|no[_-]?image/i.test(candidateImageUrl) ? candidateImageUrl : "";
   const cat = classifyTokmanniOfferCategory(name);
+  if (cat === "Koti & vapaa-aika") return null;
   const multiText = multi ? `${offerQuantity} kpl / ${multiBuyTotalPrice!.toFixed(2).replace(".", ",")} €` : "";
 
   return {
