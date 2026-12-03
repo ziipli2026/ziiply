@@ -1,5 +1,7 @@
 import { classifySharedProductCategory } from "../sharedProductCategory";
 import bundledFeed from "./eurospar-feed.json";
+import localFeed from "./eurospar-mantsala-feed.json";
+import { leafletOfferImage } from "./eurosparLeafletImages";
 // EUROSPAR provider backed by the validated bundled Ruokasanomat feed.
 
 export type EurosparOffer = {
@@ -43,6 +45,7 @@ type FeedOffer = Record<string, unknown>;
 type Feed = {
   schemaVersion?: number;
   healthy?: boolean;
+  reviewedCategories?: boolean;
   validity?: { from?: string; to?: string };
   offers?: FeedOffer[];
 };
@@ -83,12 +86,15 @@ export function adaptEurosparFeed(feed: Feed, storeName: string, date: string): 
   if (!wanted) return [];
 
   return feed.offers.flatMap((raw) => {
+    const offerFrom = iso(raw.validFrom) ?? from;
+    const offerTo = iso(raw.validTo) ?? to;
+    if (today < offerFrom || today > offerTo) return [];
     const stores = Array.isArray(raw.stores) ? raw.stores.map(String) : [];
     if (!stores.some((store) => normEurosparStore(store) === wanted)) return [];
 
     const title = String(raw.name ?? "").replace(/\u00ad\s*/gu, "");
     if (/^(?:hevin\s+)?euron päivät$/iu.test(title.trim())) return [];
-    const category = classifySharedProductCategory(title) ?? String(raw.category || "Muut");
+    const category = (feed.reviewedCategories ? raw.category : classifySharedProductCategory(title)) ?? raw.category ?? "Muut";
     if (category === "Koti & vapaa-aika") return [];
 
     const price = num(raw.offerPrice);
@@ -151,7 +157,7 @@ export function adaptEurosparFeed(feed: Feed, storeName: string, date: string): 
       restriction: raw.restriction ? String(raw.restriction) : null,
       validFrom: raw.validFrom ? String(raw.validFrom) : from,
       validTo: raw.validTo ? String(raw.validTo) : to,
-      category,
+      category: String(category),
       eans: Array.isArray(raw.eans) ? raw.eans.map(String) : [],
       identityStatus: raw.identityStatus ? String(raw.identityStatus) : null,
       chain: "EUROSPAR",
@@ -166,5 +172,12 @@ export function adaptEurosparFeed(feed: Feed, storeName: string, date: string): 
 }
 
 export async function fetchEurosparOffers(storeName: string, date: string): Promise<EurosparOffer[]> {
-  return adaptEurosparFeed(bundledFeed as Feed, storeName, date);
+  return [bundledFeed, localFeed].flatMap(feed => {
+    const evidence = new Map((feed as Feed).offers?.map(row => [String(row.id), row.sourceEvidence]) ?? []);
+    return adaptEurosparFeed(feed as Feed, storeName, date).map(row => {
+      const source = evidence.get(row.id) as { pdfSha256?: string } | undefined;
+      const image = leafletOfferImage(row.id, source?.pdfSha256);
+      return image ? { ...row, imageUrl: `/api/eurospar-image?id=${encodeURIComponent(row.id)}` } : row;
+    });
+  });
 }
