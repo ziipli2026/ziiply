@@ -324,7 +324,7 @@ test('47LV reviewed publisher headings, category repairs and implausible price g
 test('47LV title repairs execute against publisher geometry examples and do not alter 47AV',()=>{
   const provider=fs.readFileSync('src/app/components/ziiply/offerSearch/providers/kCitymarketProvider.ts','utf8');
   const start=provider.indexOf('    const is47LV=/_47LV_KCM/i.test(leafletUrl);');
-  const end=provider.indexOf('    const title=/_47AV_KCM/i.test(leafletUrl)',start);
+  const end=provider.indexOf('    const reviewedTitle=/_47AV_KCM/i.test(leafletUrl)',start);
   assert.ok(start>=0&&end>start);
   const fragment=provider.slice(start,end).replace(/\(part:any\)/g,'(part)');
   const run=(url,page,title,nearby=[],price=2.39)=>{

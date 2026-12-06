@@ -20,6 +20,7 @@ export async function GET(req: NextRequest) {
       !Number.isFinite(lat) || !Number.isFinite(lon) || lat < -90 || lat > 90 || lon < -180 || lon > 180) {
     return NextResponse.json({ ok: false, error: "GPS coordinates required" }, { status: 400 });
   }
+  // Station lookup and photo report submission must use the same fuel registry.
   const database = fuelDatabaseConfig(process.env, req.nextUrl.hostname);
   const testConnection = database.production ? undefined : database.connection;
   const connection = database.connection;

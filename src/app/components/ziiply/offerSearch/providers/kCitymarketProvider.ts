@@ -677,6 +677,40 @@ function repairReviewed48AVRows(rows:any[], leafletUrl:string) {
   return reviewed;
 }
 
+// Repairs verified against individual cards in the immutable 50AV PDF.
+function restoreReviewed50AVCards(rows:any[], leafletUrl:string) {
+  if(leafletUrl!=="https://kcm-tarjouslehdet.k-ruoka.fi/99tzup4_tarjouslehti_50AV_KCM/index.html") return rows;
+  return rows.flatMap(row=>{
+    if(Number(row.page)===5){
+      const title=clean(row.title);
+      const reviewed=(title:string,value:number,quantity:number,unit:string)=>({
+        page:row.page,title,nearby:["Plussa-etu"],
+        spatialResolved:{value,quantity,unit,source:"owned-printed-pdf-reviewed",sanity:"pass"},
+      });
+      if(/^Kiilto PYYKINPESUNESTEET$/i.test(title) &&
+         rows.some(other=>Number(other.page)===5 && /^PYYKINPESUNESTEET 850 ml ja/i.test(clean(other.title)))) return [];
+      if(/^PYYKINPESUNESTEET 850 ml ja/i.test(title)){
+        return [reviewed("Erisan PYYKINPESUNESTEET 850 ml ja -JAUHEET 1 kg, Serto PYYKINPESUJAUHEET 890 g ja -NESTEET 750 ml, Kiilto PYYKINPESUNESTEET 720 ml sekä Serto PYYKKIETIKAT",8,2,"KPL")];
+      }
+      if(/^YHTEIS- WC-PAPERI 6 rl HINTAAN$/i.test(title)){
+        return [reviewed("Lotus Just 1 WC-PAPERI 6 rl ja TALOUSPAPERI 6 rl",10,1,"setti"),
+          ...(!rows.some(other=>Number(other.page)===5 && /käsitisk/i.test(clean(other.title)))
+            ? [reviewed("Fairy Platinum KÄSITISKI 350 ml",5,2,"KPL")] : [])];
+      }
+    }
+    if(Number(row.page)!==17 || !/^99 Siggis.s 4\. JUUSTOVIIPALEET 200[–-]280 g 99$/i.test(clean(row.title))) return [row];
+    return [
+      {title:"Siggi’s SKYR 2 x 140 g",value:4,quantity:2,size:"2 x 140 g",rate:7.14},
+      {title:"Kuusamon Juusto JUUSTOVIIPALEET 200–280 g",value:3.99,quantity:1,size:"200–280 g",rate:null},
+    ].map(card=>({
+      page:row.page,title:card.title,nearby:["Plussa-etu"],
+      package:{raw:card.size},
+      unitPrice:card.rate===null?null:{min:card.rate,max:card.rate,raw:"(7,14/kg)"},
+      spatialResolved:{value:card.value,quantity:card.quantity,unit:"PKT",source:"owned-printed-pdf-reviewed",sanity:"pass"},
+    }));
+  });
+}
+
 async function fetchKCitymarketOffersFresh(entry=ENTRY):Promise<CitymarketOffer[]>{
   const parsed=await parseKCitymarketSpatialLeaflet(entry);
   const leafletUrl=String(parsed?.leaflet||ENTRY);
@@ -684,7 +718,7 @@ async function fetchKCitymarketOffersFresh(entry=ENTRY):Promise<CitymarketOffer[
   // Reviewed PDF pictures are attached to this source row, never a fuzzy name.
   const sourceRows:any[]=Array.isArray(parsed?.rows)?parsed.rows:[];
   const deduplicatedSourceRows=/_45AV_KCM/i.test(String(parsed?.leaflet||ENTRY))?removeDuplicateContinuationRows(sourceRows):sourceRows;
-  const rows:any[]=repairReviewed48AVRows(canonicalCitymarketProductRows(deduplicatedSourceRows.map(row=>{
+  const rows:any[]=restoreReviewed50AVCards(repairReviewed48AVRows(canonicalCitymarketProductRows(deduplicatedSourceRows.map(row=>{
     if(row?.publisherOfferId)return row;
     const page=Number(row?.page)||0;
     const rawTitle=clean(row?.title||"").toLowerCase();
@@ -698,7 +732,7 @@ async function fetchKCitymarketOffersFresh(entry=ENTRY):Promise<CitymarketOffer[
       return {...row,publisherOfferId:"kcm:spatial:"+page+":"+rawTitle+":"+Number(row.spatialResolved.value)};
     }
     return row;
-  })),leafletUrl);
+  })),leafletUrl),leafletUrl);
   const allLeafletText=rows.flatMap((row:any)=>Array.isArray(row?.nearby)?row.nearby:[]).join(" | ");
   const leafletValidity=extractKCitymarketValidityV16(parsed.validityText||allLeafletText);
 
@@ -816,8 +850,13 @@ async function fetchKCitymarketOffersFresh(entry=ENTRY):Promise<CitymarketOffer[
       console.warn('[K-Citymarket] 47LV incomplete/merged heading suppressed:',row?.page,reviewed47LVTitle);
       continue;
     }
-    const title=/_47AV_KCM/i.test(leafletUrl) && Number(row?.page)===17 && /^LASTU\s+220\s*g$/i.test(titleBeforeSourceReview)
+    const reviewedTitle=/_47AV_KCM/i.test(leafletUrl) && Number(row?.page)===17 && /^LASTU\s+220\s*g$/i.test(titleBeforeSourceReview)
       ? "MUU LIHATON- tai KANATON LASTU 220 g" : reviewed47LVTitle;
+    // Remove a detached whole-euro glyph only when it follows the complete
+    // package declaration and agrees with the resolved transaction.
+    const trailingPrice=reviewedTitle.match(/^(.*\d\s*(?:[–-]\s*)?(?:kg|g|ml|dl|l|pack|kpl)(?:\/(?:pl|plo|tlk|pkt|ps))?)\s+(\d{1,2})$/i);
+    const title=trailingPrice && Number(trailingPrice[2])===Math.floor(price)
+      ? trailingPrice[1] : reviewedTitle;
     if(!title || isNoiseLine(title)) continue;
     // 45AV page 3: Innocent juice 900 ml OR smoothie 750 ml, 3.49 € incl. 0.20 € deposit.
     // The printed unit-price range is 3.66–4.39 €/l excluding deposit.
@@ -965,7 +1004,7 @@ const verified47LVPeriod = "2026-11-19-W47-LV";
 const verified47LVLeaflet = "https://kcm-tarjouslehdet.k-ruoka.fi/94s5ius_tarjouslehti_47LV_KCM/index.html";
 export function kCitymarketPublicationCandidateId(periodKey:string){
   if(periodKey==="2026-11-23-W48-AV") return periodKey+"-printed-transactions-v167";
-  return periodKey+(periodKey===verified47LVPeriod?"-printed-transactions-v166":"-printed-transactions-v165");
+  return periodKey+(periodKey===verified47LVPeriod?"-printed-transactions-v166":"-printed-transactions-v175");
 }
 
 // Immutable publication URL for a period whose public entry already rolled forward.
@@ -984,7 +1023,15 @@ function kCitymarketPeriodEntry(period:KCitymarketPeriod){
 }
 const getCachedKCitymarketPeriod=unstable_cache(
   async(period:KCitymarketPeriod):Promise<KCitymarketCachedPayload>=>{
-    const periodEntry=kCitymarketPeriodEntry(period);
+    let periodEntry=kCitymarketPeriodEntry(period);
+    // Rolling publisher links can point to the upcoming issue before the
+    // current issue expires. Reuse its exact approved publisher URL if known.
+    if(!leafletMatchesPeriod(periodEntry,period) && (process.env.OFFER_PUBLICATION_DATABASE_URL || process.env.DATABASE_URL)){
+      const approved=await readActivePublicationOffers<CitymarketOffer>("K-Citymarket",new Date(period.startDate+"T12:00:00Z"));
+      const urls=[...new Set(approved.map(offer=>offer.sourceUrl).filter(url=>
+        /^https:\/\/kcm-tarjouslehdet\.k-ruoka\.fi\/[\w-]+\/index\.html$/i.test(url) && leafletMatchesPeriod(url,period)))];
+      if(urls.length===1) periodEntry=urls[0];
+    }
     const offers=await fetchKCitymarketOffersFresh(periodEntry);
     const debug=citymarketHtmlDebugV8;
     const leafletUrl=String(debug?.leafletUrl||offers[0]?.sourceUrl||"");
@@ -992,7 +1039,7 @@ const getCachedKCitymarketPeriod=unstable_cache(
     if(!offers.length) throw new Error("K-Citymarket "+period.key+" parsed zero offers");
     return {period,offers,debug,cachedAt:new Date().toISOString()};
   },
-  ["ziiply-kcitymarket-printed-transactions-v173"],
+  ["ziiply-kcitymarket-printed-transactions-v176"],
   // Retry discovery of upcoming editions after a late publisher release. A permanent
   // cache otherwise freezes the first incomplete parse until another deployment.
   {revalidate:300},

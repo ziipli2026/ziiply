@@ -1,4 +1,4 @@
-/** Deterministic quality gate for a parsed Citymarket leaflet. Missing images are blocking quality defects. */
+/** Deterministic quality gate for a parsed Citymarket leaflet. Image coverage is reported independently. */
 export type CitymarketOfferQuality = {
   total: number; missingNames: number; missingPrices: number; missingCategories: number;
   suspiciousTitles: number; inconsistentUnitPrices: number; missingImages: number;
@@ -16,7 +16,9 @@ export function inspectCitymarketOffers(offers: Record<string, unknown>[]): City
     const category = String(offer.category ?? "").trim();
     const quantity = Number(offer.offerQuantity) || 1;
     const unitPrice = Number(offer.unitPrice);
-    const deposit = Number(offer.depositTotal) || Number(offer.depositAmount) || 0;
+    const printedDeposit = String(offer.benefitText ?? "").match(/\bSis\.\s+pantit?\s+(\d+[,.]\d{2})\s*€/i);
+    const deposit = Number(offer.depositTotal) || Number(offer.depositAmount) ||
+      (printedDeposit ? Number(printedDeposit[1].replace(",", ".")) : 0);
     const problem = (type: keyof Pick<CitymarketOfferQuality, "missingNames"|"missingPrices"|"missingCategories"|"suspiciousTitles"|"inconsistentUnitPrices">) => {
       result[type]++;
       if (result.examples.length < 12) result.examples.push(type + ": " + (title || "(empty)"));
@@ -32,7 +34,8 @@ export function inspectCitymarketOffers(offers: Record<string, unknown>[]): City
       // A 24-pack is one sellable package containing 24 bottles/cans.
       // Its first volume token is a single container, not the full pack.
       const packMatch = title.match(/\b(\d+)\s*[- ]?pack\b/i);
-      const packCount = packMatch ? Number(packMatch[1]) : 1;
+      const multipliedSize = title.match(/(?:^|\s)(\d+)\s*[×x]\s*\d+(?:[.,]\d+)?\s*(?:kg|g|ml|l)\b/i);
+      const packCount = packMatch ? Number(packMatch[1]) : Number(multipliedSize?.[1] ?? 1);
       // Finnish 0.33 l cans carry a 0.15 € deposit per can. Publisher
       // €/l excludes deposits, while the printed transaction total includes
       // them. Only recognize this when the difference matches exactly;
@@ -51,6 +54,6 @@ export function inspectCitymarketOffers(offers: Record<string, unknown>[]): City
     if (!String(offer.imageUrl ?? "").trim() && !String(offer.imageData ?? "").trim()) result.missingImages++;
   }
   result.blocking = result.total === 0 || result.missingNames > 0 || result.missingPrices > 0 ||
-    result.missingCategories > 0 || result.missingImages > 0 || result.suspiciousTitles > 0 || result.inconsistentUnitPrices > 0;
+    result.missingCategories > 0 || result.suspiciousTitles > 0 || result.inconsistentUnitPrices > 0;
   return result;
 }

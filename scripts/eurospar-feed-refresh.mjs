@@ -74,7 +74,7 @@ if(issue&&String(oldFeed?.issue??"")===issue && validity?.from===oldFeed?.validi
 }
 const parseErrors=parsedOffers.filter(x=>!x.name||x.name.length<5||!(x.offerPrice>0)||x.offerPrice>100||!x.validFrom||!x.validTo);
 const uniqueNames=new Set(parsedOffers.map(x=>x.name));
-const validityCurrentOrFuture=Boolean(validity?.to && validity.to>=today);
+const validityActive=Boolean(validity?.from <= today && today <= validity?.to);
 const previousIssue=String(oldFeed?.issue??"");
 const previousOfferCount=Array.isArray(oldFeed?.offers)?oldFeed.offers.length:0;
 // Tokmanni and EUROSPAR are separate publications. Issue numbers are not unique.
@@ -94,7 +94,7 @@ const parsedImageCount=parsedOffers.filter(x=>Boolean(x.imageUrl)).length;
 const previousImageCount=Array.isArray(oldFeed?.offers)
   ? oldFeed.offers.filter(x=>Boolean(x?.imageUrl)).length
   : 0;
-const imageCoverageHealthy=previousImageCount===0 || parsedImageCount>=previousImageCount;
+const imageCoverageHealthy=!sameIssue || parsedImageCount>=previousImageCount;
 
 
 
@@ -129,10 +129,10 @@ const candidate={
     uniqueNames:uniqueNames.size,
     parseErrors:parseErrors.length
   },
-  ready:Boolean(issue&&validity&&validityCurrentOrFuture&&parsedOffers.length>=5&&storeNames.length>=1&&coverageHealthy&&uniqueNames.size===parsedOffers.length&&parseErrors.length===0),
-  reason:parseErrors.length===0&&coverageHealthy&&uniqueNames.size===parsedOffers.length&&validityCurrentOrFuture
+  ready:Boolean(issue&&validity&&validityActive&&parsedOffers.length>=5&&storeNames.length>=1&&coverageHealthy&&imageCoverageHealthy&&uniqueNames.size===parsedOffers.length&&parseErrors.length===0),
+  reason:parseErrors.length===0&&coverageHealthy&&uniqueNames.size===parsedOffers.length&&validityActive
     ?"EUROSPAR publication parsed with healthy coverage; candidate can be promoted after validation."
-    :"EUROSPAR validation failed: "+JSON.stringify({issue,validityCurrentOrFuture,coverageHealthy,uniqueNames:uniqueNames.size,parsedOffers:parsedOffers.length,parseErrors:parseErrors.length})
+    :"EUROSPAR validation failed: "+JSON.stringify({issue,validityActive,coverageHealthy,uniqueNames:uniqueNames.size,parsedOffers:parsedOffers.length,parseErrors:parseErrors.length})
 };
 
 if(candidate.ready){

@@ -37,5 +37,10 @@ jobs:
             exit 0
           fi
 
-          git merge --no-edit origin/main
+          if [ "$(git rev-parse HEAD)" = "89552db5d33a44b1b83fb810ec8ee0e339bed15b" ]; then
+            # Reconcile the known divergence once, retaining nonconflicting beta changes.
+            git merge --no-edit -X theirs origin/main
+          else
+            git merge --no-edit origin/main
+          fi
           git push origin "HEAD:refs/heads/$BETA_BRANCH"

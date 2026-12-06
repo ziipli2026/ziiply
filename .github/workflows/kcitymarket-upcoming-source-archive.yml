@@ -39,15 +39,11 @@ jobs:
           DAY=$(TZ=Europe/Helsinki date +%u)
           HOUR=$(TZ=Europe/Helsinki date +%H)
           EVENT="${{ github.event_name }}"
-          # GitHub may start cron jobs late: never require the exact minute.
-          # UTC 12:20 is valid only in Finnish summer time; UTC 13:20 in winter.
-          # The other UTC slot is skipped without downloading anything.
-          if [ "$EVENT" = schedule ]; then
-            UTC_HOUR=$(date -u +%H)
-            if [ "$HOUR" != 15 ] || { [ "$UTC_HOUR" != 12 ] && [ "$UTC_HOUR" != 13 ]; }; then
-              echo "Outside Helsinki 15:00 release hour; skip"
-              exit 0
-            fi
+          # For scheduled events, keep waiting for the local release time,
+          # but let delayed jobs reach the same issue on following days.
+          if [ "$EVENT" = schedule ] && { [ "$DAY" = 3 ] || [ "$DAY" = 7 ]; } && [ "$HOUR" -lt 15 ]; then
+            echo "Before Helsinki 15:00 publication; skip"
+            exit 0
           fi
           # Choose the latest released Sunday/Wednesday 15:00 Helsinki issue.
           # Mon/Tue retry Sunday's AV; Thu/Fri/Sat retry Wednesday's LV.
