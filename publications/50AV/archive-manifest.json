@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "sourceUrl": "https://kcm-lehdet.k-ruoka.fi/alkuviikon_tarjouslehdet/",
+  "publisherUrl": "https://kcm-tarjouslehdet.k-ruoka.fi/99tzup4_tarjouslehti_50AV_KCM/index.html",
+  "pdfUrl": "https://kcm-tarjouslehdet.k-ruoka.fi/99tzup4_tarjouslehti_50AV_KCM/files/extfile/DownloadURL.pdf",
+  "pdfSha256": "5c2b43822a1a3d6bcad0c2dd6dfe0acd72b4b02fa033d976d44bccce4bc4e658",
+  "pageCount": 20,
+  "offerCount": 85,
+  "archivedAt": "2026-12-06T20:42:14.330Z",
+  "files": [
+    "leaflet.pdf",
+    "leaflet.json",
+    "parser-evidence.json",
+    "publisher-responses.json"
+  ]
+}

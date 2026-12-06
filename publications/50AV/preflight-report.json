@@ -1,0 +1,27 @@
+{
+  "ok": false,
+  "outcome": "source-archive-review-needed",
+  "period": "2026-12-07-W50-AV",
+  "issue": "50AV",
+  "pdfReview": "pending",
+  "runUrl": "https://github.com/ziipli2026/ziiply/actions/runs/47699249663",
+  "firstParserAt": "2026-12-06T13:10:49.234Z",
+  "firstParserOk": true,
+  "sourceVerified": true,
+  "publisherUrl": "https://kcm-tarjouslehdet.k-ruoka.fi/99tzup4_tarjouslehti_50AV_KCM/index.html",
+  "pdfSha256": "5c2b43822a1a3d6bcad0c2dd6dfe0acd72b4b02fa033d976d44bccce4bc4e658",
+  "pages": 20,
+  "count": 85,
+  "parserRows": 91,
+  "unresolved": [
+    "4|KASVOJENHOITOTUOTTEET",
+    "5|WC-PAPERI 40 rl",
+    "7|NAHKAKÄSINEET",
+    "8|KERTAKÄYTTÖKÄSINEET 10.- 100 kpl/pkt PKT",
+    "13|KANAN OHUET FILEELEIKKEET 250–280 g, SISÄFILEET 300 g tai WINGSIT 640–700 g (4,99–13,96/kg)",
+    "17|PAKASTEATERIAT 370–380 g"
+  ],
+  "unverified": [],
+  "duplicates": [],
+  "auditScope": "Frozen source and automatic parser checks; full printed PDF comparison pending"
+}

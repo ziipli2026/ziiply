@@ -1,0 +1,2439 @@
+{
+  "leaflet": "https://kcm-tarjouslehdet.k-ruoka.fi/99tzup4_tarjouslehti_50AV_KCM/index.html",
+  "pdfUrl": "https://kcm-tarjouslehdet.k-ruoka.fi/99tzup4_tarjouslehti_50AV_KCM/files/extfile/DownloadURL.pdf",
+  "pdfSha256": "5c2b43822a1a3d6bcad0c2dd6dfe0acd72b4b02fa033d976d44bccce4bc4e658",
+  "pageCount": 20,
+  "rows": [
+    {
+      "id": "kcm:spatial:1:virvoitusjuomat 0,33 l/pl 24-pack:0.23",
+      "page": 1,
+      "title": "VIRVOITUSJUOMAT 0,33 l/pl 24-pack",
+      "normalizedTitle": "VIRVOITUSJUOMAT 0,33 l/pl 24-pack",
+      "anchor": {
+        "left": 0.746582,
+        "top": 0.359288,
+        "width": 0.21529600000000004,
+        "height": 0.029567
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "ERÄ",
+        "Fanta Sprite",
+        "tai Coca-Cola",
+        "Zero Sugar",
+        "VIRVOITUSJUOMAT",
+        "0 33 l/pl 24-pack",
+        "(0,71/l)",
+        "Sis pantit 2 40",
+        "Rajoitus 2 erää/talous",
+        "Sockerfria läskedrycker",
+        "Ilman Plussa-korttia 15,50–15 70/24-pack",
+        "(1,65–1,68/l)",
+        "%",
+        "Sis pantit 2 40"
+      ]
+    },
+    {
+      "id": "kcm:spatial:1:oivariinit 500–600 g:7.5",
+      "page": 1,
+      "title": "OIVARIINIT 500–600 g",
+      "normalizedTitle": "OIVARIINIT 500–600 g",
+      "anchor": {
+        "left": 0.033887,
+        "top": 0.646026,
+        "width": 0.12964399999999998,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "Valio",
+        "OIVARIINIT 500–600 g",
+        "(6,25–7,50/kg) g",
+        "Rajoitus 1 erä/talous",
+        "Ilman Plussa-korttia 4,15–4,39/rs",
+        "(7,32–8,78/kg)"
+      ]
+    },
+    {
+      "id": "kcm:spatial:1:kiviuunipizzat 310–350 g:9",
+      "page": 1,
+      "title": "KIVIUUNIPIZZAT 310–350 g",
+      "normalizedTitle": "KIVIUUNIPIZZAT 310–350 g",
+      "anchor": {
+        "left": 0.03018,
+        "top": 0.872941,
+        "width": 0.15469100000000002,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "Grandiosa",
+        "KIVIUUNIPIZZAT 310–350 g",
+        "(8,57–9,68/kg) g",
+        "Stenugnspizzor",
+        "Ilman Plussa-korttia 3,59/kpl",
+        "(10,26–11,58/kg)"
+      ]
+    },
+    {
+      "id": "kcm:spatial:1:nauta-viljapossu jauheliha 1 kg (7,99/kg):7.99",
+      "page": 1,
+      "title": "NAUTA-VILJAPOSSU JAUHELIHA 1 kg (7,99/kg)",
+      "normalizedTitle": "NAUTA-VILJAPOSSU JAUHELIHA 1 kg (7,99/kg)",
+      "anchor": {
+        "left": 0.369808,
+        "top": 0.846176,
+        "width": 0.11306300000000002,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "ERÄ",
+        "Atria",
+        "NAUTA-VILJAPOSSU",
+        "-16% -",
+        "JAUHELIHA 1 kg",
+        "3 KPL",
+        "(7,99/kg) kg",
+        "Rajoitus 2 pkt/talous",
+        "Malet kött av nöt och",
+        "korngris",
+        "VOIMASSA MA–KE 7 –9 12",
+        "VOIMASSA MA–KE 7 –9 12"
+      ]
+    },
+    {
+      "id": "kcm:spatial:1:maksa-, makaroni- ja lihaperunasoselaatikot 350–400 g sekä keitot 300 g:4",
+      "page": 1,
+      "title": "MAKSA-, MAKARONI- ja LIHAPERUNASOSELAATIKOT 350–400 g sekä KEITOT 300 g",
+      "normalizedTitle": "MAKSA-, MAKARONI- ja LIHAPERUNASOSELAATIKOT 350–400 g sekä KEITOT 300 g",
+      "anchor": {
+        "left": 0.359492,
+        "top": 0.673642,
+        "width": 0.13410000000000005,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "Rajoitus 2 pkt/talous",
+        "Malet kött av nöt och korngris",
+        "-50%",
+        "- 4.",
+        "VOIMASSA MA–KE 7.–9.12.",
+        "2 KPL",
+        "LEGACY KEITTO-",
+        " ja PAISTOASTIAT",
+        "    2 RS",
+        "Saarioinen",
+        "MAKSA-, MAKARONI- ja LIHAPERUNASOSELAATIKOT 350–400 g sekä KEITOT 300 g",
+        "(5,00–6,67/kg)",
+        "Lever-, makaroni- eller po-",
+        "tatismoslådor och soppor",
+        "Ilman Plussa-korttia 2,39–2,85/kpl (6,38–9,50/kg)",
+        "Masterpro Legacy kok- och stekkärl",
+        "-40%",
+        "VOIMASSA MA–KE 7.–9.12.",
+        " 7",
+        "          3 KPL 9.-",
+        "7",
+        "99 PKT",
+        "Go KZM35.000GY",
+        "YLEISKONE",
+        "Hushållsassistent",
+        "Ilman Plussa-korttia 299,90"
+      ]
+    },
+    {
+      "id": "kcm:spatial:4:kestovärit ja sävytteet:14.9",
+      "page": 4,
+      "title": "KESTOVÄRIT ja SÄVYTTEET",
+      "normalizedTitle": "KESTOVÄRIT ja SÄVYTTEET",
+      "anchor": {
+        "left": 0.034729,
+        "top": 0.707551,
+        "width": 0.150364,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "Maybelline New York sminkprodukter",
+        "Nutrisse Casting Creme Gloss",
+        "KESTOVÄRIT ja SÄVYTTEET",
+        "Permanenta hårfärger och toningar",
+        "Ilman Plussa-korttia 9,69–10,29/kpl"
+      ]
+    },
+    {
+      "id": "kcm:spatial:4:suihkusaippuat 1000 ml:percent:16",
+      "page": 4,
+      "title": "SUIHKUSAIPPUAT 1000 ml",
+      "normalizedTitle": "SUIHKUSAIPPUAT 1000 ml",
+      "anchor": {
+        "left": 0.686688,
+        "top": 0.713947,
+        "width": 0.1492610000000001,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "Lumene Essential Volume mascara samt ögonbrynsvax och -gel Gäller ej dubbelförpackningar.",
+        "                              KESTOVÄRIT ja SÄVYTTEET",
+        "6,53/l",
+        "Schampon",
+        "Ilman Plussa-korttia 2,35/ kpl (7,83/l)",
+        "Discreet, Silhouette Noir ja Light",
+        "SITEET ja PIKKUHOUSUNSUOJAT 6–34 kpl",
+        "Ta r j o u s e i k o s k e D i s c r e e t E x t r a P l u s 0,09–0,50/kpl",
+        "Bindor och troskydd",
+        "Gäller ej Discreet Extra Plus.",
+        "SUIHKUSAIPPUAT 1000 ml",
+        "3,00/l",
+        "Duschtvålar",
+        "Ilman Plussa-korttia 3,69/kpl (3,69/l)",
+        "Parodontax ja",
+        "Active Gum Repair",
+        "HAMMASTAHNAT",
+        "75 ml",
+        "5 3 , 3 3 / l",
+        "Tandkräm",
+        "Ilman Plussa-korttia 5,89–6,05/kpl (78,53–80,66/l)",
+        "Permanenta hårfärger och toningar Ilman Plussa-korttia 9,69–10,29/kpl",
+        "Big Pack",
+        "S I T E E T 1 8 – 3 0 k p l j a PIKKUHOUSUNSUOJAT 38–60 kpl",
+        "0,04–0,14/kpl",
+        "Bindor och trosskydd"
+      ]
+    },
+    {
+      "id": "kcm:spatial:4:shampoot 300 ml:5.9",
+      "page": 4,
+      "title": "SHAMPOOT 300 ml",
+      "normalizedTitle": "SHAMPOOT 300 ml",
+      "anchor": {
+        "left": 0.358454,
+        "top": 0.680174,
+        "width": 0.10608000000000001,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "Big Pack",
+        "S I T E E T 1 8 – 3 0 k p l j a PIKKUHOUSUNSUOJAT 38–60 kpl",
+        "0,04–0,14/kpl",
+        "Bindor och trosskydd",
+        "Ilman Plussa-korttia 3,57–3,77/pkt (0,06–0,20/kpl)",
+        "4",
+        "-28%",
+        "14",
+        "Erisan+ Protective produkter",
+        "Erittäin Hieno Suomalainen",
+        "SHAMPOOT 300 ml",
+        "-40%",
+        "-18%",
+        "- 3.",
+        "3KPL jopa -33%",
+        "Alennukset normaalihintaisista tuotteista. Valikoimat ja saatavuus vaihtelevat myymälöittäin. Katso tuotteiden saatavuus: k-ruoka.fi",
+        "              -33%",
+        "jopa",
+        " 3 P K T",
+        "- 9 .",
+        "jopa",
+        "  3 PKT",
+        " 50 7",
+        "- 12.",
+        "Ilman Plussa-korttia 3,15–4,19/pkt (0,12–0,67/kpl)",
+        " N"
+      ]
+    },
+    {
+      "id": "kcm:spatial:5:pyykinpesunesteet 850 ml ja -jauheet 1 kg, serto pyykinpesujauheet 890 g ja -pyykinpesu- nesteet 750 ml ja:8",
+      "page": 5,
+      "title": "PYYKINPESUNESTEET 850 ml ja -JAUHEET 1 kg, Serto PYYKINPESUJAUHEET 890 g ja -PYYKINPESU- NESTEET 750 ml ja",
+      "normalizedTitle": "PYYKINPESUNESTEET 850 ml ja -JAUHEET 1 kg, Serto PYYKINPESUJAUHEET 890 g ja -PYYKINPESU- NESTEET 750 ml ja",
+      "anchor": {
+        "left": 0.043556,
+        "top": 0.458449,
+        "width": 0.121328,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": []
+    },
+    {
+      "id": "kcm:spatial:5:kiilto pyykinpesunesteet:8",
+      "page": 5,
+      "title": "Kiilto PYYKINPESUNESTEET",
+      "normalizedTitle": "Kiilto PYYKINPESUNESTEET",
+      "anchor": {
+        "left": 0.043556,
+        "top": 0.458449,
+        "width": 0.121328,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": []
+    },
+    {
+      "id": "kcm:spatial:5:yhteis- wc-paperi 6 rl hintaan:5",
+      "page": 5,
+      "title": "YHTEIS- WC-PAPERI 6 rl HINTAAN",
+      "normalizedTitle": "YHTEIS- WC-PAPERI 6 rl HINTAAN",
+      "anchor": {
+        "left": 0.6868,
+        "top": 0.580857,
+        "width": 0.08514500000000003,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "-10%",
+        "2 KPL",
+        "Platinum",
+        "KÄSITISKI",
+        "350 ml",
+        "Lotus Just 1",
+        "YHTEIS- -",
+        "WC-PAPERI - 6 rl",
+        "HINTAAN",
+        "Handdiskmedel",
+        "ja",
+        "0,83/rl rl",
+        "Ilman Plussa-korttia 2,79/kpl",
+        "SETTI",
+        "Just 1",
+        "TALOUSPAPERI 6 rl",
+        "0,90/rl rl",
+        "Toalettpapper och hushållspapper",
+        "Ilman Plussa-korttia wc-paperi 5,59/pkt (0,93/rl) ja",
+        "talouspaperi 5,39/pkt (0,90/rl)"
+      ]
+    },
+    {
+      "id": "kcm:spatial:5:kissan vaalea kidehiekka 5 l kattsand:6.99",
+      "page": 5,
+      "title": "KISSAN VAALEA KIDEHIEKKA 5 l Kattsand",
+      "normalizedTitle": "KISSAN VAALEA KIDEHIEKKA 5 l Kattsand",
+      "anchor": {
+        "left": 0.685549,
+        "top": 0.746112,
+        "width": 0.08892299999999997,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "Toalettpapper och hushållspapper",
+        "Ilman Plussa-korttia wc-paperi 5,59/pkt (0,93/rl) ja talouspaperi 5,39/pkt (0,90/rl)",
+        "        -20%",
+        "52 PKT 90",
+        "0,11/kpl",
+        "Värmeljus",
+        "Ilman Plussa-korttia 3,65/pkt (0,12/kpl)",
+        "Alennukset normaalihintaisista tuotteista. Valikoimat ja saatavuus vaihtelevat myymälöittäin. Katso tuotteiden saatavuus: k-ruoka.fi",
+        "2 KPL",
+        "   - 7.",
+        "KISSAN VAALEA KIDEHIEKKA 5 l Kattsand",
+        "Ilman Plussa-korttia 7,99/ps",
+        "-12%",
+        "            -13%",
+        "2 KPL",
+        "699 PS",
+        "   LÄMPÖKYNTTILÄ 30 kpl 6 h",
+        "62 P K T 30",
+        "70 5",
+        " 5"
+      ]
+    },
+    {
+      "id": "kcm:spatial:9:villalanka 100 g:6.99",
+      "page": 9,
+      "title": "VILLALANKA 100 g",
+      "normalizedTitle": "VILLALANKA 100 g",
+      "anchor": {
+        "left": 0.042167,
+        "top": 0.531121,
+        "width": 0.10638699999999998,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "H y g g e C h u n k y",
+        "KERÄ",
+        "VILLALANKA 100 g",
+        "Stickgarn",
+        "Ilman Plussa-korttia 6 99",
+        "ERÄ",
+        "Modern Art",
+        "PÖYTÄVALAISIN",
+        "Designklassikko"
+      ]
+    },
+    {
+      "id": "kcm:spatial:13:kevätsipuli 100 g:1.99",
+      "page": 13,
+      "title": "KEVÄTSIPULI 100 g",
+      "normalizedTitle": "KEVÄTSIPULI 100 g",
+      "anchor": {
+        "left": 0.146978,
+        "top": 0.261688,
+        "width": 0.07885,
+        "height": 0.016527
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "KEVÄTSIPULI",
+        "100 g",
+        "Suomi",
+        "(19,90/kg)",
+        "Vårlök"
+      ]
+    },
+    {
+      "id": "kcm:spatial:13:lime 2–3 kpl/200 g:1.99",
+      "page": 13,
+      "title": "LIME 2–3 kpl/200 g",
+      "normalizedTitle": "LIME 2–3 kpl/200 g",
+      "anchor": {
+        "left": 0.075565,
+        "top": 0.438227,
+        "width": 0.108041,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "LIME 2–3 kpl/200 g",
+        "Brasilia (9,95/kg) g"
+      ]
+    },
+    {
+      "id": "kcm:spatial:13:suosikkisalaatit 220–280 g:10",
+      "page": 13,
+      "title": "SUOSIKKISALAATIT 220–280 g",
+      "normalizedTitle": "SUOSIKKISALAATIT 220–280 g",
+      "anchor": {
+        "left": 0.040696,
+        "top": 0.536298,
+        "width": 0.171005,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "                   KEVÄTSIPULI 100 g",
+        "Suomi (19,90/kg)",
+        "Vårlök",
+        "LIME 2–3 kpl/200 g",
+        "Brasilia (9,95/kg)",
+        "SUOSIKKISALAATIT 220–280 g",
+        "(11,90–15,15/kg)",
+        "Sallad",
+        "Ilman Plussa-korttia 3,99/rs (14,25–18,14/kg)",
+        "Tamminen",
+        "WIENERLEIKKEET, LIHAPYÖRYKÄT ja JAUHELIHAPIHVIT 250–330 g (10,10–13,33/kg)",
+        "Wienerschnitzel, köttbullar och",
+        "köttfärsbiffar",
+        "Ilman Plussa-korttia 4,35–4,79/rs (13,18–18,68/kg)",
+        "Rönkä",
+        "PORON PAISTI- KÄRISTYS 750 g Pakaste (39,87/kg)",
+        "Renskav",
+        "Ilman Plussa-korttia 36,99/ps (49,32/kg)",
+        "NIPPU 1",
+        "0",
+        "VOIMASSA MA-KE 7.–9.12."
+      ]
+    },
+    {
+      "id": "kcm:spatial:13:wienerleikkeet, lihapyörykät ja jauhelihapihvit 250–330 g (10,10–13,33/kg):10",
+      "page": 13,
+      "title": "WIENERLEIKKEET, LIHAPYÖRYKÄT ja JAUHELIHAPIHVIT 250–330 g (10,10–13,33/kg)",
+      "normalizedTitle": "WIENERLEIKKEET, LIHAPYÖRYKÄT ja JAUHELIHAPIHVIT 250–330 g (10,10–13,33/kg)",
+      "anchor": {
+        "left": 0.037918,
+        "top": 0.702036,
+        "width": 0.191438,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "Tamminen",
+        "WIENERLEIKKEET LIHAPYÖRYKÄT",
+        "ja JAUHELIHAPIHVIT 250–330 g",
+        "(10,10–13,33/kg) g",
+        "Wienerschnitzel köttbullar och",
+        "köttfärsbiffar",
+        "Ilman Plussa-korttia 4,35–4,79/rs",
+        "(13,18–18,68/kg)"
+      ]
+    },
+    {
+      "id": "kcm:spatial:13:poron paisti- käristys 750 g pakaste (39,87/kg):29.9",
+      "page": 13,
+      "title": "PORON PAISTI- KÄRISTYS 750 g Pakaste (39,87/kg)",
+      "normalizedTitle": "PORON PAISTI- KÄRISTYS 750 g Pakaste (39,87/kg)",
+      "anchor": {
+        "left": 0.04178,
+        "top": 0.870526,
+        "width": 0.08500999999999999,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "Rönkä",
+        "PORON PAISTI-",
+        "KÄRISTYS 750 g",
+        "Pakaste (39,87/kg)",
+        "Renskav",
+        "Ilman Plussa-korttia 36,99/ps (49,32/kg)"
+      ]
+    },
+    {
+      "id": "kcm:spatial:13:punasipuli 500 g:0.79",
+      "page": 13,
+      "title": "PUNASIPULI 500 g",
+      "normalizedTitle": "PUNASIPULI 500 g",
+      "anchor": {
+        "left": 0.395311,
+        "top": 0.284705,
+        "width": 0.104356,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "79",
+        "99",
+        "PUNASIPULI 500 g",
+        "PS",
+        "NIPPU",
+        "Suomi (1,58/kg) g",
+        "Rödlök",
+        "VOIMASSA MA-KE 7 –9 12",
+        "VOIMASSA MA-KE 7 –9 12"
+      ]
+    },
+    {
+      "id": "kcm:spatial:13:rapea pikkusalaatti 200 g/2 kpl:1.49",
+      "page": 13,
+      "title": "RAPEA PIKKUSALAATTI 200 g/2 kpl",
+      "normalizedTitle": "RAPEA PIKKUSALAATTI 200 g/2 kpl",
+      "anchor": {
+        "left": 0.398105,
+        "top": 0.413945,
+        "width": 0.14248199999999994,
+        "height": 0.016527
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "RAPEA PIKKUSALAATTI",
+        "200 g/2 kpl",
+        "PS",
+        "Espanja (7,45/kg)",
+        "Krispiga liten sallad",
+        "VOIMASSA MA-KE 7 –9 12",
+        "VOIMASSA MA-KE 7 –9 12"
+      ]
+    },
+    {
+      "id": "kcm:spatial:13:kanan fileesuikaleet 250–300 g (8,33–10,00/kg):10",
+      "page": 13,
+      "title": "KANAN FILEESUIKALEET 250–300 g (8,33–10,00/kg)",
+      "normalizedTitle": "KANAN FILEESUIKALEET 250–300 g (8,33–10,00/kg)",
+      "anchor": {
+        "left": 0.685826,
+        "top": 0.641907,
+        "width": 0.13429199999999997,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "3 RS - 10.",
+        "-19 %",
+        "29",
+        "RAPEA PIKKUSALAATTI 200 g/2 kpl",
+        "Espanja (7,45/kg)",
+        "Krispiga liten sallad",
+        "149 KPL",
+        "VOIMASSA MA-KE 7.–9.12.",
+        "            Hetki",
+        "         Atria",
+        "KANAN FILEESUIKALEET 250–300 g (8,33–10,00/kg)",
+        "-16%",
+        "4 RS - 10.",
+        "    Naapurin Maalaiskana",
+        "KANAN OHUET FILEELEIKKEET 250–280 g, SISÄFILEET 300 g tai WINGSIT 640–700 g (4,99–13,96/kg)",
+        "Tunna kycklingfiléer,",
+        "innerfilé av kyckling och",
+        "wings",
+        "Ilman Plussa-korttia 3,99–4,45/rs (5,70–15,96/kg)",
+        "Filéstrimlor av kyckling",
+        "Ilman Plussa-korttia 2,99/rs (9,97–11,96/kg)",
+        "2",
+        "     90",
+        "PS",
+        "MUU",
+        "JAUHIS 280 g (10,68/kg)"
+      ]
+    },
+    {
+      "id": "kcm:spatial:13:jauhis 280 g (10,68/kg):2.99",
+      "page": 13,
+      "title": "JAUHIS 280 g (10,68/kg)",
+      "normalizedTitle": "JAUHIS 280 g (10,68/kg)",
+      "anchor": {
+        "left": 0.382937,
+        "top": 0.870526,
+        "width": 0.04077799999999998,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "Tunna kycklingfiléer,",
+        "innerfilé av kyckling och",
+        "wings",
+        "Ilman Plussa-korttia 3,99–4,45/rs (5,70–15,96/kg)",
+        "Filéstrimlor av kyckling",
+        "Ilman Plussa-korttia 2,99/rs (9,97–11,96/kg)",
+        "2",
+        "     90",
+        "PS",
+        "MUU",
+        "JAUHIS 280 g (10,68/kg)",
+        "Vegofärs",
+        "Ilman Plussa-korttia 3,79/rs (13,54/kg)",
+        "-12–21 %",
+        "349 RS",
+        "-21 %",
+        "99",
+        "RS",
+        " 13"
+      ]
+    },
+    {
+      "id": "kcm:spatial:14:margariinit 380–400 g:3.5",
+      "page": 14,
+      "title": "MARGARIINIT 380–400 g",
+      "normalizedTitle": "MARGARIINIT 380–400 g",
+      "anchor": {
+        "left": 0.034665,
+        "top": 0.328345,
+        "width": 0.142953,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "Flora",
+        "MARGARIINIT 380–400 g",
+        "(4,38–4,61/kg) g",
+        "Margarin",
+        "Ilman Plussa-korttia 1,99/rs",
+        "(4,98–5,24/kg)"
+      ]
+    },
+    {
+      "id": "kcm:spatial:14:viilu kanalastut 180 g (14,81/kg):8",
+      "page": 14,
+      "title": "VIILU KANALASTUT 180 g (14,81/kg)",
+      "normalizedTitle": "VIILU KANALASTUT 180 g (14,81/kg)",
+      "anchor": {
+        "left": 0.033451,
+        "top": 0.529919,
+        "width": 0.030503999999999996,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "Savuhovi",
+        "VIILU",
+        "KANALASTUT 180 g",
+        "(14,81/kg) g",
+        "Kyckling",
+        "Ilman Plussa-korttia 3,99/pkt (22,17/kg)"
+      ]
+    },
+    {
+      "id": "kcm:spatial:14:50 www.msc.org tm toffeekranssi 400 g:3.99",
+      "page": 14,
+      "title": "50 www.msc.org TM TOFFEEKRANSSI 400 g",
+      "normalizedTitle": "50 www.msc.org TM TOFFEEKRANSSI 400 g",
+      "anchor": {
+        "left": 0.734499,
+        "top": 0.345428,
+        "width": 0.12605299999999997,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "ERÄ",
+        "-12",
+        "%",
+        "99",
+        "Rosten",
+        "MAMMUTTI",
+        "PS",
+        "TOFFEEKRANSSI 400 g",
+        "49",
+        "(9,98/kg) g",
+        "PRK",
+        "Toffeebullekrans"
+      ]
+    },
+    {
+      "id": "kcm:spatial:14:sillit 550/250 g 49:3.5",
+      "page": 14,
+      "title": "SILLIT 550/250 g 49",
+      "normalizedTitle": "SILLIT 550/250 g 49",
+      "anchor": {
+        "left": 0.363584,
+        "top": 0.345238,
+        "width": 0.10373100000000002,
+        "height": 0.016527
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "-12% -12",
+        "%",
+        "RS",
+        "SERTIFIOITU VASTUULLISESTI",
+        "PYYDETTY MSC",
+        "50",
+        "www msc org g",
+        "SILLIT 550/250 g",
+        "MSC-sertifioitu (13,96/kg) g",
+        "Sill",
+        "Ilman Plussa-korttia 3,99/prk (15,96/kg)"
+      ]
+    },
+    {
+      "id": "kcm:spatial:14:kokolihaleikkeleet - 120–150 g:5",
+      "page": 14,
+      "title": "KOKOLIHALEIKKELEET - 120–150 g",
+      "normalizedTitle": "KOKOLIHALEIKKELEET - 120–150 g",
+      "anchor": {
+        "left": 0.378609,
+        "top": 0.509221,
+        "width": 0.12318600000000002,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "Savuhovi",
+        "PRK",
+        "             -33 %",
+        "OHUEN OHUET",
+        "(16,67–20,83/kg)",
+        "Tunna helköttspålägg",
+        "Ilman Plussa-korttia 2,99–3,19/pkt (19,93–26,58/kg)",
+        "-16–21 %",
+        "-33 %",
+        "95 PRK",
+        "KOKOLIHALEIKKELEET - 120–150 g",
+        "3 PKT",
+        "8. Ei naudanpaisti 5.",
+        "Helsingin",
+        "KATKARAPUSKAGEN 400 g",
+        "(14,88/kg)",
+        "Räkskagen",
+        "Ilman Plussa-korttia 8,95/prk (22,38/kg)",
+        "          -14 % ERÄ GOUTER",
+        "  Atria",
+        "PIZZAT 200 g",
+        "6.",
+        "Kariniemen Rajoitus 2 kpl/talous",
+        "Ei srirachat (6,00/kg)",
+        "Ilman Plussa-korttia 1,35/kpl (6,75/kg)",
+        "KANASET 240 g"
+      ]
+    },
+    {
+      "id": "kcm:spatial:14:katkarapuskagen 400 g:5.95",
+      "page": 14,
+      "title": "KATKARAPUSKAGEN 400 g",
+      "normalizedTitle": "KATKARAPUSKAGEN 400 g",
+      "anchor": {
+        "left": 0.682878,
+        "top": 0.539183,
+        "width": 0.15312499999999996,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "(16,67–20,83/kg)",
+        "Tunna helköttspålägg",
+        "Ilman Plussa-korttia 2,99–3,19/pkt (19,93–26,58/kg)",
+        "-16–21 %",
+        "-33 %",
+        "95 PRK",
+        "KOKOLIHALEIKKELEET - 120–150 g",
+        "3 PKT",
+        "8. Ei naudanpaisti 5.",
+        "Helsingin",
+        "KATKARAPUSKAGEN 400 g",
+        "(14,88/kg)",
+        "Räkskagen",
+        "Ilman Plussa-korttia 8,95/prk (22,38/kg)",
+        "          -14 % ERÄ GOUTER",
+        "  Atria",
+        "PIZZAT 200 g",
+        "6.",
+        "Kariniemen Rajoitus 2 kpl/talous",
+        "Ei srirachat (6,00/kg)",
+        "Ilman Plussa-korttia 1,35/kpl (6,75/kg)",
+        "KANASET 240 g",
+        "RS",
+        "-14 %",
+        "3 TLK 590",
+        "Korvstång KPL Ilman Plussa-korttia 9,49/kpl"
+      ]
+    },
+    {
+      "id": "kcm:spatial:14:pizzat 200 g:6",
+      "page": 14,
+      "title": "PIZZAT 200 g",
+      "normalizedTitle": "PIZZAT 200 g",
+      "anchor": {
+        "left": 0.034665,
+        "top": 0.734058,
+        "width": 0.07485699999999999,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "Atria",
+        "PIZZAT 200 g",
+        "Ei srirachat (6,00/kg)",
+        "Ilman Plussa-korttia 1,35/kpl (6,75/kg)"
+      ]
+    },
+    {
+      "id": "kcm:spatial:14:kanaset 240 g:3.99",
+      "page": 14,
+      "title": "KANASET 240 g",
+      "normalizedTitle": "KANASET 240 g",
+      "anchor": {
+        "left": 0.381387,
+        "top": 0.734058,
+        "width": 0.08863400000000005,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "5 KPL",
+        "Kariniemen",
+        "KANASET 240 g",
+        "(16,63/kg) g",
+        "Ilman Plussa-korttia 4,69/rs (19 5,54/kg) 4"
+      ]
+    },
+    {
+      "id": "kcm:spatial:14:makkaratanko 1,4 kg 6:6.99",
+      "page": 14,
+      "title": "MAKKARATANKO 1,4 kg 6",
+      "normalizedTitle": "MAKKARATANKO 1,4 kg 6",
+      "anchor": {
+        "left": 0.681489,
+        "top": 0.69925,
+        "width": 0.13503599999999993,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "ERÄ",
+        "-14",
+        "Atria",
+        "%",
+        "GOUTER",
+        "MAKKARATANKO 1 4 kg",
+        "(4,99/kg) 99 kg",
+        "99",
+        "Rajoitus 2 kpl/talous",
+        "Korvstång",
+        "RS",
+        "Ilman Plussa-korttia 9,49/kpl",
+        "(6,78/kg) kg"
+      ]
+    },
+    {
+      "id": "kcm:spatial:14:piparitaikina 500 g:3.3",
+      "page": 14,
+      "title": "PIPARITAIKINA 500 g",
+      "normalizedTitle": "PIPARITAIKINA 500 g",
+      "anchor": {
+        "left": 0.693989,
+        "top": 0.884619,
+        "width": 0.12080100000000005,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "3 TLK 590",
+        "Korvstång KPL Ilman Plussa-korttia 9,49/kpl",
+        "--11% Atria -26%",
+        "MAKKARATANKO 1,4 kg 6",
+        "5 KPL 399 (4,99/kg) 99",
+        "(16,63/kg)",
+        "Ilman Plussa-korttia 4,69/rs (19,54/kg)",
+        "(6,78/kg)",
+        "LAKTOOSITON",
+        "Myllyn Paras",
+        "PIPARITAIKINA 500 g",
+        "Pakaste (3,30/kg)",
+        "Laktosfri pepparkaksdeg Ilman Plussa-korttia 2,19/pkt (4,38/kg)",
+        "        Valio",
+        "-18%",
+        "2 PKT 330",
+        "TUMMA ja VAALEA",
+        "GLÖGI 1 l",
+        "Ei sokeroimaton (1,97/l)",
+        "Glögg",
+        "Ilman Plussa-korttia 2,29/tlk (2,29/l)",
+        "  14"
+      ]
+    },
+    {
+      "id": "kcm:spatial:14:glögi 1 l:5.9",
+      "page": 14,
+      "title": "GLÖGI 1 l",
+      "normalizedTitle": "GLÖGI 1 l",
+      "anchor": {
+        "left": 0.3414,
+        "top": 0.884793,
+        "width": 0.048543,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "Valio",
+        "TUMMA ja VAALEA",
+        "GLÖGI 1 l",
+        "Ei sokeroimaton (1,97/l)",
+        "Glögg",
+        "Ilman Plussa-korttia 2,29/tlk (2 2,29/l)"
+      ]
+    },
+    {
+      "id": "kcm:spatial:15:riisipiirakka 15 kpl/750 g pakaste (4,65/kg):3.49",
+      "page": 15,
+      "title": "RIISIPIIRAKKA 15 kpl/750 g Pakaste (4,65/kg)",
+      "normalizedTitle": "RIISIPIIRAKKA 15 kpl/750 g Pakaste (4,65/kg)",
+      "anchor": {
+        "left": 0.076614,
+        "top": 0.31868,
+        "width": 0.15620499999999998,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "ERÄ",
+        "-15%",
+        "Fazer",
+        "VUOKSEN",
+        "RIISIPIIRAKKA 15 kpl/750 g",
+        "49",
+        "Pakaste (4,65/kg) g",
+        "PS",
+        "Rispirog",
+        "Ilman Plussa-korttia 4,15/ps (5,53/kg)"
+      ]
+    },
+    {
+      "id": "kcm:spatial:15:mainio maalaissämpylä 5 kpl/210–240 g:3",
+      "page": 15,
+      "title": "MAINIO MAALAISSÄMPYLÄ 5 kpl/210–240 g",
+      "normalizedTitle": "MAINIO MAALAISSÄMPYLÄ 5 kpl/210–240 g",
+      "anchor": {
+        "left": 0.04178,
+        "top": 0.509221,
+        "width": 0.15018400000000004,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "Putaan Pulla",
+        "MAINIO MAALAISSÄMPYLÄ",
+        "5 kpl/210–240 g",
+        "Peruna ja porkkanasiemen",
+        "Vain K-kaupoista",
+        "(6,25–7,14/kg)",
+        "Semlor",
+        "Ilman Plussa-korttia 1,99/ps (8,29–9,48/kg)"
+      ]
+    },
+    {
+      "id": "kcm:spatial:15:täysjyväruis 9 kpl/500 g (3,58/kg):1.79",
+      "page": 15,
+      "title": "TÄYSJYVÄRUIS 9 kpl/500 g (3,58/kg)",
+      "normalizedTitle": "TÄYSJYVÄRUIS 9 kpl/500 g (3,58/kg)",
+      "anchor": {
+        "left": 0.04178,
+        "top": 0.715854,
+        "width": 0.15444599999999997,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "Fazer",
+        "PUIKULA",
+        "TÄYSJYVÄRUIS 9 kpl/500 g",
+        "(3,58/kg) g",
+        "Fullkornsrågbröd",
+        "Ilman Plussa-korttia 1,99/ps (3,98/kg)"
+      ]
+    },
+    {
+      "id": "kcm:spatial:15:fruit crush mehut 1 l (2,50/l):5",
+      "page": 15,
+      "title": "FRUIT CRUSH MEHUT 1 l (2,50/l)",
+      "normalizedTitle": "FRUIT CRUSH MEHUT 1 l (2,50/l)",
+      "anchor": {
+        "left": 0.04178,
+        "top": 0.870295,
+        "width": 0.072842,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "God Morgon",
+        "FRUIT CRUSH",
+        "MEHUT 1 l",
+        "(2,50/l) l",
+        "Juice",
+        "Ilman Plussa-korttia 2,99/tlk (2,99/l)"
+      ]
+    },
+    {
+      "id": "kcm:spatial:15:isopaahto paahtoleivät 500–525 g:1.69",
+      "page": 15,
+      "title": "ISOPAAHTO PAAHTOLEIVÄT 500–525 g",
+      "normalizedTitle": "ISOPAAHTO PAAHTOLEIVÄT 500–525 g",
+      "anchor": {
+        "left": 0.566691,
+        "top": 0.325446,
+        "width": 0.1535740000000001,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "-19% 1",
+        "Vaasan",
+        "ISOPAAHTO PAAHTOLEIVÄT",
+        "500–525 g",
+        "69",
+        "(3,22–3,38/kg)",
+        "PS",
+        "Rostbröd",
+        "Ilman Plussa-korttia 2,09/ps (3,98–4,18/kg)"
+      ]
+    },
+    {
+      "id": "kcm:spatial:15:2pl smoothiet 2,5 dl smoothiet 250 ml/pl 50:3",
+      "page": 15,
+      "title": "2PL SMOOTHIET 2,5 dl SMOOTHIET 250 ml/pl 50",
+      "normalizedTitle": "2PL SMOOTHIET 2,5 dl SMOOTHIET 250 ml/pl 50",
+      "anchor": {
+        "left": 0.685826,
+        "top": 0.552554,
+        "width": 0.12356999999999996,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "3 -15% 49",
+        "PS",
+        "1 -19% (3,22–3,38/kg) 69",
+        " Vaasan",
+        "ISOPAAHTO PAAHTOLEIVÄT 500–525 g",
+        "Rostbröd PS Ilman Plussa-korttia 2,09/ps (3,98–4,18/kg)",
+        "            -14 %",
+        "- -18%",
+        "-24 %",
+        "2 PS Valio 2 KPL 3. HEDELMÄTARHA 3.",
+        "2PL SMOOTHIET 2,5 dl SMOOTHIET 250 ml/pl 50",
+        "(6,00/l)",
+        "Froosh",
+        "(8,60/l) Sis. pantit 0,20",
+        "-4",
+        "Ilman Plussa-korttia 2,75/pl (10,60/l) Sis. pantin 0,10",
+        "        -10 %",
+        "179 PS",
+        "Ilman Plussa-korttia 1,75/kpl (7,00/l)",
+        "Valio",
+        "GEFILUS MEHUT 1 l (2,70/l)",
+        "Juice",
+        "Ilman Plussa-korttia 2,99/tlk (2,99/l)",
+        "-9%",
+        "2 TLK 540",
+        "-33 %"
+      ]
+    },
+    {
+      "id": "kcm:spatial:15:gefilus mehut 1 l (2,70/l):5.4",
+      "page": 15,
+      "title": "GEFILUS MEHUT 1 l (2,70/l)",
+      "normalizedTitle": "GEFILUS MEHUT 1 l (2,70/l)",
+      "anchor": {
+        "left": 0.381548,
+        "top": 0.704256,
+        "width": 0.044762000000000024,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "2PL SMOOTHIET 2,5 dl SMOOTHIET 250 ml/pl 50",
+        "(6,00/l)",
+        "Froosh",
+        "(8,60/l) Sis. pantit 0,20",
+        "-4",
+        "Ilman Plussa-korttia 2,75/pl (10,60/l) Sis. pantin 0,10",
+        "        -10 %",
+        "179 PS",
+        "Ilman Plussa-korttia 1,75/kpl (7,00/l)",
+        "Valio",
+        "GEFILUS MEHUT 1 l (2,70/l)",
+        "Juice",
+        "Ilman Plussa-korttia 2,99/tlk (2,99/l)",
+        "-9%",
+        "2 TLK 540",
+        "-33 %",
+        "      -16 %",
+        "--",
+        "2 TLK Innocent 2 KPL 5. SHOTIT 80 ml 3.",
+        "(18,75/l)",
+        "Shots",
+        "Ilman Plussa-korttia 2,25/kpl (28,13/l)",
+        " 15"
+      ]
+    },
+    {
+      "id": "kcm:spatial:15:2 tlk innocent 2 kpl 5. shotit 80 ml 3.:3",
+      "page": 15,
+      "title": "2 TLK Innocent 2 KPL 5. SHOTIT 80 ml 3.",
+      "normalizedTitle": "2 TLK Innocent 2 KPL 5. SHOTIT 80 ml 3.",
+      "anchor": {
+        "left": 0.387103,
+        "top": 0.871791,
+        "width": 0.053159999999999985,
+        "height": 0.012961
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "Ilman Plussa-korttia 1,75/kpl (7,00/l)",
+        "Valio",
+        "GEFILUS MEHUT 1 l (2,70/l)",
+        "Juice",
+        "Ilman Plussa-korttia 2,99/tlk (2,99/l)",
+        "-9%",
+        "2 TLK 540",
+        "-33 %",
+        "      -16 %",
+        "--",
+        "2 TLK Innocent 2 KPL 5. SHOTIT 80 ml 3.",
+        "(18,75/l)",
+        "Shots",
+        "Ilman Plussa-korttia 2,25/kpl (28,13/l)",
+        " 15"
+      ]
+    },
+    {
+      "id": "kcm:spatial:16:isoja vapaan kanan munia 15 kpl/1020 g:3.5",
+      "page": 16,
+      "title": "ISOJA VAPAAN KANAN MUNIA 15 kpl/1020 g",
+      "normalizedTitle": "ISOJA VAPAAN KANAN MUNIA 15 kpl/1020 g",
+      "anchor": {
+        "left": 0.210676,
+        "top": 0.319647,
+        "width": 0.16863299999999995,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "Kieku",
+        "ISOJA VAPAAN KANAN MUNIA",
+        "15 kpl/1020 g",
+        "(3,43/kg) g",
+        "Rajoitus 2 rs/talous",
+        "Stora ägg från frigående höns",
+        "Ilman Plussa-korttia 4,69/rs (4,60/kg)"
+      ]
+    },
+    {
+      "id": "kcm:spatial:16:aito kaurajuoma barista 1 l:3.5",
+      "page": 16,
+      "title": "AITO KAURAJUOMA BARISTA 1 l",
+      "normalizedTitle": "AITO KAURAJUOMA BARISTA 1 l",
+      "anchor": {
+        "left": 0.608867,
+        "top": 0.330098,
+        "width": 0.1762689999999999,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "                    Kieku",
+        "ISOJA VAPAAN KANAN MUNIA 15 kpl/1020 g",
+        "(3,43/kg)",
+        "Rajoitus 2 rs/talous",
+        "Stora ägg från frigående höns Ilman Plussa-korttia 4,69/rs (4,60/kg)",
+        "3 -25 % 50",
+        "Fazer",
+        "AITO KAURAJUOMA BARISTA 1 l",
+        "UHT, ei maustetut eikä Professional (1,33/l)",
+        "Havredryck",
+        "Ilman Plussa-korttia 1,69/tlk (1,69/l)",
+        "-21 %",
+        " RS",
+        "PROTEIN JUOMAT 500 g",
+        "(4,50/kg)",
+        "Proteindrycker",
+        "Ilman Plussa-korttia 2,75/pl (5,50/kg)",
+        "Elovena",
+        "MAUSTETUT KAURAJUOMAT KAHVIIN 0,5 l",
+        "(3,50/l)",
+        "Havredryck",
+        "Ilman Plussa-korttia 1,95/tlk (3,90/l)",
+        "3 TLK 4.-"
+      ]
+    },
+    {
+      "id": "kcm:spatial:16:protein juomat 500 g:4.5",
+      "page": 16,
+      "title": "PROTEIN JUOMAT 500 g",
+      "normalizedTitle": "PROTEIN JUOMAT 500 g",
+      "anchor": {
+        "left": 0.376122,
+        "top": 0.55125,
+        "width": 0.13373999999999991,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "Rajoitus 2 rs/talous",
+        "Stora ägg från frigående höns Ilman Plussa-korttia 4,69/rs (4,60/kg)",
+        "3 -25 % 50",
+        "Fazer",
+        "AITO KAURAJUOMA BARISTA 1 l",
+        "UHT, ei maustetut eikä Professional (1,33/l)",
+        "Havredryck",
+        "Ilman Plussa-korttia 1,69/tlk (1,69/l)",
+        "-21 %",
+        " RS",
+        "PROTEIN JUOMAT 500 g",
+        "(4,50/kg)",
+        "Proteindrycker",
+        "Ilman Plussa-korttia 2,75/pl (5,50/kg)",
+        "Elovena",
+        "MAUSTETUT KAURAJUOMAT KAHVIIN 0,5 l",
+        "(3,50/l)",
+        "Havredryck",
+        "Ilman Plussa-korttia 1,95/tlk (3,90/l)",
+        "3 TLK 4.-",
+        "              Flora by Milda",
+        "RUOKAKERMAT ja CREAMY & SILKY RUOKA 15 % 2,5 dl (3,33/l)",
+        "Matlagningsgrädde",
+        "Ilman Plussa-korttia 1,15/tlk (4,60/l)",
+        "Danone",
+        "ACTIMEL JOGURTTIJUOMAT 8 x 100 g"
+      ]
+    },
+    {
+      "id": "kcm:spatial:16:maustetut kaurajuomat kahviin 0,5 l:3.5",
+      "page": 16,
+      "title": "MAUSTETUT KAURAJUOMAT KAHVIIN 0,5 l",
+      "normalizedTitle": "MAUSTETUT KAURAJUOMAT KAHVIIN 0,5 l",
+      "anchor": {
+        "left": 0.3789,
+        "top": 0.729507,
+        "width": 0.158536,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "UHT, ei maustetut eikä Professional (1,33/l)",
+        "Havredryck",
+        "Ilman Plussa-korttia 1,69/tlk (1,69/l)",
+        "-21 %",
+        " RS",
+        "PROTEIN JUOMAT 500 g",
+        "(4,50/kg)",
+        "Proteindrycker",
+        "Ilman Plussa-korttia 2,75/pl (5,50/kg)",
+        "Elovena",
+        "MAUSTETUT KAURAJUOMAT KAHVIIN 0,5 l",
+        "(3,50/l)",
+        "Havredryck",
+        "Ilman Plussa-korttia 1,95/tlk (3,90/l)",
+        "3 TLK 4.-",
+        "              Flora by Milda",
+        "RUOKAKERMAT ja CREAMY & SILKY RUOKA 15 % 2,5 dl (3,33/l)",
+        "Matlagningsgrädde",
+        "Ilman Plussa-korttia 1,15/tlk (4,60/l)",
+        "Danone",
+        "ACTIMEL JOGURTTIJUOMAT 8 x 100 g",
+        "(4,61/kg)",
+        "Yoghurtdrycker",
+        "Ilman Plussa-korttia 5,15/pkt (6,44/kg)",
+        "LAKTOOSITON",
+        "Valio"
+      ]
+    },
+    {
+      "id": "kcm:spatial:16:ruokakermat ja creamy & silky ruoka 15 % 2,5 dl (3,33/l):2.5",
+      "page": 16,
+      "title": "RUOKAKERMAT ja CREAMY & SILKY RUOKA 15 % 2,5 dl (3,33/l)",
+      "normalizedTitle": "RUOKAKERMAT ja CREAMY & SILKY RUOKA 15 % 2,5 dl (3,33/l)",
+      "anchor": {
+        "left": 0.034576,
+        "top": 0.539652,
+        "width": 0.160293,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "Flora by Milda",
+        "RUOKAKERMAT RUOKA ja CREAMY &",
+        "SILKY RUOKA 15 % 2 5 dl",
+        "(3,33/l)",
+        "Matlagningsgrädde",
+        "Ilman Plussa-korttia 1,15/tlk (4,60/l)"
+      ]
+    },
+    {
+      "id": "kcm:spatial:16:actimel jogurttijuomat 8 x 100 g:3.69",
+      "page": 16,
+      "title": "ACTIMEL JOGURTTIJUOMAT 8 x 100 g",
+      "normalizedTitle": "ACTIMEL JOGURTTIJUOMAT 8 x 100 g",
+      "anchor": {
+        "left": 0.034966,
+        "top": 0.729507,
+        "width": 0.153557,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "Danone",
+        "ACTIMEL JOGURTTIJUOMAT",
+        "8 x 100 g",
+        "(4,61/kg) g",
+        "Yoghurtdrycker",
+        "Ilman Plussa-korttia 5,15/pkt (6,44/kg)"
+      ]
+    },
+    {
+      "id": "kcm:spatial:16:rasvaton maitorahka ja rahkajogurtti 250 g (2,67/kg):4",
+      "page": 16,
+      "title": "RASVATON MAITORAHKA ja RAHKAJOGURTTI 250 g (2,67/kg)",
+      "normalizedTitle": "RASVATON MAITORAHKA ja RAHKAJOGURTTI 250 g (2,67/kg)",
+      "anchor": {
+        "left": 0.688233,
+        "top": 0.605448,
+        "width": 0.15467100000000011,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "3 TLK 250",
+        "-28 %",
+        "369 PKT",
+        "-22 %",
+        "LAKTOOSITON",
+        "Arla",
+        "-18%",
+        "2 PL 450",
+        "   2 TLK 350",
+        "Ehrmann",
+        "RASVATON MAITORAHKA ja RAHKAJOGURTTI 250 g (2,67/kg)",
+        "Fettfri mjölkkvarg och",
+        "kvargyoghurt",
+        "Ilman Plussa-korttia 0,95–0,99/prk (3,80–3,96/kg)",
+        "-29–32 %",
+        "- 4.",
+        "-26 %",
+        "4 PRK",
+        " 6 PRK",
+        "     -10%",
+        "           MAUSTETUT JOGURTIT 200 g",
+        "LAKTOOSITON",
+        "Arla",
+        "175 g",
+        "(2,45/kg)",
+        "Rajoitus 10 prk/talous"
+      ]
+    },
+    {
+      "id": "kcm:spatial:16:maustetut jogurtit 200 g:3.5",
+      "page": 16,
+      "title": "MAUSTETUT JOGURTIT 200 g",
+      "normalizedTitle": "MAUSTETUT JOGURTIT 200 g",
+      "anchor": {
+        "left": 0.034966,
+        "top": 0.865854,
+        "width": 0.162193,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "-22",
+        "%",
+        "LAKTOOSITON",
+        "Valio",
+        "MAUSTETUT JOGURTIT 200 g",
+        "49",
+        "(2,45/kg) g",
+        "Rajoitus 10 prk/talous",
+        "PRK",
+        "Laktosfri smaksatt yoghurt",
+        "Ilman Plussa-korttia 0,63/prk (3,15/kg)"
+      ]
+    },
+    {
+      "id": "kcm:spatial:16:aamu+ rahkajogurtit:percent:26",
+      "page": 16,
+      "title": "AAMU+ RAHKAJOGURTIT",
+      "normalizedTitle": "AAMU+ RAHKAJOGURTIT",
+      "anchor": {
+        "left": 0.689622,
+        "top": 0.867984,
+        "width": 0.14292800000000006,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "175 g",
+        "(2,45/kg)",
+        "Rajoitus 10 prk/talous",
+        "49",
+        "PRK",
+        "(5,00/kg)",
+        "Laktosfri smaksatt yoghurt Ilman Plussa-korttia 0,63/prk (3,15/kg)",
+        "Laktosfri kvargyoghurt Ilman Plussa-korttia 1,19/prk (6,80/kg)",
+        "16",
+        "50 03",
+        "AAMU+ RAHKAJOGURTIT"
+      ]
+    },
+    {
+      "id": "kcm:spatial:17:virvoitusjuoma 0,33 l/pl 24-pack:13.99",
+      "page": 17,
+      "title": "VIRVOITUSJUOMA 0,33 l/pl 24-pack",
+      "normalizedTitle": "VIRVOITUSJUOMA 0,33 l/pl 24-pack",
+      "anchor": {
+        "left": 0.061225,
+        "top": 0.310948,
+        "width": 0.154228,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "Coca-Cola Original",
+        "VIRVOITUSJUOMA 0 33 l/pl",
+        "24-pack",
+        "(1,46/l) Sis pantit 2 40",
+        "Rajoitus 2 erää/talous",
+        "Läskedrycker",
+        "Ilman Plussa-korttia 19 50/24-pack (2,16/l)",
+        "Sis pantit 2 40"
+      ]
+    },
+    {
+      "id": "kcm:spatial:17:apetina snack salaatti- juustokuutiot 100 g (15,00/kg):4.5",
+      "page": 17,
+      "title": "APETINA SNACK SALAATTI- JUUSTOKUUTIOT 100 g (15,00/kg)",
+      "normalizedTitle": "APETINA SNACK SALAATTI- JUUSTOKUUTIOT 100 g (15,00/kg)",
+      "anchor": {
+        "left": 0.036225,
+        "top": 0.532828,
+        "width": 0.15304800000000002,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "Arla",
+        "APETINA SNACK SALAATTI-",
+        "JUUSTOKUUTIOT 100 g",
+        "(15,00/kg) g",
+        "Salladsosttärningar",
+        "Ilman Plussa-korttia 1,95/pkt (19,50/kg)"
+      ]
+    },
+    {
+      "id": "kcm:spatial:17:uunirapeat ranskalaiset 500 g:3",
+      "page": 17,
+      "title": "UUNIRAPEAT RANSKALAISET 500 g",
+      "normalizedTitle": "UUNIRAPEAT RANSKALAISET 500 g",
+      "anchor": {
+        "left": 0.036225,
+        "top": 0.709499,
+        "width": 0.162455,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "Oolannin",
+        "UUNIRAPEAT RANSKALAISET",
+        "500 g",
+        "Pakaste (3,00/kg)",
+        "Ugnsfrasiga pommes frites",
+        "Ilman Plussa-korttia 1,65/ps (3,30/kg)",
+        "Pingviini",
+        "JÄÄTELÖTUUTIT"
+      ]
+    },
+    {
+      "id": "kcm:spatial:17:99 siggis`s 4. juustoviipaleet 200–280 g 99:4",
+      "page": 17,
+      "title": "99 Siggis`s 4. JUUSTOVIIPALEET 200–280 g 99",
+      "normalizedTitle": "99 Siggis`s 4. JUUSTOVIIPALEET 200–280 g 99",
+      "anchor": {
+        "left": 0.656867,
+        "top": 0.335045,
+        "width": 0.16462599999999994,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "-11%",
+        "Kuusamon Juusto",
+        "2 PKT",
+        "JUUSTOVIIPALEET 200–280 g",
+        "(14,25–19,95/kg) g",
+        "Ost skivor",
+        "Ilman Plussa-korttia - 5,15/pkt (18,39–25,75/kg) 5 g"
+      ]
+    },
+    {
+      "id": "kcm:spatial:17:juustolahjapakkaus 625 g:9.99",
+      "page": 17,
+      "title": "JUUSTOLAHJAPAKKAUS 625 g",
+      "normalizedTitle": "JUUSTOLAHJAPAKKAUS 625 g",
+      "anchor": {
+        "left": 0.369048,
+        "top": 0.546359,
+        "width": 0.16799799999999993,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "JÄÄTELÖTUUTIT",
+        "6–8 kpl/pkt 402–536 g Myös laktoosittomat (7,93–10,57/kg)",
+        "Glasstrutar",
+        "Ilman Plussa-korttia 4,49–5,55/pkt (10,35–13,81/kg)",
+        "24-PACK",
+        "13 - 3",
+        "Kuusamon Juusto",
+        "99 Siggis`s 4. JUUSTOVIIPALEET 200–280 g 99",
+        "Ilman Plussa-korttia 2,25/pkt (8,04/kg)",
+        "Castello",
+        "JUUSTOLAHJAPAKKAUS 625 g",
+        "(15,98/kg)",
+        "Ostpresentförpackning",
+        "Ilman Plussa-korttia 12,69/pkt (20,30/kg)",
+        "Ilman Plussa-korttia 5,15/pkt (18,39–25,75/kg)",
+        "2 PKT",
+        "SKYR 2 x 140 g (14,25–19,95/kg) PKT (7,14/kg) Ost skivor",
+        "             3 PKT",
+        "- 10.",
+        "-12%",
+        "695 RS",
+        "-23 %",
+        "-21 %",
+        "9",
+        "-15%",
+        "Kitchen Joy"
+      ]
+    },
+    {
+      "id": "kcm:spatial:17:skyr 2 x 140 g (14,25–19,95/kg) pkt (7,14/kg) ost skivor:4",
+      "page": 17,
+      "title": "SKYR 2 x 140 g (14,25–19,95/kg) PKT (7,14/kg) Ost skivor",
+      "normalizedTitle": "SKYR 2 x 140 g (14,25–19,95/kg) PKT (7,14/kg) Ost skivor",
+      "anchor": {
+        "left": 0.394325,
+        "top": 0.351306,
+        "width": 0.08269200000000004,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "Kuusamon Juusto",
+        "99 Siggis`s 4. JUUSTOVIIPALEET 200–280 g 99",
+        "Ilman Plussa-korttia 2,25/pkt (8,04/kg)",
+        "Castello",
+        "JUUSTOLAHJAPAKKAUS 625 g",
+        "(15,98/kg)",
+        "Ostpresentförpackning",
+        "Ilman Plussa-korttia 12,69/pkt (20,30/kg)",
+        "Ilman Plussa-korttia 5,15/pkt (18,39–25,75/kg)",
+        "2 PKT",
+        "SKYR 2 x 140 g (14,25–19,95/kg) PKT (7,14/kg) Ost skivor",
+        "             3 PKT",
+        "- 10.",
+        "-12%",
+        "695 RS",
+        "-23 %",
+        "-21 %",
+        "9",
+        "-15%",
+        "Kitchen Joy",
+        "PAKASTEATERIAT ja -KEITOT 200–350 g (9,52–16,67/kg)",
+        "Djupfrysta måltider eller",
+        "soppor",
+        "Ilman Plussa-korttia 3,95/pkt (11,29–19,75/kg)",
+        "-15 %",
+        "50 4"
+      ]
+    },
+    {
+      "id": "kcm:spatial:17:pakasteateriat ja -keitot 200–350 g (9,52–16,67/kg):10",
+      "page": 17,
+      "title": "PAKASTEATERIAT ja -KEITOT 200–350 g (9,52–16,67/kg)",
+      "normalizedTitle": "PAKASTEATERIAT ja -KEITOT 200–350 g (9,52–16,67/kg)",
+      "anchor": {
+        "left": 0.685474,
+        "top": 0.520264,
+        "width": 0.11146299999999998,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "-21",
+        "Kitchen Joy",
+        "%",
+        "PAKASTEATERIAT ja",
+        "-KEITOT 200–350 g",
+        "(9,52–16,67/kg) g",
+        "99",
+        "Djupfrysta måltider eller",
+        "PKT",
+        "soppor",
+        "Ilman Plussa-korttia 3,95/pkt",
+        "(11,29–19,75/kg)"
+      ]
+    },
+    {
+      "id": "kcm:spatial:17:jäätelöt 500 ml:4.99",
+      "page": 17,
+      "title": "JÄÄTELÖT 500 ml",
+      "normalizedTitle": "JÄÄTELÖT 500 ml",
+      "anchor": {
+        "left": 0.377362,
+        "top": 0.865634,
+        "width": 0.09839200000000003,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "-5–23 %",
+        "Jymy",
+        "JÄÄTELÖT 500 ml",
+        "Maitosuklaa-brownie vain",
+        "PKT",
+        "K-Citymarketeista (9,98/l)",
+        "50",
+        "Glass",
+        "Ilman Plussa-korttia 5,55–6,19/pkt",
+        "(11,10–12,38/l)"
+      ]
+    },
+    {
+      "id": "kcm:spatial:17:fileekalapuikot 896 g:6.95",
+      "page": 17,
+      "title": "FILEEKALAPUIKOT 896 g",
+      "normalizedTitle": "FILEEKALAPUIKOT 896 g",
+      "anchor": {
+        "left": 0.685474,
+        "top": 0.721097,
+        "width": 0.13730599999999993,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "-15%",
+        "-12%",
+        "SERTIFIOITU VPYAYSDTUETUTLYLISESTI",
+        "MSC",
+        "TM",
+        "www msc org",
+        "3 KPL",
+        "Findus",
+        "FILEEKALAPUIKOT 896 g",
+        "MSC-sertifioitu (7,76/kg)",
+        "RS",
+        "Filéfiskpinnar",
+        "Ilman Plussa-korttia 7,95/rs (8,87/kg) 7",
+        "-10–19 %"
+      ]
+    },
+    {
+      "id": "kcm:spatial:18:jaffa leivoskeksit 300 g:5",
+      "page": 18,
+      "title": "JAFFA LEIVOSKEKSIT 300 g",
+      "normalizedTitle": "JAFFA LEIVOSKEKSIT 300 g",
+      "anchor": {
+        "left": 0.033187,
+        "top": 0.536038,
+        "width": 0.149961,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "                   JAFFA LEIVOSKEKSIT 300 g",
+        "(8,33/kg)",
+        "Småkakor",
+        "Ilman Plussa-korttia 3,19/pkt (10,63/kg)",
+        "La Molisana",
+        "PASTAT 500 g",
+        "(3,50/kg)",
+        "Pastor",
+        "Ilman Plussa-korttia 2,25–2,29/ps (4,50–4,58/kg)",
+        "-21 %",
+        "2 PKT 5 .-",
+        "-22–23 %",
+        "Kelloggs",
+        "EXTRA GRANOLAT 400–450 g",
+        "(8,42–9,48/kg)",
+        "Ilman Plussa-korttia 4,65/pkt (10,33–11,63/kg)"
+      ]
+    },
+    {
+      "id": "kcm:spatial:18:pastat 500 g:3.5",
+      "page": 18,
+      "title": "PASTAT 500 g",
+      "normalizedTitle": "PASTAT 500 g",
+      "anchor": {
+        "left": 0.279436,
+        "top": 0.340148,
+        "width": 0.07796599999999998,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "La Molisana",
+        "PASTAT 500 g",
+        "(3,50/kg) g",
+        "Pastor",
+        "Ilman Plussa-korttia 2,25–2,29/ps",
+        "(4,50–4,58/kg)"
+      ]
+    },
+    {
+      "id": "kcm:spatial:18:extra granolat 400–450 g:3.79",
+      "page": 18,
+      "title": "EXTRA GRANOLAT 400–450 g",
+      "normalizedTitle": "EXTRA GRANOLAT 400–450 g",
+      "anchor": {
+        "left": 0.645326,
+        "top": 0.335974,
+        "width": 0.168296,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "-22–23 %",
+        "Kelloggs g g",
+        "EXTRA GRANOLAT 400–450 g",
+        "PS",
+        "(8,42–9,48/kg) g",
+        "50",
+        "Ilman Plussa-korttia 4,65/pkt",
+        "(10,33–11,63/kg)"
+      ]
+    },
+    {
+      "id": "kcm:spatial:18:iso välipalalajitelma yli 1,5 v. 12 x 150 g tai hedelmäsoselajitelma 4–6 kk 14 x 90 g (6,66–9,52/kg):11.99",
+      "page": 18,
+      "title": "ISO VÄLIPALALAJITELMA YLI 1,5 v. 12 x 150 g tai HEDELMÄSOSELAJITELMA 4–6 kk 14 x 90 g (6,66–9,52/kg)",
+      "normalizedTitle": "ISO VÄLIPALALAJITELMA YLI 1,5 v. 12 x 150 g tai HEDELMÄSOSELAJITELMA 4–6 kk 14 x 90 g (6,66–9,52/kg)",
+      "anchor": {
+        "left": 0.682678,
+        "top": 0.643609,
+        "width": 0.14151499999999995,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "GLÜHWEIN 8 %",
+        "0 , 7 5 l / p l",
+        "(12,92/l)",
+        "Sis. pantin 0,10 Voimassa 14.9.2026 alkaen",
+        "-12%",
+        "69",
+        "PKT",
+        "9 7 9 PL",
+        "ERÄ",
+        "Piltti",
+        "ISO VÄLIPALALAJITELMA YLI 1,5 v. 12 x 150 g tai HEDELMÄSOSELAJITELMA 4–6 kk 14 x 90 g (6,66–9,52/kg)",
+        "-9–11 %",
+        "    11 99",
+        "  ERÄ",
+        "Mutti",
+        "-12–22 %",
+        "fruktpurésortiment",
+        "TOMAATTIMURSKA 3 x 400 g",
+        "(2,24/kg)",
+        "4",
+        "2",
+        "Ilman Plussa-korttia 13,29–13,59/pkt (7,55–10,55/kg)",
+        "Nescafe",
+        "DOLCE GUSTO & STARBUCKS KAPSELIT ja NESPRESSOT 10–18 kpl/52–256 g (19,49–97,84/kg)",
+        "Kapslar och Nespresso",
+        "Ilman Plussa-korttia 5,69–6,45/pkt (25,20–111,57/kg)"
+      ]
+    },
+    {
+      "id": "kcm:spatial:18:tomaattimurska 3 x 400 g:2.69",
+      "page": 18,
+      "title": "TOMAATTIMURSKA 3 x 400 g",
+      "normalizedTitle": "TOMAATTIMURSKA 3 x 400 g",
+      "anchor": {
+        "left": 0.033577,
+        "top": 0.725415,
+        "width": 0.163022,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "ERÄ",
+        "Mutti",
+        "TOMAATTIMURSKA 3 x 400 g",
+        "(2,24/kg) g",
+        "Krossade tomater",
+        "Ilman Plussa-korttia 3,08/pkt (2,57/kg)"
+      ]
+    },
+    {
+      "id": "kcm:spatial:18:dolce gusto & starbucks kapselit ja nespressot 10–18 kpl/52–256 g (19,49–97,84/kg):4.99",
+      "page": 18,
+      "title": "DOLCE GUSTO & STARBUCKS KAPSELIT ja NESPRESSOT 10–18 kpl/52–256 g (19,49–97,84/kg)",
+      "normalizedTitle": "DOLCE GUSTO & STARBUCKS KAPSELIT ja NESPRESSOT 10–18 kpl/52–256 g (19,49–97,84/kg)",
+      "anchor": {
+        "left": 0.360845,
+        "top": 0.703898,
+        "width": 0.15561600000000003,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "  ERÄ",
+        "Mutti",
+        "-12–22 %",
+        "fruktpurésortiment",
+        "TOMAATTIMURSKA 3 x 400 g",
+        "(2,24/kg)",
+        "4",
+        "2",
+        "Ilman Plussa-korttia 13,29–13,59/pkt (7,55–10,55/kg)",
+        "Nescafe",
+        "DOLCE GUSTO & STARBUCKS KAPSELIT ja NESPRESSOT 10–18 kpl/52–256 g (19,49–97,84/kg)",
+        "Kapslar och Nespresso",
+        "Ilman Plussa-korttia 5,69–6,45/pkt (25,20–111,57/kg)",
+        "Mellanmåls- eller",
+        "99",
+        "PKT",
+        "-9%",
+        "  Krossade tomater",
+        "Ilman Plussa-korttia 3,08/pkt (2,57/kg)",
+        "Teekanne",
+        "TEET 30–50 g/20 ps",
+        "Ei Sleep&Dream (60,00–100,00/kg)",
+        "Te",
+        "Ilman Plussa-korttia 3,35–3,79/ps (75,80–126,33/kg)",
+        "PKT",
+        "        18"
+      ]
+    },
+    {
+      "id": "kcm:spatial:18:teet 30–50 g/20 ps:6",
+      "page": 18,
+      "title": "TEET 30–50 g/20 ps",
+      "normalizedTitle": "TEET 30–50 g/20 ps",
+      "anchor": {
+        "left": 0.034576,
+        "top": 0.86184,
+        "width": 0.11324199999999998,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "Teekanne",
+        "TEET 30–50 g/20 ps",
+        "Ei Sleep&Dream",
+        "(60,00–100,00/kg)",
+        "Te",
+        "Ilman Plussa-korttia 3,35–3,79/ps",
+        "(75,80–126 3,33/kg) 3"
+      ]
+    },
+    {
+      "id": "kcm:spatial:18:jauhe 700 g:4.99",
+      "page": 18,
+      "title": "JAUHE 700 g",
+      "normalizedTitle": "JAUHE 700 g",
+      "anchor": {
+        "left": 0.359846,
+        "top": 0.87995,
+        "width": 0.07105900000000004,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "Teekanne",
+        "TEET 30–50 g/20 ps",
+        "Ei Sleep&Dream (60,00–100,00/kg)",
+        "Te",
+        "Ilman Plussa-korttia 3,35–3,79/ps (75,80–126,33/kg)",
+        "PKT",
+        "        18",
+        "2 PS",
+        "- 5.",
+        "6.",
+        "JAUHE 700 g",
+        "4 KPL",
+        "-10–20 % Nesquik -24 % KAAKAOJUOMA-",
+        "99",
+        "PS",
+        "Piltti",
+        "POHJOISEN MAUT ATERIAT 8 kk 190 g",
+        "(6,58/kg)",
+        "Barnmat",
+        "Ilman Plussa-korttia 1,39/kpl (7,32/kg)",
+        "-4",
+        "(7,13/kg)",
+        "Kakaopulver",
+        "Ilman Plussa-korttia 6,65/ps (9,50/kg)"
+      ]
+    },
+    {
+      "id": "kcm:spatial:18:pohjoisen maut ateriat 8 kk 190 g:5",
+      "page": 18,
+      "title": "POHJOISEN MAUT ATERIAT 8 kk 190 g",
+      "normalizedTitle": "POHJOISEN MAUT ATERIAT 8 kk 190 g",
+      "anchor": {
+        "left": 0.688223,
+        "top": 0.863519,
+        "width": 0.1486209999999999,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "        18",
+        "2 PS",
+        "- 5.",
+        "6.",
+        "JAUHE 700 g",
+        "4 KPL",
+        "-10–20 % Nesquik -24 % KAAKAOJUOMA-",
+        "99",
+        "PS",
+        "Piltti",
+        "POHJOISEN MAUT ATERIAT 8 kk 190 g",
+        "(6,58/kg)",
+        "Barnmat",
+        "Ilman Plussa-korttia 1,39/kpl (7,32/kg)",
+        "-4",
+        "(7,13/kg)",
+        "Kakaopulver",
+        "Ilman Plussa-korttia 6,65/ps (9,50/kg)"
+      ]
+    },
+    {
+      "id": "kcm:spatial:19:pantteri ja ässä makeispussit 150–230 g (8,70–13,33/kg):4",
+      "page": 19,
+      "title": "PANTTERI ja ÄSSÄ MAKEISPUSSIT 150–230 g (8,70–13,33/kg)",
+      "normalizedTitle": "PANTTERI ja ÄSSÄ MAKEISPUSSIT 150–230 g (8,70–13,33/kg)",
+      "anchor": {
+        "left": 0.042294,
+        "top": 0.32042,
+        "width": 0.100824,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "F a z e r",
+        "PANTTERI ja ÄSSÄ",
+        "MAKEISPUSSIT 150–230 g",
+        "(8,70–13,33/kg) g",
+        "Godispåsar",
+        "Ilman Plussa-korttia 2,89/ps",
+        "(12,57–19 2,27/kg)"
+      ]
+    },
+    {
+      "id": "kcm:spatial:19:big time pussit 180–270 g:1.99",
+      "page": 19,
+      "title": "BIG TIME PUSSIT 180–270 g",
+      "normalizedTitle": "BIG TIME PUSSIT 180–270 g",
+      "anchor": {
+        "left": 0.040951,
+        "top": 0.536527,
+        "width": 0.15241899999999997,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "-28% -",
+        "Taffel",
+        "BIG TIME PUSSIT 180–270 g",
+        "SNACK MIX 250 g",
+        "(7,37–11,06/kg) g",
+        "(6,00/kg) g",
+        "Chips",
+        "PS",
+        "Snacks",
+        "Ilman Plussa-korttia 2,78/ps",
+        "Ilman Plussa-korttia - 1,75/ps (7,00/kg) g",
+        "(10,30–15,44/kg)"
+      ]
+    },
+    {
+      "id": "kcm:spatial:19:cashewpähkinä 500 g:5.99",
+      "page": 19,
+      "title": "CASHEWPÄHKINÄ 500 g",
+      "normalizedTitle": "CASHEWPÄHKINÄ 500 g",
+      "anchor": {
+        "left": 0.04178,
+        "top": 0.710721,
+        "width": 0.109133,
+        "height": 0.016527
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "CASHEWPÄHKINÄ",
+        "500 g",
+        "(11,98/kg)",
+        "Cashewnötter",
+        "Ilman Plussa-korttia 7,95/ps (15,90/kg)"
+      ]
+    },
+    {
+      "id": "kcm:spatial:19:sparkling ja legero rosado 0 % 0,75 l/pl (7,85/l) alkoholfria viner sis. pantin 0,10:5.99",
+      "page": 19,
+      "title": "SPARKLING ja LEGERO ROSADO 0 % 0,75 l/pl (7,85/l) Alkoholfria viner Sis. pantin 0,10",
+      "normalizedTitle": "SPARKLING ja LEGERO ROSADO 0 % 0,75 l/pl (7,85/l) Alkoholfria viner Sis. pantin 0,10",
+      "anchor": {
+        "left": 0.04178,
+        "top": 0.854661,
+        "width": 0.09109099999999999,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "Freixenet",
+        "SPARKLING ja",
+        "LEGERO ROSADO",
+        "0 % 0 75 l/pl",
+        "(7,85/l)",
+        "Alkoholfria viner",
+        "Sis pantin 0 10",
+        "Ilman Plussa-korttia 7,59/pl (9,99/l)",
+        "Sis pantin 0 10"
+      ]
+    },
+    {
+      "id": "kcm:spatial:19:suklaalevyt 160–180 g:10",
+      "page": 19,
+      "title": "SUKLAALEVYT 160–180 g",
+      "normalizedTitle": "SUKLAALEVYT 160–180 g",
+      "anchor": {
+        "left": 0.384827,
+        "top": 0.335167,
+        "width": 0.14334299999999994,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "4.",
+        "5 KPL",
+        "10. (13,28/kg)",
+        "VOIMASSA MA-KE 7.–9.12.",
+        "-20 %",
+        "3-PACK 1195",
+        "-14%",
+        "-28% - -",
+        "2 PS 4.",
+        " Marabou",
+        "SUKLAALEVYT 160–180 g",
+        "(11,11–12,51/kg)",
+        "Chokladkakor",
+        "Ilman Plussa-korttia 3,15–3,49/kpl (19,39–21,81/kg)",
+        "-",
+        "KONVEHTEJA 3 x 300 g",
+        "Konfekt",
+        "Ilman Plussa-korttia 14,95/3-pack (16,61/kg)",
+        "               2 PS",
+        "199 SNACK MIX 250 g 3. KUORITTU MANTELI 150 g",
+        "-21 %",
+        " (6,00/kg)",
+        "(13,33/kg)",
+        "Skalade mandlar",
+        "Ilman Plussa-korttia 2,55/ps (17,00/kg)",
+        "-30 %"
+      ]
+    },
+    {
+      "id": "kcm:spatial:19:konvehteja 3 x 300 g:11.95",
+      "page": 19,
+      "title": "KONVEHTEJA 3 x 300 g",
+      "normalizedTitle": "KONVEHTEJA 3 x 300 g",
+      "anchor": {
+        "left": 0.70403,
+        "top": 0.321636,
+        "width": 0.1280659999999999,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "Panda",
+        "-36–42 %",
+        "JUHLAPÖYDÄN",
+        "3-PACK",
+        "KONVEHTEJA 3 x 300 g",
+        "5 KPL",
+        "(13,28/kg) g",
+        "Konfekt",
+        "Ilman Plussa-korttia 14 95/3-pack",
+        "(16,61/kg)"
+      ]
+    },
+    {
+      "id": "kcm:spatial:19:199 snack mix 250 g 3. kuorittu manteli 150 g:4",
+      "page": 19,
+      "title": "199 SNACK MIX 250 g 3. KUORITTU MANTELI 150 g",
+      "normalizedTitle": "199 SNACK MIX 250 g 3. KUORITTU MANTELI 150 g",
+      "anchor": {
+        "left": 0.684586,
+        "top": 0.551619,
+        "width": 0.15672799999999998,
+        "height": 0.016527
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        " Marabou",
+        "SUKLAALEVYT 160–180 g",
+        "(11,11–12,51/kg)",
+        "Chokladkakor",
+        "Ilman Plussa-korttia 3,15–3,49/kpl (19,39–21,81/kg)",
+        "-",
+        "KONVEHTEJA 3 x 300 g",
+        "Konfekt",
+        "Ilman Plussa-korttia 14,95/3-pack (16,61/kg)",
+        "               2 PS",
+        "199 SNACK MIX 250 g 3. KUORITTU MANTELI 150 g",
+        "-21 %",
+        " (6,00/kg)",
+        "(13,33/kg)",
+        "Skalade mandlar",
+        "Ilman Plussa-korttia 2,55/ps (17,00/kg)",
+        "-30 %",
+        "PS Snacks",
+        "Ilman Plussa-korttia 1,75/ps (7,00/kg)",
+        "     5",
+        "-24 %",
+        "99 PS",
+        "-21 %",
+        "99 PL",
+        "Santa Maria",
+        "TORTILLA ORIGINAL MEDIUM 320 g (3,59/kg)"
+      ]
+    },
+    {
+      "id": "kcm:spatial:19:tortilla original medium 320 g (3,59/kg):1.15",
+      "page": 19,
+      "title": "TORTILLA ORIGINAL MEDIUM 320 g (3,59/kg)",
+      "normalizedTitle": "TORTILLA ORIGINAL MEDIUM 320 g (3,59/kg)",
+      "anchor": {
+        "left": 0.375992,
+        "top": 0.712475,
+        "width": 0.05474800000000002,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "-24",
+        "%",
+        "Santa Maria",
+        "TORTILLA",
+        "ORIGINAL",
+        "MEDIUM 320 g",
+        "99",
+        "(3,59/kg) g",
+        "PS",
+        "Vetetortilla",
+        "Ilman Plussa-korttia 1,65/pkt (5 1,16/kg)"
+      ]
+    },
+    {
+      "id": "kcm:spatial:19:taco-kastikkeet 230 g:1.85",
+      "page": 19,
+      "title": "TACO-KASTIKKEET 230 g",
+      "normalizedTitle": "TACO-KASTIKKEET 230 g",
+      "anchor": {
+        "left": 0.377941,
+        "top": 0.871251,
+        "width": 0.10457,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "-21",
+        "%",
+        "Santa Maria",
+        "TACO-KASTIKKEET",
+        "230 g",
+        "99",
+        "(8,04/kg)",
+        "PL",
+        "Tacosåser",
+        "Ilman Plussa-korttia 2,45/prk (10,65/kg)"
+      ]
+    },
+    {
+      "id": "kcm:spatial:20:sport näkkileipä 550 g:1.99",
+      "page": 20,
+      "title": "SPORT NÄKKILEIPÄ 550 g",
+      "normalizedTitle": "SPORT NÄKKILEIPÄ 550 g",
+      "anchor": {
+        "left": 0.587013,
+        "top": 0.327178,
+        "width": 0.14176599999999995,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "-33",
+        "%",
+        "Wasa",
+        "SPORT NÄKKILEIPÄ 550 g",
+        "(3,62/kg) g",
+        "PKT",
+        "Knäckebröd",
+        "Ilman Plussa-korttia 2,99/pkt (5,44/kg)"
+      ]
+    },
+    {
+      "id": "kcm:spatial:20:ateriapussit 6 kk 120 g:3.9",
+      "page": 20,
+      "title": "ATERIAPUSSIT 6 kk 120 g",
+      "normalizedTitle": "ATERIAPUSSIT 6 kk 120 g",
+      "anchor": {
+        "left": 0.072236,
+        "top": 0.327178,
+        "width": 0.140254,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "   Valitse oma kauppasi »",
+        "       Semper",
+        "-12 % 3 PS",
+        "Wasa",
+        "SPORT NÄKKILEIPÄ 550 g",
+        "(3,62/kg)",
+        "Knäckebröd",
+        "Ilman Plussa-korttia 2,99/pkt (5,44/kg)",
+        "-33 %",
+        "199 PKT",
+        "ATERIAPUSSIT 6 kk 120 g",
+        "(10,83/kg)",
+        "Måltidspåsar",
+        "Ilman Plussa-korttia 1,49/ps (12,42/kg)",
+        "Samyang",
+        "BULDAK RAMEN NUUDELIT 130–145 g (12,59–14,04/kg)",
+        "Nudlar",
+        "Ilman Plussa-korttia 1,99/ps (13,72–15,31/kg)",
+        "390",
+        "-8 %",
+        "65",
+        "-29 %",
+        "Hau-Hau Champion",
+        "-20 %",
+        "            2 PS",
+        "Dibo"
+      ]
+    },
+    {
+      "id": "kcm:spatial:20:buldak ramen nuudelit 130–145 g (12,59–14,04/kg):3.65",
+      "page": 20,
+      "title": "BULDAK RAMEN NUUDELIT 130–145 g (12,59–14,04/kg)",
+      "normalizedTitle": "BULDAK RAMEN NUUDELIT 130–145 g (12,59–14,04/kg)",
+      "anchor": {
+        "left": 0.043959,
+        "top": 0.538201,
+        "width": 0.14821299999999998,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "Samyang",
+        "BULDAK RAMEN NUUDELIT",
+        "130–145 g",
+        "(12,59–14,04/kg)",
+        "Nudlar",
+        "Ilman Plussa-korttia 1,99/ps (13,72–15,31/kg) 1"
+      ]
+    },
+    {
+      "id": "kcm:spatial:20:lemmikin makupalat 100 g:5",
+      "page": 20,
+      "title": "LEMMIKIN MAKUPALAT 100 g",
+      "normalizedTitle": "LEMMIKIN MAKUPALAT 100 g",
+      "anchor": {
+        "left": 0.384235,
+        "top": 0.548161,
+        "width": 0.16339499999999996,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "Nudlar",
+        "Ilman Plussa-korttia 1,99/ps (13,72–15,31/kg)",
+        "390",
+        "-8 %",
+        "65",
+        "-29 %",
+        "Hau-Hau Champion",
+        "-20 %",
+        "            2 PS",
+        "Dibo",
+        "LEMMIKIN MAKUPALAT 100 g",
+        "(25,00/kg)",
+        "Godis för hund",
+        "Ilman Plussa-korttia 3,55/ps (35,50/kg)",
+        "Crisp",
+        "2 PS",
+        "260 g 5. (3,85/kg)",
+        "Portionpåsar för hundar",
+        "Ilman Plussa-korttia 1,25/ps (4,81/kg)",
+        "-23 %",
+        "3",
+        "- 5.",
+        "VAALEA LAGER ALKOHOLITON",
+        "OLUT 0,0 % 0,33 l/tlk 6-pack 4",
+        "KOIRAN ANNOSATERIAT - 5 PS",
+        "    Knorr"
+      ]
+    },
+    {
+      "id": "kcm:spatial:20:olut 0,0 % 0,33 l/tlk 6-pack 4:4",
+      "page": 20,
+      "title": "OLUT 0,0 % 0,33 l/tlk 6-pack 4",
+      "normalizedTitle": "OLUT 0,0 % 0,33 l/tlk 6-pack 4",
+      "anchor": {
+        "left": 0.510961,
+        "top": 0.675101,
+        "width": 0.16703099999999993,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "Ilman Plussa-korttia 3,55/ps (35,50/kg)",
+        "Crisp",
+        "2 PS",
+        "260 g 5. (3,85/kg)",
+        "Portionpåsar för hundar",
+        "Ilman Plussa-korttia 1,25/ps (4,81/kg)",
+        "-23 %",
+        "3",
+        "- 5.",
+        "VAALEA LAGER ALKOHOLITON",
+        "OLUT 0,0 % 0,33 l/tlk 6-pack 4",
+        "KOIRAN ANNOSATERIAT - 5 PS",
+        "    Knorr",
+        "FOND DU CHEF ANNOSFONDIT 224 g (8,93/kg)",
+        "-28 %",
+        "6-PACK 99",
+        "Portionsfond",
+        "Ilman Plussa-korttia 2,79/pkt (12,46/kg)",
+        "(2,07/l) Sis. pantit 0,90",
+        "Alkoholfri öl",
+        "Ilman Plussa-korttia 6,55/6-pack (2,85/l) Sis. pantit 0,90",
+        "2 PKT 4.-",
+        "-21% RedBull 7TLK-",
+        "         KETSUPPI 950 g 299 (3,15/kg)",
+        "ENERGIAJUOMAT 0,25 l/tlk",
+        "(5,12/l) Sis. pantit 1,05"
+      ]
+    },
+    {
+      "id": "kcm:spatial:20:fond du chef annosfondit 224 g (8,93/kg):4",
+      "page": 20,
+      "title": "FOND DU CHEF ANNOSFONDIT 224 g (8,93/kg)",
+      "normalizedTitle": "FOND DU CHEF ANNOSFONDIT 224 g (8,93/kg)",
+      "anchor": {
+        "left": 0.047236,
+        "top": 0.668274,
+        "width": 0.078881,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "260 g 5. (3,85/kg)",
+        "Portionpåsar för hundar",
+        "Ilman Plussa-korttia 1,25/ps (4,81/kg)",
+        "-23 %",
+        "3",
+        "- 5.",
+        "VAALEA LAGER ALKOHOLITON",
+        "OLUT 0,0 % 0,33 l/tlk 6-pack 4",
+        "KOIRAN ANNOSATERIAT - 5 PS",
+        "    Knorr",
+        "FOND DU CHEF ANNOSFONDIT 224 g (8,93/kg)",
+        "-28 %",
+        "6-PACK 99",
+        "Portionsfond",
+        "Ilman Plussa-korttia 2,79/pkt (12,46/kg)",
+        "(2,07/l) Sis. pantit 0,90",
+        "Alkoholfri öl",
+        "Ilman Plussa-korttia 6,55/6-pack (2,85/l) Sis. pantit 0,90",
+        "2 PKT 4.-",
+        "-21% RedBull 7TLK-",
+        "         KETSUPPI 950 g 299 (3,15/kg)",
+        "ENERGIAJUOMAT 0,25 l/tlk",
+        "(5,12/l) Sis. pantit 1,05",
+        "Energidrycker",
+        "Ketchup KPL",
+        "Ilman Plussa-korttia 3,79/kpl (3,99/kg)"
+      ]
+    },
+    {
+      "id": "kcm:spatial:20:ketsuppi 950 g 299 (3,15/kg):2.99",
+      "page": 20,
+      "title": "KETSUPPI 950 g 299 (3,15/kg)",
+      "normalizedTitle": "KETSUPPI 950 g 299 (3,15/kg)",
+      "anchor": {
+        "left": 0.114504,
+        "top": 0.836685,
+        "width": 0.08984600000000001,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "-21%",
+        "Meira",
+        "KETSUPPI 950 g",
+        "(3,15/kg) g",
+        "Ketchup",
+        "KPL",
+        "Ilman Plussa-korttia 3,79/kpl",
+        "(3,99/kg) g"
+      ]
+    },
+    {
+      "id": "kcm:spatial:20:energiajuomat 0,25 l/tlk:1.28",
+      "page": 20,
+      "title": "ENERGIAJUOMAT 0,25 l/tlk",
+      "normalizedTitle": "ENERGIAJUOMAT 0,25 l/tlk",
+      "anchor": {
+        "left": 0.51628,
+        "top": 0.838588,
+        "width": 0.15298900000000004,
+        "height": 0.01515
+      },
+      "wrappedAnchor": null,
+      "nearby": [
+        "-31–36 %",
+        "RedBull",
+        "ENERGIAJUOMAT 0 25 l/tlk",
+        "(5,12/l) 1 Sis pantit 1 05",
+        "Energidrycker",
+        "Ilman Plussa-korttia 2,09–2,25/tlk",
+        "(7,76–8,40/l) 0 Sis pantin 0 15"
+      ]
+    }
+  ]
+}
