@@ -1023,7 +1023,15 @@ function kCitymarketPeriodEntry(period:KCitymarketPeriod){
 }
 const getCachedKCitymarketPeriod=unstable_cache(
   async(period:KCitymarketPeriod):Promise<KCitymarketCachedPayload>=>{
-    const periodEntry=kCitymarketPeriodEntry(period);
+    let periodEntry=kCitymarketPeriodEntry(period);
+    // Rolling publisher links can point to the upcoming issue before the
+    // current issue expires. Reuse its exact approved publisher URL if known.
+    if(!leafletMatchesPeriod(periodEntry,period) && (process.env.OFFER_PUBLICATION_DATABASE_URL || process.env.DATABASE_URL)){
+      const approved=await readActivePublicationOffers<CitymarketOffer>("K-Citymarket",new Date(period.startDate+"T12:00:00Z"));
+      const urls=[...new Set(approved.map(offer=>offer.sourceUrl).filter(url=>
+        /^https:\/\/kcm-tarjouslehdet\.k-ruoka\.fi\/[\w-]+\/index\.html$/i.test(url) && leafletMatchesPeriod(url,period)))];
+      if(urls.length===1) periodEntry=urls[0];
+    }
     const offers=await fetchKCitymarketOffersFresh(periodEntry);
     const debug=citymarketHtmlDebugV8;
     const leafletUrl=String(debug?.leafletUrl||offers[0]?.sourceUrl||"");
@@ -1031,7 +1039,7 @@ const getCachedKCitymarketPeriod=unstable_cache(
     if(!offers.length) throw new Error("K-Citymarket "+period.key+" parsed zero offers");
     return {period,offers,debug,cachedAt:new Date().toISOString()};
   },
-  ["ziiply-kcitymarket-printed-transactions-v175"],
+  ["ziiply-kcitymarket-printed-transactions-v176"],
   // Retry discovery of upcoming editions after a late publisher release. A permanent
   // cache otherwise freezes the first incomplete parse until another deployment.
   {revalidate:300},
