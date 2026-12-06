@@ -677,10 +677,27 @@ function repairReviewed48AVRows(rows:any[], leafletUrl:string) {
   return reviewed;
 }
 
-// The immutable 50AV PDF shows two independently priced cards in this row.
+// Repairs verified against individual cards in the immutable 50AV PDF.
 function restoreReviewed50AVCards(rows:any[], leafletUrl:string) {
   if(leafletUrl!=="https://kcm-tarjouslehdet.k-ruoka.fi/99tzup4_tarjouslehti_50AV_KCM/index.html") return rows;
   return rows.flatMap(row=>{
+    if(Number(row.page)===5){
+      const title=clean(row.title);
+      const reviewed=(title:string,value:number,quantity:number,unit:string)=>({
+        page:row.page,title,nearby:["Plussa-etu"],
+        spatialResolved:{value,quantity,unit,source:"owned-printed-pdf-reviewed",sanity:"pass"},
+      });
+      if(/^Kiilto PYYKINPESUNESTEET$/i.test(title) &&
+         rows.some(other=>Number(other.page)===5 && /^PYYKINPESUNESTEET 850 ml ja/i.test(clean(other.title)))) return [];
+      if(/^PYYKINPESUNESTEET 850 ml ja/i.test(title)){
+        return [reviewed("Erisan PYYKINPESUNESTEET 850 ml ja -JAUHEET 1 kg, Serto PYYKINPESUJAUHEET 890 g ja -NESTEET 750 ml, Kiilto PYYKINPESUNESTEET 720 ml sekä Serto PYYKKIETIKAT",8,2,"KPL")];
+      }
+      if(/^YHTEIS- WC-PAPERI 6 rl HINTAAN$/i.test(title)){
+        return [reviewed("Lotus Just 1 WC-PAPERI 6 rl ja TALOUSPAPERI 6 rl",10,1,"setti"),
+          ...(!rows.some(other=>Number(other.page)===5 && /käsitisk/i.test(clean(other.title)))
+            ? [reviewed("Fairy Platinum KÄSITISKI 350 ml",5,2,"KPL")] : [])];
+      }
+    }
     if(Number(row.page)!==17 || !/^99 Siggis.s 4\. JUUSTOVIIPALEET 200[–-]280 g 99$/i.test(clean(row.title))) return [row];
     return [
       {title:"Siggi’s SKYR 2 x 140 g",value:4,quantity:2,size:"2 x 140 g",rate:7.14},
@@ -987,7 +1004,7 @@ const verified47LVPeriod = "2026-11-19-W47-LV";
 const verified47LVLeaflet = "https://kcm-tarjouslehdet.k-ruoka.fi/94s5ius_tarjouslehti_47LV_KCM/index.html";
 export function kCitymarketPublicationCandidateId(periodKey:string){
   if(periodKey==="2026-11-23-W48-AV") return periodKey+"-printed-transactions-v167";
-  return periodKey+(periodKey===verified47LVPeriod?"-printed-transactions-v166":"-printed-transactions-v174");
+  return periodKey+(periodKey===verified47LVPeriod?"-printed-transactions-v166":"-printed-transactions-v175");
 }
 
 // Immutable publication URL for a period whose public entry already rolled forward.
@@ -1014,7 +1031,7 @@ const getCachedKCitymarketPeriod=unstable_cache(
     if(!offers.length) throw new Error("K-Citymarket "+period.key+" parsed zero offers");
     return {period,offers,debug,cachedAt:new Date().toISOString()};
   },
-  ["ziiply-kcitymarket-printed-transactions-v174"],
+  ["ziiply-kcitymarket-printed-transactions-v175"],
   // Retry discovery of upcoming editions after a late publisher release. A permanent
   // cache otherwise freezes the first incomplete parse until another deployment.
   {revalidate:300},
