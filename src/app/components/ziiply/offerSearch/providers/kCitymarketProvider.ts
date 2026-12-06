@@ -677,6 +677,23 @@ function repairReviewed48AVRows(rows:any[], leafletUrl:string) {
   return reviewed;
 }
 
+// The immutable 50AV PDF shows two independently priced cards in this row.
+function restoreReviewed50AVCards(rows:any[], leafletUrl:string) {
+  if(leafletUrl!=="https://kcm-tarjouslehdet.k-ruoka.fi/99tzup4_tarjouslehti_50AV_KCM/index.html") return rows;
+  return rows.flatMap(row=>{
+    if(Number(row.page)!==17 || !/^99 Siggis.s 4\. JUUSTOVIIPALEET 200[–-]280 g 99$/i.test(clean(row.title))) return [row];
+    return [
+      {title:"Siggi’s SKYR 2 x 140 g",value:4,quantity:2,size:"2 x 140 g",rate:7.14},
+      {title:"Kuusamon Juusto JUUSTOVIIPALEET 200–280 g",value:3.99,quantity:1,size:"200–280 g",rate:null},
+    ].map(card=>({
+      page:row.page,title:card.title,nearby:["Plussa-etu"],
+      package:{raw:card.size},
+      unitPrice:card.rate===null?null:{min:card.rate,max:card.rate,raw:"(7,14/kg)"},
+      spatialResolved:{value:card.value,quantity:card.quantity,unit:"PKT",source:"owned-printed-pdf-reviewed",sanity:"pass"},
+    }));
+  });
+}
+
 async function fetchKCitymarketOffersFresh(entry=ENTRY):Promise<CitymarketOffer[]>{
   const parsed=await parseKCitymarketSpatialLeaflet(entry);
   const leafletUrl=String(parsed?.leaflet||ENTRY);
@@ -684,7 +701,7 @@ async function fetchKCitymarketOffersFresh(entry=ENTRY):Promise<CitymarketOffer[
   // Reviewed PDF pictures are attached to this source row, never a fuzzy name.
   const sourceRows:any[]=Array.isArray(parsed?.rows)?parsed.rows:[];
   const deduplicatedSourceRows=/_45AV_KCM/i.test(String(parsed?.leaflet||ENTRY))?removeDuplicateContinuationRows(sourceRows):sourceRows;
-  const rows:any[]=repairReviewed48AVRows(canonicalCitymarketProductRows(deduplicatedSourceRows.map(row=>{
+  const rows:any[]=restoreReviewed50AVCards(repairReviewed48AVRows(canonicalCitymarketProductRows(deduplicatedSourceRows.map(row=>{
     if(row?.publisherOfferId)return row;
     const page=Number(row?.page)||0;
     const rawTitle=clean(row?.title||"").toLowerCase();
@@ -698,7 +715,7 @@ async function fetchKCitymarketOffersFresh(entry=ENTRY):Promise<CitymarketOffer[
       return {...row,publisherOfferId:"kcm:spatial:"+page+":"+rawTitle+":"+Number(row.spatialResolved.value)};
     }
     return row;
-  })),leafletUrl);
+  })),leafletUrl),leafletUrl);
   const allLeafletText=rows.flatMap((row:any)=>Array.isArray(row?.nearby)?row.nearby:[]).join(" | ");
   const leafletValidity=extractKCitymarketValidityV16(parsed.validityText||allLeafletText);
 
