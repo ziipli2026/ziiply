@@ -5,6 +5,8 @@ export function citymarketPreflightDatabaseUrl() {
   return process.env.OFFER_PUBLICATION_DATABASE_URL || process.env.DATABASE_URL;
 }
 
+const suspiciousTitlePattern = "^(TUOTTEET|SIT([[:space:]]|$)|ULKOFILEESTÄ[[:space:]]+tai[[:space:]]+MUREUTETTU([[:space:]]|$)|PUNAKAALI[[:space:]]+KG[[:space:]]+PÄÄRYNÄ[[:space:]]+KG|JOGURTTIJUOMAT[[:space:]]+PROTEIN[[:space:]]+RAHKAT|RANTIT[[:space:]]+45[[:space:]]*ml|4[[:space:]]+LEVITTEET|H3O[[:space:]]+T[[:space:]]+D[[:space:]]+O[[:space:]]+G|vadelmainen,[[:space:]]+mausteinen)|^[0-9]{1,2}[[:space:]]+[[:alpha:]].*[[:space:]][0-9]{1,2}$|[[:space:]](ja|tai)[[:space:]]*$|[[:space:]](YHTEIS-)?HINTAAN[[:space:]]*$";
+
 export type CitymarketPreflightInput = {
   period: string;
   startedAt: string;
@@ -26,7 +28,7 @@ export async function recordCitymarketPreflight(input: CitymarketPreflightInput)
       (SELECT count(*)::int FROM jsonb_array_elements(offers) o WHERE
         COALESCE(NULLIF(o->>'title',''),NULLIF(o->>'name','')) IS NULL) AS missing_names,
       (SELECT count(*)::int FROM jsonb_array_elements(offers) o WHERE
-        btrim(COALESCE(o->>'title',o->>'name','')) ~* '^(TUOTTEET|SIT([[:space:]]|$)|ULKOFILEESTÄ[[:space:]]+tai[[:space:]]+MUREUTETTU([[:space:]]|$)|PUNAKAALI[[:space:]]+KG[[:space:]]+PÄÄRYNÄ[[:space:]]+KG|JOGURTTIJUOMAT[[:space:]]+PROTEIN[[:space:]]+RAHKAT|RANTIT[[:space:]]+45[[:space:]]*ml|4[[:space:]]+LEVITTEET|H3O[[:space:]]+T[[:space:]]+D[[:space:]]+O[[:space:]]+G|vadelmainen,[[:space:]]+mausteinen)') AS suspicious_names,
+        btrim(COALESCE(o->>'title',o->>'name','')) ~* ${suspiciousTitlePattern}) AS suspicious_names,
       (SELECT count(*)::int FROM jsonb_array_elements(offers) o WHERE
         NOT (COALESCE(o->>'price','') ~ '^[0-9]+([.][0-9]+)?$' AND
           CASE WHEN COALESCE(o->>'price','') ~ '^[0-9]+([.][0-9]+)?$' THEN (o->>'price')::numeric>0 ELSE false END)
@@ -68,7 +70,7 @@ export async function recordCitymarketPreflight(input: CitymarketPreflightInput)
           ORDER BY parsed_at DESC LIMIT 1
         ) p
         CROSS JOIN LATERAL jsonb_array_elements(p.offers) o
-        WHERE btrim(COALESCE(o->>'title',o->>'name','')) ~* '^(TUOTTEET|SIT([[:space:]]|$)|ULKOFILEESTÄ[[:space:]]+tai[[:space:]]+MUREUTETTU([[:space:]]|$)|PUNAKAALI[[:space:]]+KG[[:space:]]+PÄÄRYNÄ[[:space:]]+KG|JOGURTTIJUOMAT[[:space:]]+PROTEIN[[:space:]]+RAHKAT)'
+        WHERE btrim(COALESCE(o->>'title',o->>'name','')) ~* ${suspiciousTitlePattern}
         LIMIT 20`;
       suspiciousNameTitles = defects.map(row => String(row.title));
     }

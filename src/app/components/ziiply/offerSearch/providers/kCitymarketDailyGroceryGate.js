@@ -7,7 +7,7 @@ export function partitionDailyGroceryOffers(offers){
  for(const offer of offers||[]){
   const category=String(offer?.category||'').trim();
   const title=String(offer?.title||'').trim();
-  const reason=!title?'missing-title':!category?'missing-category':REJECTED.has(category)?'not-daily-grocery':!ALLOWED.has(category)?'unrecognized-category':null;
+  const reason=!title?'missing-title':!category?'missing-category':(REJECTED.has(category)||isNonGroceryLeafletTitle(title))?'not-daily-grocery':!ALLOWED.has(category)?'unrecognized-category':null;
   if(reason)quarantined.push({offer,reason});else accepted.push(offer);
  }
  return {accepted,quarantined};
@@ -16,7 +16,8 @@ export function partitionDailyGroceryOffers(offers){
 // Recognizable durable goods must be excluded before offer rows are created.
 export function isNonGroceryLeafletTitle(title) {
  const repaired=String(title||'').replace(/(?<=\p{L})\d(?=\p{L})/gu,'');
- return /(?:kalenteri\s+a[456]|pöytäkalenter|kopieringspapper|kopiopaper|juomalas|viinilas|valosarj|led[- ]?valais|taskulamp|säilytyslaatik|lautapel|peittoset|sähkömopp|silitysraut|merinovilla\s+aluspaita)/i.test(repaired);
+ return /(?:sähköhammasharj|parranajokon|trimmer|hiustenmuotoilulait|hiustenkuivain|suoristusraut|kiharrin|led[- ]?valomask|kasvoharj|sähköinen\s+kasvoharj)/i.test(repaired) ||
+  /(?:kalenteri\s+a[456]|pöytäkalenter|kopieringspapper|kopiopaper|juomalas|viinilas|valosarj|led[- ]?valais|taskulamp|säilytyslaatik|lautapel|peittoset|sähkömopp|silitysraut|merinovilla\s+aluspaita)/i.test(repaired);
 }
 
 // Tjek discount cards can arrive without a category, and a store selection
@@ -35,7 +36,7 @@ export function filterCitymarketAdditionalGroceryOffers(offers, classifyTitle) {
 
   // Personal-care appliances are durable goods, even when a store labels them
   // as hygiene. Keep consumable replacement heads/blades and paper products.
-  if(/(?:sähköhammasharj|parranajokon|trimmer|hiustenmuotoilulait|hiustenkuivain|suoristusraut|kiharrin|led[- ]?valomask|kasvoharj|sähköinen\s+kasvoharj)/i.test(title))return [];
+
 
   let category=String(offer.category||'').trim();
   if(/joulukalenteri/i.test(title)&&/haribo|kinder|lindt|teddy|after eight|kitkat|smarties|nestlé|dolci/i.test(title)){

@@ -816,8 +816,13 @@ async function fetchKCitymarketOffersFresh(entry=ENTRY):Promise<CitymarketOffer[
       console.warn('[K-Citymarket] 47LV incomplete/merged heading suppressed:',row?.page,reviewed47LVTitle);
       continue;
     }
-    const title=/_47AV_KCM/i.test(leafletUrl) && Number(row?.page)===17 && /^LASTU\s+220\s*g$/i.test(titleBeforeSourceReview)
+    const reviewedTitle=/_47AV_KCM/i.test(leafletUrl) && Number(row?.page)===17 && /^LASTU\s+220\s*g$/i.test(titleBeforeSourceReview)
       ? "MUU LIHATON- tai KANATON LASTU 220 g" : reviewed47LVTitle;
+    // Remove a detached whole-euro glyph only when it follows the complete
+    // package declaration and agrees with the resolved transaction.
+    const trailingPrice=reviewedTitle.match(/^(.*\d\s*(?:[–-]\s*)?(?:kg|g|ml|dl|l|pack|kpl)(?:\/(?:pl|plo|tlk|pkt|ps))?)\s+(\d{1,2})$/i);
+    const title=trailingPrice && Number(trailingPrice[2])===Math.floor(price)
+      ? trailingPrice[1] : reviewedTitle;
     if(!title || isNoiseLine(title)) continue;
     // 45AV page 3: Innocent juice 900 ml OR smoothie 750 ml, 3.49 € incl. 0.20 € deposit.
     // The printed unit-price range is 3.66–4.39 €/l excluding deposit.
@@ -965,7 +970,7 @@ const verified47LVPeriod = "2026-11-19-W47-LV";
 const verified47LVLeaflet = "https://kcm-tarjouslehdet.k-ruoka.fi/94s5ius_tarjouslehti_47LV_KCM/index.html";
 export function kCitymarketPublicationCandidateId(periodKey:string){
   if(periodKey==="2026-11-23-W48-AV") return periodKey+"-printed-transactions-v167";
-  return periodKey+(periodKey===verified47LVPeriod?"-printed-transactions-v166":"-printed-transactions-v165");
+  return periodKey+(periodKey===verified47LVPeriod?"-printed-transactions-v166":"-printed-transactions-v174");
 }
 
 // Immutable publication URL for a period whose public entry already rolled forward.
@@ -992,7 +997,7 @@ const getCachedKCitymarketPeriod=unstable_cache(
     if(!offers.length) throw new Error("K-Citymarket "+period.key+" parsed zero offers");
     return {period,offers,debug,cachedAt:new Date().toISOString()};
   },
-  ["ziiply-kcitymarket-printed-transactions-v173"],
+  ["ziiply-kcitymarket-printed-transactions-v174"],
   // Retry discovery of upcoming editions after a late publisher release. A permanent
   // cache otherwise freezes the first incomplete parse until another deployment.
   {revalidate:300},
