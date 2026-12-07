@@ -15,7 +15,7 @@ on:
     - cron: "35 12 * * 3"
     # Tokmanni general leaflet discovery: Sunday 18:15 Finland winter time.
     - cron: "15 16 * * 0"
-    # Retry Monday edition after publication-day rollover.
+    # Monday edition is eligible for publication after its validity begins.
     - cron: "15 4 * * 1"
   push:
     branches: [main, "fix/tokmanni-spar-offer-freshness"]
@@ -70,8 +70,8 @@ jobs:
           path: tokmanni-leaflet-discovery.json
           if-no-files-found: ignore
   audit:
-    # Run EUROSPAR ingestion for both weekly editions.
-    if: github.event_name != 'schedule' || github.event.schedule != '35 12 * * 3'
+    # Sunday and Wednesday are discovery only; Monday and Thursday refresh the active EUROSPAR PDF.
+    if: github.event_name != 'schedule' || (github.event.schedule != '15 16 * * 0' && github.event.schedule != '35 12 * * 3')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
