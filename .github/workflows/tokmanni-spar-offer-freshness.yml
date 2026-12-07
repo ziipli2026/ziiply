@@ -15,6 +15,8 @@ on:
     - cron: "35 12 * * 3"
     # Tokmanni general leaflet discovery: Sunday 18:15 Finland winter time.
     - cron: "15 16 * * 0"
+    # Monday edition is eligible for publication after its validity begins.
+    - cron: "15 4 * * 1"
   push:
     branches: [main, "fix/tokmanni-spar-offer-freshness"]
     paths:
@@ -68,7 +70,7 @@ jobs:
           path: tokmanni-leaflet-discovery.json
           if-no-files-found: ignore
   audit:
-    # The Sunday run is discovery only; Thursday handles the EUROSPAR PDF refresh.
+    # Sunday and Wednesday are discovery only; Monday and Thursday refresh the active EUROSPAR PDF.
     if: github.event_name != 'schedule' || (github.event.schedule != '15 16 * * 0' && github.event.schedule != '35 12 * * 3')
     runs-on: ubuntu-latest
     timeout-minutes: 10
