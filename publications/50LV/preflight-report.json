@@ -1,0 +1,33 @@
+{
+  "ok": false,
+  "outcome": "source-archive-review-needed",
+  "period": "2026-12-10-W50-LV",
+  "issue": "50LV",
+  "pdfReview": "pending",
+  "runUrl": "https://github.com/ziipli2026/ziiply/actions/runs/48463419082",
+  "firstParserAt": "2026-12-09T13:10:41.183Z",
+  "firstParserOk": true,
+  "sourceVerified": true,
+  "publisherUrl": "https://kcm-tarjouslehdet.k-ruoka.fi/100d5h1_tarjouslehti_50LV_KCM/index.html",
+  "pdfSha256": "aadfbd74d0b61abde440c0a6354e4ab6660bc7995496e1526513baea9a7445b2",
+  "pages": 20,
+  "count": 81,
+  "parserRows": 89,
+  "unresolved": [
+    "1|OLTERMANNI PALAJUUSTOT 1kgtai900g17%",
+    "1|TUORE KIRJOLOHI Suomi",
+    "2|VALURAUTAPATA 3 l",
+    "4|KASVOJEN IHONHOITOTUTOTTEET",
+    "5|WC-PAPERI 6 rl ja TALOUSPAPERI 3 rl",
+    "12|9 lämpöasetusta, LED-näyttö ja ajastin. 2,4 m pitkä johto.",
+    "16|JUOMAT 500 g",
+    "20|VIRVOITUSJUOMA 0,33 l/pl 24-pack (1,46/l)"
+  ],
+  "unverified": [
+    "13|KASSLER n. 2,3 kg",
+    "17|4. JUUSTOVIIPALEET 200–280 g PKT",
+    "20|KETSUPPI 950 g (3,15/kg)"
+  ],
+  "duplicates": [],
+  "auditScope": "Frozen source and automatic parser checks; full printed PDF comparison pending"
+}

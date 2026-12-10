@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "sourceUrl": "https://kcm-lehdet.k-ruoka.fi/loppuviikon_tarjouslehdet/",
+  "publisherUrl": "https://kcm-tarjouslehdet.k-ruoka.fi/100d5h1_tarjouslehti_50LV_KCM/index.html",
+  "pdfUrl": "https://kcm-tarjouslehdet.k-ruoka.fi/100d5h1_tarjouslehti_50LV_KCM/files/extfile/DownloadURL.pdf",
+  "pdfSha256": "aadfbd74d0b61abde440c0a6354e4ab6660bc7995496e1526513baea9a7445b2",
+  "pageCount": 20,
+  "offerCount": 81,
+  "archivedAt": "2026-12-10T03:19:31.685Z",
+  "files": [
+    "leaflet.pdf",
+    "leaflet.json",
+    "parser-evidence.json",
+    "publisher-responses.json"
+  ]
+}
