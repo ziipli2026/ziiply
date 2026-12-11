@@ -15,7 +15,11 @@ def category(name):
 
 def parse(filename):
  data=open(filename,'rb').read();doc=fitz.open(stream=data,filetype='pdf')
- pages=[{'text':p.get_text(),'width':p.rect.width,'height':p.rect.height,'spans':[s for block in p.get_text('dict')['blocks'] for line in block.get('lines',[]) for s in line['spans']]} for p in doc]
+ pages=[]
+ for page in doc:
+  blocks=page.get_text('dict')['blocks']
+  spans=[{**span,'block':index} for index,block in enumerate(blocks) for line in block.get('lines',[]) for span in line['spans']]
+  pages.append({'text':page.get_text(),'width':page.rect.width,'height':page.rect.height,'spans':spans})
  return parse_pages(pages,hashlib.sha256(data).hexdigest())
 
 def parse_pages(pages,digest):
@@ -58,11 +62,23 @@ def parse_pages(pages,digest):
    normal=re.search(r'Norm\.\s*(\d+[,.]\d{2}(?:[–-]\d+[,.]\d{2})?)(?:/(kpl|pkt|kg))?',context)
    unit=re.search(r'\((\d+[,.]\d{2}(?:[–-]\d+[,.]\d{2})?)/(kg|l)\)',context)
    size=re.search(r'(\d+(?:[,.]\d+)?(?:[–-]\d+(?:[,.]\d+)?)?\s*(?:g|kg|ml|l))\b',t['name'])
+   if not size:
+    for detail in details:
+     size=re.fullmatch(r'(?:n\.\s*)?(?:\d+\s*%\s*)?(\d+(?:[,.]\d+)?(?:[–-]\d+(?:[,.]\d+)?)?\s*(?:g|kg|ml|l))',detail['text'].strip())
+     if size:break
    quantity=[s for s in spans if 'Digital' in s['font'] and re.fullmatch(r'\d+\s+(kpl|pkt|ps|rs)',s['text'].strip(),re.I) and abs(s['bbox'][0]-wx)<whole['size'] and wy-25<s['bbox'][1]<wy+12]
    if len(quantity)>1:raise ValueError('Ambiguous multi-buy quantity')
    q=re.fullmatch(r'(\d+)\s+(\w+)',quantity[0]['text'].strip()) if quantity else None
    kilo=any(s['text'].strip().lower()=='kilo' and 'Digital' in s['font'] and abs(s['bbox'][0]-wx)<whole['size'] and wy<s['bbox'][1]<wy+whole['size'] for s in spans)
-   restrictions=[s['text'].strip() for s in spans if s['text'].strip().startswith('Enintään') and t['x']<=s['bbox'][0]<t['x']+.25*p['width'] and wy+whole['size']*.6<s['bbox'][1]<wy+whole['size']+15]
+   restriction_starts=[span for span in spans if span['text'].strip().startswith('Enintään') and (
+    span in details or
+    (t['x']<=span['bbox'][0]<t['x']+.25*p['width'] and wy+whole['size']*.6<span['bbox'][1]<wy+whole['size']+15)
+   )]
+   restrictions=[]
+   for start in restriction_starts:
+    block=start.get('block')
+    restriction=' '.join(span['text'].strip() for span in spans if block is not None and span.get('block')==block and span['bbox'][1]>=start['bbox'][1]).strip() if block is not None else start['text'].strip()
+    if 'talous' in restriction:restrictions.append(restriction)
    offer_price=int(whole['text'])+int(cents[0]['text'])/100
    offers.append({'id':f'eurospar:{issue_id}:{page_number}:{ti+1}','name':name.lower(),'category':category(name),'offerPrice':offer_price,'priceBasis':'multi-buy-total' if q else 'per-kg' if kilo else 'single-unit','multiUnit':{'quantity':int(q[1]),'unit':q[2]} if q else None,'normalPrice':normal[1] if normal else None,'normalUnit':normal[2] if normal else None,'unitPrice':unit[1] if unit else None,'unitPriceUnit':unit[2] if unit else None,'size':size[1] if size else None,'packCount':None,'discountPercent':None,'restriction':' '.join(restrictions) or None,'isWeightedProduct':kilo,'offerUnit':'kg' if kilo else None,'eans':[],'identityStatus':'leaflet-only','identityReason':'Publisher PDF; EAN not inferred','chain':'EUROSPAR','storeType':'EUROSPAR','source':'EUROSPAR tarjouslehti','issue':issue_id,'validFrom':validity['from'],'validTo':validity['to'],'stores':stores,'page':page_number,'sourceEvidence':{'pdfSha256':digest,'heading':[t['x'],t['y']],'price':list(whole['bbox'])}})
   if len(used)!=len(titles):
