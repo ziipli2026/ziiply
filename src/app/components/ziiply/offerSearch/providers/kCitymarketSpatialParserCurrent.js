@@ -7,7 +7,7 @@ import {recoverOverprintedHeadingPrice,verifiedOwnedPublisherOverprint} from './
 import {resolvePrintedPriceBasis,printedDepositPack} from './kCitymarketPrintedPriceBasis.js';
 import {repairPrintedCard} from './kCitymarketPrintedCardRepair.js';
 import {recover42AVPrintedCampaignRows} from './kCitymarket42AVCampaignRecovery.js';
-import {reattachDetachedPackage,recoverCountedPackPrice,recoverDatedWeightCards,recoverCompactDatedWeightCard,recoverJoinedDrinkOffers,recoverSharedSizeWholePrice,recoverWrappedCountedAlternatives,resolveRecoveredPrintedPrice,resolvePrintedCountedTransaction,resolveLargePrintedWeightPrice,resolvePrintedSachetPacket,resolvePrintedSingleWithReference} from './kCitymarketDetachedPackage.js';
+import {reattachDetachedPackage,recoverCountedPackPrice,recoverDatedWeightCards,recoverCompactDatedWeightCard,recoverHeroPackagePrice,recoverJoinedDrinkOffers,recoverSharedSizeWholePrice,recoverWrappedCountedAlternatives,resolveRecoveredPrintedPrice,resolvePrintedCountedTransaction,resolveLargePrintedWeightPrice,resolvePrintedSachetPacket,resolvePrintedSingleWithReference} from './kCitymarketDetachedPackage.js';
 import {rejectUnownedMixedSetPercentage,resolveAlignedStandalonePercentage,recoverWrappedPercentageCards,resolveExplicitTitleMultibuy,mergeVerifiedSharedPrintedAlternatives} from './kCitymarketProductRows.js';
 import {verifiedPrintedBundle,verifiedMissingCents,verifiedDepositPack,verifiedMergedEuroCents,verifiedCompoundOfferCount,verifiedOwnedUnitRate,verifiedDecimalBundle,verifiedLargeHeadlineBundle,verifiedSplitAcrossCardsSingle} from './kCitymarketPrintedBundleProof.js';
 // Publisher coordinates, rather than PDF reading order, define price ownership.
@@ -1767,7 +1767,18 @@ out.rows=out.rows.map(row=>{
   if(prices.length===1)return {...row,spatialResolved:{value:prices[0],quantity:null,unit:null,
    source:'owned-ranged-package-single-price',sanity:'pass',confidence:'high'}};
  }
- return recoverCompactDatedWeightCard(row,boxes);
+ const anchor=row.debugCardAnchor;
+ if(anchor&&row.spatialResolved?.source==='owned-printed-total-and-count-label'&&/^JUOMAT\s+\d/i.test(row.title)){
+  const ownWords=[...new Map(boxes.filter(b=>Math.abs(b.left-anchor.left)<.002&&
+   anchor.top-b.top>.008&&anchor.top-b.top<.038&&/^\p{Lu}[\p{L}-]{2,}$/u.test(b.text)&&
+   b.height>=.012&&b.height<.017).map(b=>[b.top+':'+b.text,b])).values()].sort((a,b)=>a.top-b.top);
+  const immediate=ownWords.at(-1), brands=ownWords.filter(b=>/^\p{Lu}\p{Ll}+$/u.test(b.text));
+  if(immediate&&anchor.top-immediate.top<.014&&brands.length===1&&brands[0].top<immediate.top&&
+   Math.abs(brands[0].height-anchor.height)>.001){
+   return {...row,title:ownWords.map(b=>b.text).join(' ')+' '+row.title};
+  }
+ }
+ return recoverHeroPackagePrice(recoverCompactDatedWeightCard(row,boxes),boxes);
 });
 return out;
 }

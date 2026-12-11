@@ -54,9 +54,52 @@ export function resolveRecoveredPrintedPrice(row, boxes) {
   return {...row, spatialResolved: proofs[0], debugRecoveredPrintedPrice: proofs[0], debugReplacedConflictingPrice: row.spatialResolved};
 }
 
+// A purchase badge can have its unit split across separate text boxes.
+function splitPacketLabels(boxes) {
+ return boxes.flatMap(start => {
+  if(start.text!=='P'||start.height<.014||start.height>=.02)return [];
+  const suffix=boxes.filter(b=>/^K[-–]?T$/.test(b.text)&&
+   Math.abs(b.top-start.top)<.002&&Math.abs(b.left-start.left-start.width)<.004);
+  return suffix.length===1?[{...start,text:'PKT'}]:[];
+ });
+}
+
+export function recoverHeroPackagePrice(row, rawBoxes) {
+ const anchor=row.debugCardAnchor;
+ const size=String(row.title).match(/(\d+(?:[,.]\d+)?)\s*(kg|g)\s*tai\s*(\d+(?:[,.]\d+)?)\s*(kg|g)(?![a-z])/i);
+ if(!anchor||anchor.height<.03||row.spatialResolved||!size)return row;
+ const weight=(n,u)=>Number(n.replace(',','.'))*(u.toLowerCase()==='g'?.001:1);
+ const weights=[weight(size[1],size[2]),weight(size[3],size[4])].sort((a,b)=>a-b);
+ const boxes=[...new Map(rawBoxes.map(b=>[JSON.stringify(b),b])).values()];
+ const rates=boxes.filter(b=>/^\(\d{1,2}$/.test(b.text)&&Math.abs(b.left-anchor.left)<.008&&
+  b.top>anchor.top&&b.top-anchor.top<.10).flatMap(first=>{
+  const line=boxes.filter(b=>Math.abs(b.top-first.top)<.001&&b.left>first.left&&b.left-first.left<.11)
+   .sort((a,b)=>a.left-b.left).map(b=>b.text).join(' ');
+  const range=line.match(/^(\d{2})[–-](\d{1,2}) (\d{2})\/kg\)/i);
+  return range?[[Number(first.text.slice(1)+'.'+range[1]),Number(range[2]+'.'+range[3])]]:[];
+ });
+ const proofs=new Map();
+ for(const cents of boxes.filter(b=>/^\d{2}$/.test(b.text)&&b.height>=.06&&b.height<.11&&b.left<anchor.left&&anchor.left-b.left<.22&&Math.abs(b.top-anchor.top)<.04)){
+  if(!boxes.some(b=>b.text==='KPL'&&b.left>=cents.left&&b.left<cents.left+cents.width&&b.top-cents.top>.05&&b.top-cents.top<.10))continue;
+  const euros=boxes.filter(b=>/^\d{1,3}$/.test(b.text)&&b.height>.12&&b.left<cents.left&&cents.left-b.left<.12&&cents.top>b.top&&cents.top-b.top<.08);
+  for(const glyph of euros)for(const digit of glyph.text){
+   const value=Number(digit+'.'+cents.text);
+   const rate=rates.find(([min,max])=>Math.abs(value-min*weights[1])<.015&&Math.abs(value-max*weights[0])<.015);
+   if(rate)proofs.set(value,{value,rate});
+  }
+ }
+ if(proofs.size!==1)return row;
+ const {value,rate}=proofs.values().next().value;
+ return {...row,title:row.title.replace(size[0],size[1]+' '+size[2]+' tai '+size[3]+' '+size[4]+' ' ).trim(),
+  package:{min:weights[0],max:weights[1],raw:size[1]+' '+size[2]+' tai '+size[3]+' '+size[4]},
+  unitPrice:{min:rate[0],max:rate[1],raw:'owned /kg'},
+  spatialResolved:{value,quantity:null,unit:'KPL',source:'owned-hero-price-and-package-rates',sanity:'pass',confidence:'high'}};
+}
+
 export function resolvePrintedCountedTransaction(row,rawBoxes){
  const a=row.debugCardAnchor;if(!a)return null;
  const boxes=[...new Map(rawBoxes.map(b=>[`${b.text}:${b.left}:${b.top}:${b.width}:${b.height}`,b])).values()];
+ boxes.push(...splitPacketLabels(boxes));
  const euros=boxes.filter(b=>/^\d{1,2}[.,-]?$/.test(b.text)&&b.height>=.045&&b.height<.075&&
   b.left>a.left+.10&&b.left<a.left+.29&&Math.abs(b.top-a.top)<.04);
  const combined=[];
@@ -77,10 +120,26 @@ export function resolvePrintedCountedTransaction(row,rawBoxes){
    if(counts.length!==1||Number(counts[0].text)<2||Number(counts[0].text)>12)continue;
    const cents=boxes.filter(b=>/^\d{2}$/.test(b.text)&&b.height>=.02&&b.height<.035&&
     Math.abs(b.left-e.left-e.width)<.006&&b.top>=e.top&&b.top-e.top<.014);
-   const values=[...new Set(cents.map(b=>b.text))];if(values.length>1)continue;
-   const value=Number(e.text.replace(/[.,-]/g,''))+(values.length?Number(values[0])/100:0);
    const q=Number(counts[0].text),pk=row.package,rate=row.unitPrice;
-   const arithmetic=pk&&rate&&Math.abs(pk.min*rate.max*q-value)<.04&&Math.abs(pk.max*rate.min*q-value)<.04;
+   const eurosValue=Number(e.text.replace(/[.,-]/g,''));
+   const confirmsAmount=value=>pk&&rate&&Math.abs(pk.min*rate.max*q-value)<.04&&Math.abs(pk.max*rate.min*q-value)<.04;
+   const fragments=boxes.filter(b=>/^\d$/.test(b.text)&&b.height>=.02&&b.height<.035&&
+    b.top>=e.top&&b.top-e.top<.014&&b.left>e.left&&b.left-e.left<.055);
+   for(const first of fragments){
+    if(Math.abs(first.left-e.left-e.width)>=.006)continue;
+    for(const second of fragments.filter(b=>Math.abs(b.top-first.top)<.001&&b.left>first.left&&
+     Math.abs(b.left-first.left-first.width)<.003)){
+     const text=first.text+second.text;
+     if(confirmsAmount(eurosValue+Number(text)/100))cents.push({...first,text});
+    }
+   }
+   if(e.width>.10)for(const fragment of boxes.filter(b=>/^\d{2}$/.test(b.text)&&
+    b.height>=.02&&b.height<.035&&b.left-e.left>.01&&b.left-e.left<.035&&b.top>=e.top&&b.top-e.top<.014)){
+    if(confirmsAmount(eurosValue+Number(fragment.text)/100))cents.push(fragment);
+   }
+   const values=[...new Set(cents.map(b=>b.text))];if(values.length>1)continue;
+   const value=eurosValue+(values.length?Number(values[0])/100:0);
+   const arithmetic=confirmsAmount(value);
    if(!values.length&&!/[.,-]/.test(e.text)&&!arithmetic&&!boxes.some(b=>/^[-–.]$/.test(b.text)&&b.height>=.04&&
     Math.abs(b.left-e.left-e.width)<.03&&Math.abs(b.top-e.top)<.018))continue;
    proofs.push({value,quantity:q,unit:compact?compact[2]:u.text,source:'owned-printed-total-and-count-label',sanity:'pass',confidence:'high'});
