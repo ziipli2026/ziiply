@@ -1,3 +1,4 @@
+import week50 from "./eurospar-50-26-images.json";
 import national from "./eurospar-49-26-images.json";
 import localFirst from "./eurospar-mantsala-images-1.json";
 import localSecond from "./eurospar-mantsala-images-2.json";
@@ -8,7 +9,8 @@ const localImages: Record<string, string> = { ...localFirst, ...localSecond };
 const localDigest = localFeed.offers[0].sourceEvidence.pdfSha256;
 
 export function leafletOfferImage(id: string, pdfSha256?: string): string | undefined {
-  const images = pdfSha256 === national.pdfSha256 ? nationalImages :
+  const images: Record<string, string> | undefined = pdfSha256 === week50.pdfSha256 ? week50.images :
+    pdfSha256 === national.pdfSha256 ? nationalImages :
     pdfSha256 === localDigest ? localImages : undefined;
   return images && Object.hasOwn(images, id) ? images[id] : undefined;
 }
