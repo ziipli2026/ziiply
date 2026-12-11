@@ -40,6 +40,7 @@ export async function POST(req:NextRequest){
     if(!station.length)return NextResponse.json({error:"Asemaa ei löytynyt."},{status:400});
     const stationLocation=validateFuelStationLocation(body.mode,evidence,station[0] as {latitude:number;longitude:number},body.stationSelectedManually===true);
     if(!stationLocation.ok)return NextResponse.json({error:stationLocation.error,distanceM:stationLocation.distanceM,maxDistanceM:fuelPhotoStationDistanceLimit(fuelPhotoEvidenceLocation(body.mode,evidence))},{status:409});
+    const requiresLocationReview=!manual && stationLocation.distanceM===null;
     // Retain only the newest price per station and fuel type. Ignore stale submissions.
     const newest=await sql`SELECT fuel_type,MAX(observed_at) AS latest FROM ziiply_fuel_price_observations WHERE source_station_id=${stationId} AND source <> 'tankkaus.com' AND id NOT IN (1840,1841,1845,1846,1847) GROUP BY fuel_type`;
     const latestByFuel=new Map(newest.map(row=>[String(row.fuel_type),new Date(String(row.latest)).getTime()]));
@@ -85,14 +86,14 @@ export async function POST(req:NextRequest){
       if((prior!=null && Math.abs(price-prior)>1 && relativeToPrior>0.40)
          || relativeToNational>0.80 || relativeToRegional>0.80){
         rejected.push(fuel);delete currentPrices[key];
-      }else if(relativeToPrior>0.15 || (prior!=null && Math.abs(price-prior)>1)
+      }else if(requiresLocationReview || relativeToPrior>0.15 || (prior!=null && Math.abs(price-prior)>1)
          ||relativeToRegional>0.20 ||relativeToNational>0.20){
         pending.push(fuel);delete currentPrices[key];
       }
     }
     const verifiedGps=manual?null:fuelPhotoEvidenceLocation(body.mode,evidence);
     const rows=await sql`INSERT INTO ziiply_user_fuel_reports(id,source_station_id,observed_at,prices,photo_data_url,gps_latitude,gps_longitude,gps_accuracy_m,metadata)
-      VALUES(${body.id}::uuid,${stationId},${new Date(date).toISOString()}::timestamptz,${JSON.stringify(prices)}::jsonb,${body.photo},${verifiedGps?.lat??null},${verifiedGps?.lon??null},${verifiedGps?.accuracy??null},${JSON.stringify({mode:body.mode,timeSource:body.timeSource,locationSource:body.locationSource,evidence,comparison,stationSelectedManually:body.stationSelectedManually===true,conflictConfirmed:body.conflictConfirmed===true})}::jsonb)
+      VALUES(${body.id}::uuid,${stationId},${new Date(date).toISOString()}::timestamptz,${JSON.stringify(prices)}::jsonb,${body.photo},${verifiedGps?.lat??null},${verifiedGps?.lon??null},${verifiedGps?.accuracy??null},${JSON.stringify({mode:body.mode,timeSource:body.timeSource,locationSource:body.locationSource,evidence,comparison,requiresLocationReview,stationSelectedManually:body.stationSelectedManually===true,conflictConfirmed:body.conflictConfirmed===true})}::jsonb)
       ON CONFLICT(id) DO NOTHING RETURNING id`;
     // Publish independently validated fuel types immediately. Keep the report for audit.
     // Do not overwrite a newer observation for the same station and fuel.
@@ -122,7 +123,7 @@ export async function POST(req:NextRequest){
     if(rows.length){
       await sql`UPDATE ziiply_user_fuel_reports SET status=${pending.length?"pending_review":rejected.length?"rejected":accepted?"accepted":"rejected"} WHERE id=${body.id}::uuid AND status='pending_review'`;
     }
-    if(typeof body.learningToken==='string' && /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(body.learningToken)){
+    if(!requiresLocationReview && typeof body.learningToken==='string' && /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(body.learningToken)){
       try{const saved=await sql`SELECT prices FROM ziiply_user_fuel_reports WHERE id=${body.id}::uuid`;await recordFuelPhotoCorrection(body.id,body.learningToken,saved[0].prices,body.id);}catch(e){console.error('fuel-photo-learning feedback',e instanceof Error?e.message:'failed');}
     }
     return NextResponse.json({ok:true,id:body.id,status:pending.length?"pending_review":rejected.length?"rejected":accepted?"accepted":"rejected",pending,rejected,published,duplicate:rows.length===0,environment:database.production?"production":"test"});

@@ -331,8 +331,10 @@ export default function DesktopFuelPhotoReport({onClose,embedded=false}:{onClose
     finally{const worker=workerRef.current;workerRef.current=null;if(worker)await worker.terminate().catch(()=>{});if(alive.current)setBusy(false);logDebug("read-photo-finished",{});}
   }
   async function submit(){
-    if((conflict.reasons.length>0&&!conflictConfirmed) || (mode!=="manual"&&!photo) || !stationId || !validateFuelPrices(prices)){setError("Tarkista kuva, asema, havaintoaika ja vähintään yksi hinta.");return;}
-    const date=new Date(exifInstant.current||observed);if(!observed || !Number.isFinite(date.getTime()) || date.getTime()>Date.now()+60000){setError("Havaintoaika ei saa olla tulevaisuudessa.");return;}
+    if(observationTimeError){setError(observationTimeError);return;}
+    if(stationLocationError){setError(stationLocationError);return;}
+    if((conflict.reasons.length>0&&!conflictConfirmed) || (mode!=="manual"&&!photo) || !stationId || !validateFuelPrices(prices)){setError("Tarkista kuva, asema ja vähintään yksi hinta.");return;}
+    const date=new Date(exifInstant.current||observed);
     setBusy(true);setError("");setStatus("Lähetetään hintailmoitusta…");
     try{
       const response=await fetch("/api/fuel/reports",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:requestId.current,stationId,prices,photo,observedAt:date.toISOString(),gps,mode,timeSource,locationSource,evidence,conflictConfirmed,stationSelectedManually:stationChoiceEdited.current,confirmed:true,learningToken:learningToken.current||undefined})});
@@ -345,21 +347,16 @@ export default function DesktopFuelPhotoReport({onClose,embedded=false}:{onClose
   const stationLocation=selectedStation?validateFuelStationLocation(mode,evidence,selectedStation,stationChoiceEdited.current):null;
   const stationLocationError=stationLocation&&!stationLocation.ok?stationLocation.error:'';
   const observedInstant=Date.parse(exifInstant.current||observed);
-  const validObserved=Boolean(observed)&&Number.isFinite(observedInstant)&&observedInstant<=Date.now()+60000;
+  const observationTimeError=!observed || !Number.isFinite(observedInstant)
+    ? mode==="manual"?"Anna havaintopäivä ja kellonaika.":"Anna kuvan ottopäivä ja kellonaika."
+    : observedInstant>Date.now()+60000?"Valittu aika ei saa olla tulevaisuudessa.":"";
+  const validObserved=!observationTimeError;
   const priceLabels={diesel:"Diesel",price95:"95 E10",price98:"98 E5"} as const;
   const invalidPrices=(Object.keys(priceLabels) as (keyof typeof priceLabels)[]).filter(key=>{
     const raw=prices[key];if(!String(raw??"").trim())return false;
     const value=Number(String(raw).replace(",","."));
     return !Number.isFinite(value)||value<0.5||value>5;
   });
-  const missingReasons=[
-    ...(!stationId?["Valitse kuvassa oleva asema."]:[]),
-    ...(stationLocationError?[stationLocationError]:[]),
-    ...(!validObserved?["Tarkista kuvausaika."]:[]),
-    ...(invalidPrices.length?["Korjaa virheelliset hinnat: "+invalidPrices.map(key=>priceLabels[key]).join(", ")+" (sallittu 0,50–5,00 €/l)."]:[]),
-    ...(!invalidPrices.length&&!validateFuelPrices(prices)?["Anna vähintään yksi polttoainehinta."]:[]),
-    ...(conflict.reasons.length>0&&!conflictConfirmed?["Vahvista kuvan sijainti- tai aikapoikkeama."]:[])
-  ];
   return createPortal(<div className={embedded ? "fixed inset-0 z-[99999] flex items-center justify-center bg-transparent p-0" : "fixed inset-0 z-[99999] flex items-center justify-center bg-black/40 p-1.5 sm:p-2"} onKeyDown={e=>{if(e.key==="Escape")onClose();if(e.key==="Tab"){const items=dialogRef.current?.querySelectorAll<HTMLElement>('button:not(:disabled),input:not(:disabled),select:not(:disabled),summary');if(!items?.length)return;const first=items[0],last=items[items.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}}}>
     <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="fuel-report-title" className="flex h-full max-h-full min-h-0 w-full max-w-[720px] flex-col rounded-[20px] border-[3px] border-[#17573c] bg-[#fff4cf] p-2 shadow-2xl sm:h-full sm:rounded-[28px] sm:p-3">
       <header className="relative mb-0 flex shrink-0 items-center justify-center rounded-t-[16px] bg-[#fff4cf] px-12 py-2"><h2 id="fuel-report-title" className="text-center text-lg font-black text-[#174c35] sm:text-xl">Ilmoita polttoainehintoja</h2><button ref={closeRef} type="button" onClick={onClose} aria-label="Sulje hintailmoitus" className="absolute right-0 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border-[3px] border-[#17573c] bg-[#754322] text-2xl font-bold leading-none text-white shadow-sm">×</button></header>
@@ -398,10 +395,10 @@ export default function DesktopFuelPhotoReport({onClose,embedded=false}:{onClose
                 {selectedStation&&!editing&&<p className="text-center text-sm font-bold">{selectedStation.chain} · {selectedStation.name}</p>}
                 {!editing&&!priceReview&&validateFuelPrices(prices)&&<div className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-center">{([['diesel','Diesel'],['price95','95 E10'],['price98','98 E5']] as const).filter(([key])=>prices[key]).map(([key,label])=><p key={key} className="text-sm">{label} <strong className="text-lg">{prices[key]} €/l</strong></p>)}</div>}
                 {observed&&!editing&&<p className="text-center text-xs text-[#e5ddc6]">{new Date(exifInstant.current||observed).toLocaleString("fi-FI",{dateStyle:"short",timeStyle:"short"})}</p>}
-                {stationId&&selectedStation&&mode!=="manual"&&<div className="rounded-xl border border-[#8bb56d] bg-[#e3edc9] p-3 text-center text-sm font-bold text-[#174c35]">✓ Asema tunnistettu<div>{selectedStation.name}</div><div className="text-xs font-normal">{selectedStation.address}</div></div>}
-                {(mode==="manual"||!stationId)&&<label className="block text-sm font-bold">{mode==="manual"?"Valitse asema":"Kuvattua asemaa ei tunnistettu. Valitse asema."}<select value={stationId} disabled={!stations.length||locating} onChange={e=>{stationChoiceEdited.current=true;setStationId(e.target.value);setConflictConfirmed(false);}} className={input}><option value="">{mode==="manual"?"Valitse asema (lähin ensin)":"Valitse kuvassa oleva asema"}</option>{stations.map((s,i)=><option key={s.id} value={s.id}>{mode==="manual"&&i===0?"Lähin · ":""}{s.chain} · {s.name} · {s.address}{mode==="manual"&&gps?` · ${fuelDistanceKm(gps.lat,gps.lon,s.latitude,s.longitude).toLocaleString("fi-FI",{maximumFractionDigits:2})} km`:""}</option>)}</select></label>}
+                <label className="block text-sm font-bold">{mode==="manual"?"Valitse asema":"Kuvassa oleva asema"}<select value={stationId} disabled={!stations.length||locating} onChange={e=>{stationChoiceEdited.current=true;setStationId(e.target.value);setConflictConfirmed(false);}} className={input}><option value="">{mode==="manual"?"Valitse asema (lähin ensin)":"Valitse kuvassa oleva asema"}</option>{stations.map((s,i)=><option key={s.id} value={s.id}>{mode==="manual"&&i===0?"Lähin · ":""}{s.chain} · {s.name} · {s.address}{mode==="manual"&&gps?` · ${fuelDistanceKm(gps.lat,gps.lon,s.latitude,s.longitude).toLocaleString("fi-FI",{maximumFractionDigits:2})} km`:""}</option>)}</select></label>
                 {(busy||editing||priceReview||!validateFuelPrices(prices))&&<div><div className="grid grid-cols-3 gap-2">{([['diesel','Diesel'],['price95','95 E10'],['price98','98 E5']] as const).map(([key,label])=><label key={key} className="text-xs font-bold">{label}<input aria-label={`${label} hinta euroa litralta`} inputMode="decimal" placeholder="–" value={prices[key]} onChange={e=>{priceEdits.current[key]=true;setPrices(p=>({...p,[key]:e.target.value}));}} className={`${input} ${invalidPrices.includes(key)?"border-2 border-red-600":""}`}/><span className="mt-1 block min-h-[14px] text-[11px] text-[#ffb8a4]">{invalidPrices.includes(key)?"Virheellinen hinta (0,50–5,00 €/l)":mode!=="manual"&&!busy&&!prices[key]&&Object.values(prices).some(Boolean)?"Syötä käsin":""}</span></label>)}</div></div>}
-                {(editing||!validObserved)&&<label className="flex flex-col items-start gap-1 text-sm font-bold"><span>{mode==="manual"?"Milloin näit hinnat?":"Milloin kuva otettiin?"}</span><input type="datetime-local" value={observed} onChange={e=>{autoTime.current=false;exifInstant.current=null;setObserved(e.target.value);setTimeSource("manual");setConflictConfirmed(false);}} className={`${input} block !w-[40%] min-w-0 max-w-full box-border`}/></label>}
+                {(editing||!validObserved)&&<label className="flex flex-col items-start gap-1 text-sm font-bold"><span>{mode==="manual"?"Milloin näit hinnat?":"Milloin kuva otettiin?"}</span><input type="datetime-local" value={observed} onChange={e=>{autoTime.current=false;exifInstant.current=null;setObserved(e.target.value);setTimeSource("manual");setConflictConfirmed(false);}} aria-invalid={Boolean(!busy&&observationTimeError)} aria-describedby={!busy&&observationTimeError?"fuel-observation-time-error":undefined} className={`${input} block !w-[40%] min-w-0 max-w-full box-border`}/>{!busy&&observationTimeError&&<span id="fuel-observation-time-error" className="text-xs text-[#ffb8a4]">{observationTimeError}</span>}</label>}
+                {mode!=="manual"&&stationLocation?.ok&&stationLocation.distanceM===null&&<p className="text-xs text-[#e5ddc6]">GPS-tieto puuttuu. Ilmoitus lähetetään tarkistettavaksi.</p>}
                 {stationLocationError&&<p role="alert" className="rounded-xl border border-red-600 bg-red-50 p-3 text-sm text-red-900">{stationLocationError}</p>}
                 {conflict.reasons.length>0&&<div role="alert" className="rounded-xl border border-[#bd6b2a] bg-[#ffe6c8] p-3 text-sm text-[#713d1c]"><p className="font-bold">Kuvan ja kuvaushetken tiedot poikkeavat toisistaan.</p>{conflict.reasons.includes("location")&&<p>Sijaintien ero noin {Math.round(conflict.distanceM||0)} m.</p>}{conflict.reasons.includes("time")&&<p>Kuvausaikojen ero noin {Math.round(conflict.timeDifferenceMinutes||0)} min. Käytä aiemmalle kuvalle offline-valintaa.</p>}<label className="mt-2 flex gap-2"><input type="checkbox" checked={conflictConfirmed} disabled={!stationId} onChange={e=>setConflictConfirmed(e.target.checked)}/><span>Vahvistan kuvatun aseman ja kuvausajan.</span></label></div>}
 

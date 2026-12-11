@@ -50,7 +50,10 @@ export function fuelPhotoStationDistanceLimit(location:PhotoLocation|null|undefi
 export function validateFuelStationLocation(mode:string,evidence:PhotoEvidence,station:{latitude:number;longitude:number},stationSelectedManually=false){
  if(mode==='manual')return {ok:true,distanceM:null,error:''};
  const anchors=[evidence.photoGps,...(mode==='online'?[evidence.deviceGps]:[])].filter(validPhotoLocation);
- if(!anchors.length)return {ok:false,distanceM:null,error:'Kuvan sijaintia ei voitu varmistaa. Kuvailmoitusta ei voi tallentaa ilman kuvauspaikan GPS-tietoa.'};
+ if(!anchors.length){
+  if(stationSelectedManually)return {ok:true,distanceM:null,error:''};
+  return {ok:false,distanceM:null,error:'Kuvauspaikan GPS-tieto puuttuu. Valitse kuvassa oleva asema itse.'};
+ }
  if(mode==='offline'&&validPhotoLocation(evidence.photoGps)&&!hasFuelLocationAccuracy(evidence.photoGps)&&!stationSelectedManually)return {ok:false,distanceM:null,error:'Kuvan sijaintitarkkuus ei ole tiedossa. Valitse kuvassa oleva asema itse.'};
  if(anchors.some(p=>hasFuelLocationAccuracy(p)&&p.accuracy>200))return {ok:false,distanceM:null,error:'Kuvauspaikan GPS-tarkkuus ei riitä aseman varmistamiseen. Ota uusi kuva tarkemmalla sijainnilla.'};
  const distanceM=Math.max(...anchors.map(p=>fuelDistanceKm(p.lat,p.lon,Number(station.latitude),Number(station.longitude))*1000));
