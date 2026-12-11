@@ -4,10 +4,10 @@ import {flagMergedPublisherHeadings,mergePackagedHeadingLines,mergeWrappedCampai
 import {restoreSplitPublisherCard} from './kCitymarketSplitPublisherCard.js';
 import {verifyPrintedTransaction} from './kCitymarketPrintedTransactionProof.js';
 import {recoverOverprintedHeadingPrice,verifiedOwnedPublisherOverprint} from './kCitymarketOwnedPublisherOverprints.js';
-import {resolvePrintedPriceBasis} from './kCitymarketPrintedPriceBasis.js';
+import {resolvePrintedPriceBasis,printedDepositPack} from './kCitymarketPrintedPriceBasis.js';
 import {repairPrintedCard} from './kCitymarketPrintedCardRepair.js';
 import {recover42AVPrintedCampaignRows} from './kCitymarket42AVCampaignRecovery.js';
-import {reattachDetachedPackage,recoverCountedPackPrice,recoverDatedWeightCards,recoverJoinedDrinkOffers,recoverSharedSizeWholePrice,recoverWrappedCountedAlternatives,resolveRecoveredPrintedPrice,resolvePrintedCountedTransaction,resolveLargePrintedWeightPrice,resolvePrintedSachetPacket,resolvePrintedSingleWithReference} from './kCitymarketDetachedPackage.js';
+import {reattachDetachedPackage,recoverCountedPackPrice,recoverDatedWeightCards,recoverCompactDatedWeightCard,recoverJoinedDrinkOffers,recoverSharedSizeWholePrice,recoverWrappedCountedAlternatives,resolveRecoveredPrintedPrice,resolvePrintedCountedTransaction,resolveLargePrintedWeightPrice,resolvePrintedSachetPacket,resolvePrintedSingleWithReference} from './kCitymarketDetachedPackage.js';
 import {rejectUnownedMixedSetPercentage,resolveAlignedStandalonePercentage,recoverWrappedPercentageCards,resolveExplicitTitleMultibuy,mergeVerifiedSharedPrintedAlternatives} from './kCitymarketProductRows.js';
 import {verifiedPrintedBundle,verifiedMissingCents,verifiedDepositPack,verifiedMergedEuroCents,verifiedCompoundOfferCount,verifiedOwnedUnitRate,verifiedDecimalBundle,verifiedLargeHeadlineBundle,verifiedSplitAcrossCardsSingle} from './kCitymarketPrintedBundleProof.js';
 // Publisher coordinates, rather than PDF reading order, define price ownership.
@@ -1751,6 +1751,24 @@ out.rows=flagMergedPublisherHeadings(out.rows.filter(row=>!isNonGroceryLeafletTi
 // Only merge adjacent "tai" alternatives if both share a uniquely verified
 // publisher large-font whole-euro/cents price and printed sale unit.
 out.rows=mergeVerifiedSharedPrintedAlternatives(out.rows);
+out.rows=out.rows.map(row=>{
+ const boxes=publicationWordBoxes.get(row.page)||[];
+ const proof=printedDepositPack(row,boxes);
+ if(proof)return {...row,spatialResolved:proof,percentageOffer:null,
+  unitPrice:{min:proof.verifiedUnitRate,max:proof.verifiedUnitRate,raw:'owned /l'}};
+ const size=row.package, rate=unitRange(row.title), current=row.spatialResolved;
+ if(current?.source==='verified-candidate-total-quantity'&&size?.min<size?.max&&rate?.min<rate?.max){
+  // The average of two size/rate ranges is not a valid single-item price.
+  // Both opposite endpoints must independently support the same printed total.
+  const low=size.min*rate.max, high=size.max*rate.min;
+  const prices=[...new Set((row.spatialCandidates||[]).filter(candidate=>
+   candidate.kind==='same-row-euro-cents'&&!candidate.quantity&&candidate.score<.04&&
+   Math.abs(candidate.value-low)<.11&&Math.abs(candidate.value-high)<.11).map(candidate=>candidate.value))];
+  if(prices.length===1)return {...row,spatialResolved:{value:prices[0],quantity:null,unit:null,
+   source:'owned-ranged-package-single-price',sanity:'pass',confidence:'high'}};
+ }
+ return recoverCompactDatedWeightCard(row,boxes);
+});
 return out;
 }
 

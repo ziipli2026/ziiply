@@ -904,6 +904,7 @@ async function fetchKCitymarketOffersFresh(entry=ENTRY):Promise<CitymarketOffer[
       normalPrice,
       unitPrice,
       ...(innocent45AV?{depositAmount:0.20}:{}),
+      ...(resolved?.source === "owned-printed-pack-total-including-deposit" && resolved.depositTotal != null ? {depositAmount:resolved.depositTotal} : {}),
       ...(row.reviewedDeposit!=null?{depositAmount:row.reviewedDeposit}:{}),
       ...(reviewed46LV?.depositAmount!=null?{depositAmount:reviewed46LV.depositAmount}:{}),
       ...(verified45LV?.depositAmount!=null?{depositAmount:verified45LV.depositAmount}:{}),

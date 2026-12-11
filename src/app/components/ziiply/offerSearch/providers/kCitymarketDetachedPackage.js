@@ -158,7 +158,7 @@ export function resolvePrintedSingleWithReference(row, boxes, reference) {
 export function recoverDatedWeightCards(rows, rawBoxes, page) {
  const boxes=[...new Map(rawBoxes.map(b=>[JSON.stringify(b),b])).values()];
  let result=rows;
- for(const date of boxes.filter(b=>b.text==='Voimassa'&&b.height<.014)){
+ for(const date of boxes.filter(b=>/^voimassa$/i.test(b.text)&&b.height<.014)){
   const heading=boxes.filter(b=>Math.abs(b.left-date.left)<.002&&
    date.top-b.top>.007&&date.top-b.top<.024&&b.height>.012&&b.height<.016&&/^\p{Lu}{4,}$/u.test(b.text))
    .sort((a,b)=>b.top-a.top)[0];
@@ -200,6 +200,34 @@ export function recoverDatedWeightCards(rows, rawBoxes, page) {
   }];
  }
  return result;
+}
+
+// A compact dated card may place its validity under the price rather than
+// in the product column. Bind the date to its KG label and align the heading
+// with that same price band before recovering the split euro and cents.
+export function recoverCompactDatedWeightCard(row, rawBoxes) {
+ const anchor=row.debugCardAnchor;
+ if(!anchor||row.package||row.spatialResolved)return row;
+ const boxes=[...new Map(rawBoxes.map(b=>[JSON.stringify(b),b])).values()];
+ const proofs=[];
+ for(const kg of boxes.filter(b=>b.text==='KG'&&b.height<.016&&b.left>anchor.right&&b.left-anchor.right<.14&&b.top-anchor.top>.025&&b.top-anchor.top<.065)){
+  const dates=boxes.filter(b=>/^voimassa$/i.test(b.text)&&b.left<kg.left&&kg.left-b.left<.09&&b.top-kg.top>.01&&b.top-kg.top<.04);
+  for(const date of dates){
+   const parts=boxes.filter(b=>Math.abs(b.top-date.top)<.001&&b.left>=date.left&&b.left-date.left<.13)
+    .sort((a,b)=>a.left-b.left).map(b=>b.text);
+   const from=parts.findIndex(t=>/^\d{1,2}$/.test(t));
+   const range=parts[from+1]?.match(/^[–-](\d{1,2})$/);
+   const month=parts.at(-1);
+   if(from<0||!range||!/^(?:0?[1-9]|1[0-2])$/.test(month)||Number(parts[from])>Number(range[1]))continue;
+   for(const euro of boxes.filter(b=>/^\d{1,2}$/.test(b.text)&&b.height>=.04&&b.left<kg.left&&kg.left-b.left<.055&&kg.top-b.top>.012&&kg.top-b.top<.04)){
+    const cents=boxes.filter(b=>/^\d{2}$/.test(b.text)&&b.height>=.018&&b.height<euro.height*.7&&Math.abs(b.left-euro.left-euro.width)<.007&&Math.abs(b.top-euro.top)<.013);
+    if(cents.length!==1)continue;
+    proofs.push({printedValidity:{from:parts[from]+'.'+month+'.',to:range[1]+'.'+month+'.'},
+     spatialResolved:{value:Number(euro.text+'.'+cents[0].text),quantity:null,unit:'KG',source:'owned-compact-dated-weight-card',sanity:'pass',confidence:'high'}});
+   }
+  }
+ }
+ return proofs.length===1?{...row,...proofs[0]}:row;
 }
 
 // Confirm a whole-euro pack deal against its printed pack count, volume,
