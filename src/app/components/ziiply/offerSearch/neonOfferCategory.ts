@@ -1,6 +1,7 @@
 import { neon } from "@neondatabase/serverless";
 import { isTokmanniSeasoningCategory } from "./tokmanniOfferCategory";
 import { resolveUniqueCatalogIdentity, type CatalogIdentity } from "./catalogIdentityResolver";
+import { classifyUnambiguousOfferForm } from "./sharedProductCategory";
 
 // Exact EAN matches only. Neon is authoritative over legacy title heuristics.
 const labels = new Set(["Kahvi & tee","Maitotuotteet","Liha & makkarat","Kala","Leipomo","Hevi","Juomat","Pakasteet","Valmisruoka","Kuivatuotteet","Makeiset & keksit","Lastenruoat","Lastenhoito","Vitamiinit & ravinteet","Lemmikit","Hygienia & kosmetiikka","Kodinhoito","Koti & vapaa-aika","Muut"]);
@@ -227,9 +228,8 @@ export async function enrichOfferCategoriesFromNeon<T extends Record<string, any
       const matchType = byEan.has(ean) ? "ean" : localIdentity ? "catalog-identity" : null;
       const display = exactPath ? neonOfferDisplayCategory(exactPath) : null;
       if (!display) return offer;
-      // A verified EAN or unique catalog identity is authoritative for every
-      // provider. Never retain a conflicting provider shelf category.
-      const category = display;
+      // An exact EAN identifies the product, while its shelf label can be stale.
+      const category = classifyUnambiguousOfferForm(getName(offer)) ?? display;
       const source = offer.__sourceOfferSearchResult;
       return {
         ...offer, category, categoryPath: category, mainCategory: category,
