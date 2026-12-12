@@ -24,7 +24,9 @@ export default function AdminPage() {
  async function invite(a:Applicant){
   if(!window.confirm("Lähetetäänkö kirjautumiskutsu osoitteeseen "+a.email+"?"))return;
   setChanging(a.id);setNotice("");
-  try {const r=await fetch("/api/beta/admin/invite",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:a.id})});if(!r.ok)throw Error();await refresh();setNotice("Kutsu lähetetty sähköpostiin.");}
+  try {const r=await fetch("/api/beta/admin/invite",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:a.id})});if(!r.ok)throw Error();
+   await refresh().catch(()=>{});
+   setNotice("Kutsu lähetetty sähköpostiin.");}
   catch{setNotice("Kutsun lähetys epäonnistui. Tarkista tilanne ennen uutta yritystä.");}finally{setChanging("");}
  }
  async function shareWhatsApp(a:Applicant){
@@ -58,7 +60,7 @@ export default function AdminPage() {
  <div className="beta-table-scroll"><table className="beta-table"><thead><tr><th>Sähköposti</th><th>WhatsApp</th><th>Kunta</th><th>Profiili</th><th>Tila</th><th>Toiminnot</th></tr></thead><tbody>{applications.map(a=><tr key={a.id}>
  <td data-label="Sähköposti" className="beta-email">{a.email}</td><td data-label="WhatsApp">{a.whatsapp_phone||"—"}</td><td data-label="Kunta">{a.municipality||"—"}</td><td data-label="Profiili">{({household:"Kotitalous",family:"Lapsiperhe",budget:"Hintatietoinen",recipes:"Reseptit",fuel:"Polttoaine",technical:"Tekninen",nutrition:"Ravitsemus"} as Record<string,string>)[a.profile_key]||a.profile_key}</td><td data-label="Tila"><span className={"beta-status beta-status-"+a.status}>{({registered:"Ilmoittautunut",waitlist:"Jonossa",invited:"Kutsuttu",active:"Aktiivinen",withdrawn:"Poistettu"} as Record<string,string>)[a.status]||a.status}</span></td>
  <td data-label="Toiminnot"><div className="beta-actions">
- {["registered","waitlist"].includes(a.status)&&<button className="beta-btn beta-btn-primary" disabled={!!changing} onClick={()=>invite(a)}>Lähetä kutsu</button>}
+ {["registered","waitlist","invited"].includes(a.status)&&<button className="beta-btn beta-btn-primary" disabled={!!changing} onClick={()=>invite(a)}>Lähetä kutsu sähköpostilla</button>}
  {["registered","waitlist","invited","active"].includes(a.status)&&<button className="beta-btn" disabled={!!changing} onClick={()=>shareWhatsApp(a)}>{["registered","waitlist"].includes(a.status)?"Kutsu WhatsAppissa":"Jaa WhatsAppissa"}</button>}
  {a.status==="invited"&&<button className="beta-btn beta-btn-primary" disabled={!!changing} onClick={()=>change(a,"active")}>Aktivoi</button>}
  {["invited","active"].includes(a.status)&&<button className="beta-btn beta-btn-danger" disabled={!!changing} onClick={()=>change(a,"withdrawn")}>Poista käyttöoikeus</button>}

@@ -15,7 +15,7 @@ export async function POST(request:NextRequest) {
  try{body=await request.json();}catch{return NextResponse.json({error:"Invalid body"},{status:400,headers});}
  if(!/^\d+$/.test(body.id||""))return NextResponse.json({error:"Invalid id"},{status:400,headers});
  const id=body.id!;
- const applicants=await sql`SELECT email,status FROM public.ziiply_beta_applications WHERE id=${id}::bigint AND status IN ('registered','waitlist') LIMIT 1`;
+ const applicants=await sql`SELECT email,status FROM public.ziiply_beta_applications WHERE id=${id}::bigint AND status IN ('registered','waitlist','invited') LIMIT 1`;
  if(!applicants.length)return NextResponse.json({error:"Not eligible"},{status:409,headers});
  const token=createBetaToken(),hash=hashBetaToken(token),expires=new Date(Date.now()+BETA_LOGIN_TTL_MS).toISOString();
  const origin=process.env.ZIIPLY_PUBLIC_ORIGIN!;
