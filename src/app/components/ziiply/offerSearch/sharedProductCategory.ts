@@ -8,6 +8,7 @@ const specificGroceryForms: Array<[RegExp, string]> = [
   [/raastesalaat|majoneesisalaat/u, "Valmisruoka"],
   [/(?:muikun|siian|kirjolohen|lohen)\s*mäti/u, "Kala"],
   [/uunifilee/u, "Liha & makkarat"],
+  [/(?:^|\s)\p{L}*(?:leivoskeksi|leivoskeks|täytekeksi|täytekeks)\p{L}*(?=\s|$)/u, "Makeiset & keksit"],
   [/perunalastu|juustosnacks/u, "Makeiset & keksit"],
   [/(?:^|\s)(?:pakaste\p{L}*|pakastettu\p{L}*)(?=\s|$)|duchesseperun|jäätelökak/u, "Pakasteet"],
   [/(?:^|\s)\p{L}*(?:pizza|gratiini|lanttusose|porkkanasose|perunasose|rosolli|kiusaukset|valmisateria|jouluateria|sienisalaatti|punajuurisalaatti|joululaatiko|joululaatikko|lanttulaatiko|lanttulaatikko|porkkanalaatiko|porkkanalaatikko|perunalaatiko|perunalaatikko)\p{L}*(?=\s|$)|(?:peruna|porkkana|lanttu)\s+laatiko\p{L}*/u, "Valmisruoka"],
