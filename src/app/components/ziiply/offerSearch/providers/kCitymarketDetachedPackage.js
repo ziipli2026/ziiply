@@ -289,6 +289,37 @@ export function recoverCompactDatedWeightCard(row, rawBoxes) {
  return proofs.length===1?{...row,...proofs[0]}:row;
 }
 
+// Loose products can have only a heading, origin, translation and KG badge.
+export function recoverLooseWeightOffers(rows, rawBoxes, page) {
+ const boxes=[...new Map(rawBoxes.map(b=>[JSON.stringify(b),b])).values()];
+ const recovered=[];
+ for(const heading of boxes.filter(b=>/^\p{Lu}{4,}$/u.test(b.text)&&b.height>=.016&&b.height<.019)){
+  const details=boxes.filter(b=>Math.abs(b.left-heading.left)<.002&&
+   b.top-heading.top>.009&&b.top-heading.top<.032&&b.height<.015&&/^\p{Lu}\p{Ll}{2,}$/u.test(b.text))
+   .sort((a,b)=>a.top-b.top);
+  if(details.length!==2||details[1].top-details[0].top<.008)continue;
+  if(rows.some(row=>row.page===page&&String(row.title).toUpperCase().split(/\s+/).includes(heading.text)))continue;
+  const proofs=[];
+  for(const kg of boxes.filter(b=>b.text==='KG'&&b.height<.015&&b.left>heading.left&&
+   b.left-heading.left<.19&&b.top-heading.top>=0&&b.top-heading.top<.11)){
+   for(const euro of boxes.filter(b=>/^\d{1,4}$/.test(b.text)&&b.height>=.045&&b.height<.06&&
+    b.left>heading.left&&kg.left-b.left>.012&&kg.left-b.left<.05&&kg.top-b.top>.016&&kg.top-b.top<.037)){
+    if(euro.text.length>=3&&kg.left<euro.left+euro.width){
+     proofs.push({value:Number(euro.text)/100,kg});continue;
+    }
+    const cents=boxes.filter(b=>/^\d{2}$/.test(b.text)&&b.height>=.018&&b.height<euro.height*.7&&
+     Math.abs(b.left-euro.left-euro.width)<.006&&b.top>=euro.top&&b.top-euro.top<.013&&
+     kg.left>=b.left&&kg.left<=b.left+b.width);
+    if(cents.length===1)proofs.push({value:Number(euro.text+'.'+cents[0].text),kg});
+   }
+  }
+  if(proofs.length===1&&proofs[0].value>0)recovered.push({heading,origin:details[0].text,...proofs[0]});
+ }
+ const unambiguous=recovered.filter(candidate=>recovered.filter(other=>other.kg===candidate.kg).length===1);
+ return [...rows,...unambiguous.map(({heading,origin,value})=>({page,title:heading.text+' '+origin,imageAnchor:heading,
+  spatialResolved:{value,quantity:null,unit:'KG',source:'owned-loose-product-kilogram-price',sanity:'pass',confidence:'high'}}))];
+}
+
 // Confirm a whole-euro pack deal against its printed pack count, volume,
 // comparison rate and deposit. Each glyph must sit beside the title column.
 export function recoverCountedPackPrice(row, boxes) {

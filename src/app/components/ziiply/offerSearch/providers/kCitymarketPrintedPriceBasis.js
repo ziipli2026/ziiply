@@ -14,6 +14,79 @@ export function ownedRate(row, boxes, anchor) {
  }
  return row.unitPrice;
 }
+// A mixed set can put its price alongside or below its two item headings.
+export function printedMixedRollSet(row, rawBoxes) {
+ const anchor=row.debugCardAnchor;
+ if(!anchor||!/^WC-PAPERI\s+\d+\s+rl\b/i.test(row.title))return null;
+ const boxes=[...new Map(rawBoxes.map(b=>[JSON.stringify(b),b])).values()];
+ const lineAt=(start,distance)=>boxes.filter(b=>Math.abs(b.top-start.top)<.001&&b.left>=start.left&&
+  b.left-start.left<distance&&Math.abs(b.height-start.height)<.001).sort((a,b)=>a.left-b.left);
+ const rolls=name=>boxes.filter(b=>b.text===name&&Math.abs(b.left-anchor.left)<.003&&
+  b.top>=anchor.top-.002&&b.top-anchor.top<.08).flatMap(b=>{
+   const line=lineAt(b,.13).map(part=>part.text).join(' ');
+   const count=line.match(/\b(\d{1,2}) rl\b/);
+   return count?[Number(count[1])]:[];
+  });
+ const toilet=rolls('WC-PAPERI'),kitchen=rolls('TALOUSPAPERI');
+ if(toilet.length!==1||kitchen.length!==1)return null;
+ const rates=boxes.filter(b=>/^\d{2}\/rl$/.test(b.text)&&b.height<.012&&b.left>=anchor.left&&
+  b.left-anchor.left<.09&&b.top>anchor.top&&b.top-anchor.top<.11).sort((a,b)=>a.top-b.top);
+ if(rates.length!==2)return null;
+ const approx=(toilet[0]*Number(rates[0].text.slice(0,2))+kitchen[0]*Number(rates[1].text.slice(0,2)))/100;
+ const proofs=[];
+ for(const set of boxes.filter(b=>b.text==='SETTI'&&b.left>=anchor.left&&b.left-anchor.left<.30&&
+  b.top-anchor.top>.04&&b.top-anchor.top<.19)){
+  const labels=boxes.filter(b=>/^(?:\d{1,2})?YHTEIS[-–]$/.test(b.text)&&Math.abs(b.left-set.left)<.09&&
+   set.top-b.top>.018&&set.top-b.top<.085);
+  if(labels.length!==1)continue;
+  const label=labels[0];
+  const euros=boxes.filter(b=>/^(?:\d{1,2})(?:YHTEIS[-–])?$/.test(b.text)&&b.height>.045&&
+   b.left<=set.left&&set.left-b.left<.105&&Math.abs(b.top-label.top)<.018);
+  for(const euro of euros){
+   const cents=boxes.filter(b=>/^\d{2}$/.test(b.text)&&b.height>=.02&&b.height<euro.height*.6&&
+    b.left>euro.left&&b.left-euro.left<.10&&b.top>euro.top&&b.top-euro.top<.030);
+   for(const c of cents){
+    const value=Number(euro.text.match(/^\d+/)[0])+Number(c.text)/100;
+    if(Math.abs(value-approx)<=.005*(toilet[0]+kitchen[0])+.01)proofs.push({value,quantity:1,unit:'setti',
+     source:'owned-printed-mixed-roll-set-total',sanity:'pass',confidence:'high'});
+   }
+  }
+ }
+ const prices=unique(proofs);
+ if(prices.length!==1)return null;
+ const name=String(row.title).replace(/\s+ja\s+TALOUSPAPERI.*/i,'');
+ return {...row,title:name+' ja TALOUSPAPERI '+kitchen[0]+' rl',spatialResolved:prices[0],percentageOffer:null};
+}
+
+// A wide publisher box can contain a price digit from more than one card.
+export function printedCountedItemPack(row,rawBoxes) {
+ const anchor=row.debugCardAnchor;
+ const contents=Number(String(row.title).match(/\b(\d{1,3})\s+kpl\b/i)?.[1]);
+ if(!anchor||!contents||row.spatialResolved)return null;
+ const boxes=[...new Map(rawBoxes.map(b=>[JSON.stringify(b),b])).values()];
+ const rates=boxes.filter(b=>/^\d{2}\/kpl$/.test(b.text)&&b.left>=anchor.left&&b.left-anchor.left<.05&&
+  b.top>anchor.top&&b.top-anchor.top<.05&&b.height<.013);
+ if(rates.length!==1)return null;
+ const rate=Number(rates[0].text.slice(0,2))/100;
+ const proofs=[];
+ for(const euro of boxes.filter(b=>/^(\d)\1$/.test(b.text)&&b.width>.25&&b.height>=.045&&b.height<.065&&
+  b.left-anchor.left>.10&&b.left-anchor.left<.27&&Math.abs(b.top-anchor.top)<.025)){
+  const units=boxes.filter(b=>b.text==='PKT'&&b.height<.02&&b.left-euro.left>.005&&b.left-euro.left<.035&&Math.abs(b.top-euro.top)<.008);
+  const cents=boxes.filter(b=>/^\d{2}$/.test(b.text)&&b.height>=.02&&b.height<.03&&
+   b.left-euro.left>.015&&b.left-euro.left<.04&&b.top-euro.top>.003&&b.top-euro.top<.014);
+  for(const unit of units){
+   const counts=boxes.filter(b=>/^[2-9]$/.test(b.text)&&Math.abs(b.top-unit.top)<.001&&b.left<unit.left&&
+    Math.abs(b.left+b.width-unit.left)<.006);
+   if(counts.length!==1||cents.length!==1)continue;
+   const quantity=Number(counts[0].text),value=Number(euro.text[0]+'.'+cents[0].text);
+   if(Math.abs(value/(quantity*contents)-rate)<=.005)proofs.push({value,quantity,unit:'PKT',
+    source:'owned-printed-count-and-item-rate',sanity:'pass',confidence:'high'});
+  }
+ }
+ const prices=unique(proofs);
+ return prices.length===1?{...row,spatialResolved:prices[0],percentageOffer:null}:null;
+}
+
 function printedSet(row, boxes) {
  const a=row.debugAnchor||row.debugCardAnchor;if(!a)return null;
  const proofs=[];

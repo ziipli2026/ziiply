@@ -4,10 +4,10 @@ import {flagMergedPublisherHeadings,mergePackagedHeadingLines,mergeWrappedCampai
 import {restoreSplitPublisherCard} from './kCitymarketSplitPublisherCard.js';
 import {verifyPrintedTransaction} from './kCitymarketPrintedTransactionProof.js';
 import {recoverOverprintedHeadingPrice,verifiedOwnedPublisherOverprint} from './kCitymarketOwnedPublisherOverprints.js';
-import {resolvePrintedPriceBasis,printedDepositPack} from './kCitymarketPrintedPriceBasis.js';
+import {resolvePrintedPriceBasis,printedDepositPack,printedMixedRollSet,printedCountedItemPack} from './kCitymarketPrintedPriceBasis.js';
 import {repairPrintedCard} from './kCitymarketPrintedCardRepair.js';
 import {recover42AVPrintedCampaignRows} from './kCitymarket42AVCampaignRecovery.js';
-import {reattachDetachedPackage,recoverCountedPackPrice,recoverDatedWeightCards,recoverCompactDatedWeightCard,recoverHeroPackagePrice,recoverJoinedDrinkOffers,recoverSharedSizeWholePrice,recoverWrappedCountedAlternatives,resolveRecoveredPrintedPrice,resolvePrintedCountedTransaction,resolveLargePrintedWeightPrice,resolvePrintedSachetPacket,resolvePrintedSingleWithReference} from './kCitymarketDetachedPackage.js';
+import {reattachDetachedPackage,recoverCountedPackPrice,recoverDatedWeightCards,recoverCompactDatedWeightCard,recoverLooseWeightOffers,recoverHeroPackagePrice,recoverJoinedDrinkOffers,recoverSharedSizeWholePrice,recoverWrappedCountedAlternatives,resolveRecoveredPrintedPrice,resolvePrintedCountedTransaction,resolveLargePrintedWeightPrice,resolvePrintedSachetPacket,resolvePrintedSingleWithReference} from './kCitymarketDetachedPackage.js';
 import {rejectUnownedMixedSetPercentage,resolveAlignedStandalonePercentage,recoverWrappedPercentageCards,resolveExplicitTitleMultibuy,mergeVerifiedSharedPrintedAlternatives} from './kCitymarketProductRows.js';
 import {verifiedPrintedBundle,verifiedMissingCents,verifiedDepositPack,verifiedMergedEuroCents,verifiedCompoundOfferCount,verifiedOwnedUnitRate,verifiedDecimalBundle,verifiedLargeHeadlineBundle,verifiedSplitAcrossCardsSingle} from './kCitymarketPrintedBundleProof.js';
 // Publisher coordinates, rather than PDF reading order, define price ownership.
@@ -1738,6 +1738,7 @@ out.rows=out.rows.map(row=>{
 for (const [page, boxes] of publicationWordBoxes) {
  out.rows = recoverAlignedPriceCards(out.rows, boxes, page);
  out.rows = recoverDatedWeightCards(out.rows, boxes, page);
+ out.rows = recoverLooseWeightOffers(out.rows, boxes, page);
  out.rows = recoverJoinedDrinkOffers(out.rows, boxes, page);
  out.rows = recoverWrappedCountedAlternatives(out.rows, boxes, page);
 }
@@ -1753,6 +1754,8 @@ out.rows=flagMergedPublisherHeadings(out.rows.filter(row=>!isNonGroceryLeafletTi
 out.rows=mergeVerifiedSharedPrintedAlternatives(out.rows);
 out.rows=out.rows.map(row=>{
  const boxes=publicationWordBoxes.get(row.page)||[];
+ const recovered=printedMixedRollSet(row,boxes)??printedCountedItemPack(row,boxes);
+ if(recovered)return recovered;
  const proof=printedDepositPack(row,boxes);
  if(proof)return {...row,spatialResolved:proof,percentageOffer:null,
   unitPrice:{min:proof.verifiedUnitRate,max:proof.verifiedUnitRate,raw:'owned /l'}};
