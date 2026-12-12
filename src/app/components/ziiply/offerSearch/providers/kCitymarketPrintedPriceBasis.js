@@ -108,7 +108,7 @@ export function printedDepositPack(row, boxes) {
  const labels=boxes.filter(b=>b.text.toLowerCase()===count+'-pack'&&b.height>=.012&&b.height<.022&&Math.abs(b.top-anchor.top)<.04&&Math.abs(b.left-anchor.left)<.2);
  const proofs=[];
  for(const label of labels){
-  const starts=boxes.filter(b=>/^Sis\.?$/i.test(b.text)&&b.left<=label.left&&label.left-b.left<.12&&b.top>label.top&&b.top-label.top<.05);
+  const starts=boxes.filter(b=>/^Sis\.?$/i.test(b.text)&&b.left<=label.left&&Math.abs(b.left-anchor.left)<.02&&label.left-b.left<.18&&b.top>label.top&&b.top-label.top<.05);
   for(const start of starts){
    const line=[...new Map(boxes.filter(b=>Math.abs(b.top-start.top)<.001&&b.left>=start.left&&b.left<start.left+.2)
     .map(b=>[b.left+':'+b.text,b])).values()].sort((a,b)=>a.left-b.left);
