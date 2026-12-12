@@ -65,7 +65,6 @@
       "offerUnit": "kg",
       "priceBasis": "PER_KG",
       "unit": "kg",
-      "unitPrice": 0.99,
       "priceText": "0,99 €/kg"
     },
     {
@@ -88,7 +87,6 @@
       "offerUnit": "kg",
       "priceBasis": "PER_KG",
       "unit": "kg",
-      "unitPrice": 6.99,
       "priceText": "6,99 €/kg"
     },
     {
@@ -550,7 +548,6 @@
       "offerUnit": "kg",
       "priceBasis": "PER_KG",
       "unit": "kg",
-      "unitPrice": 2.99,
       "priceText": "2,99 €/kg"
     },
     {
@@ -615,7 +612,6 @@
       "offerUnit": "kg",
       "priceBasis": "PER_KG",
       "unit": "kg",
-      "unitPrice": 6.99,
       "priceText": "6,99 €/kg"
     },
     {
@@ -2153,11 +2149,6 @@
       "offerUnit": "3-pack",
       "priceBasis": "package-total",
       "packageCount": 3,
-      "unit": "l",
-      "depositIncluded": true,
-      "depositTotal": 2.4,
-      "unitPrice": 1.46,
-      "depositSource": "publisher-leaflet-reviewed-50lv",
       "priceText": "11,95 € / 3-pack"
     },
     {
