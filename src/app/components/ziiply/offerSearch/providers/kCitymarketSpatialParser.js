@@ -11,7 +11,7 @@ export async function parseKCitymarketSpatialLeaflet(entry){
  // Other publication periods keep normal live discovery and parsing.
  if(url.toLowerCase().includes('83z6h5o_tarjouslehti_42av_kcm') ||
    (process.env.VERCEL_ENV==='preview'&&process.env.VERCEL_GIT_COMMIT_REF==='preview/mobile-citymarket-42av')){
-  const result=await parseCurrent(archived42AV.entry,async input=>{const r=archived42AV.responses[String(input)];if(!r)throw new Error('42AV archive response missing: '+input);return {ok:true,status:200,url:r.url,text:async()=>r.body};});
+  const result=await parseCurrent(archived42AV.entry,async input=>{const r=archived42AV.responses[String(input)];if(!r)throw new Error('42AV archive response missing: '+input);return {ok:true,status:200,url:r.url,text:async()=>r.body};},{recoverDetachedCards:false});
   return {...result,sourceMode:'immutable-publisher-archive',approvalStatus:'APPROVED-20261012',sourcePdfSha256:'505d253c63c495c310764ddfd9b402224e8a3bcf842e440cf7787ec9ab9cf797'};
  }
  if(url.toLowerCase().includes(APPROVED_41LV_PUBLICATION_ID))return parseApproved41LV(entry);

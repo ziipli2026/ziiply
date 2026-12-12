@@ -7,7 +7,7 @@ import {recoverOverprintedHeadingPrice,verifiedOwnedPublisherOverprint} from './
 import {resolvePrintedPriceBasis,printedDepositPack,printedMixedRollSet,printedCountedItemPack} from './kCitymarketPrintedPriceBasis.js';
 import {repairPrintedCard} from './kCitymarketPrintedCardRepair.js';
 import {recover42AVPrintedCampaignRows} from './kCitymarket42AVCampaignRecovery.js';
-import {reattachDetachedPackage,recoverCountedPackPrice,recoverDatedWeightCards,recoverCompactDatedWeightCard,recoverLooseWeightOffers,recoverHeroPackagePrice,recoverJoinedDrinkOffers,recoverSharedSizeWholePrice,recoverWrappedCountedAlternatives,resolveRecoveredPrintedPrice,resolvePrintedCountedTransaction,resolveLargePrintedWeightPrice,resolvePrintedSachetPacket,resolvePrintedSingleWithReference} from './kCitymarketDetachedPackage.js';
+import {reattachDetachedPackage,recoverCountedPackPrice,recoverDatedWeightCards,recoverCompactDatedWeightCard,recoverLooseWeightOffers,recoverDetachedSizeCards,recoverHeroPackagePrice,recoverJoinedDrinkOffers,recoverSharedSizeWholePrice,recoverWrappedCountedAlternatives,resolveRecoveredPrintedPrice,resolvePrintedCountedTransaction,resolveLargePrintedWeightPrice,resolvePrintedSachetPacket,resolvePrintedSingleWithReference} from './kCitymarketDetachedPackage.js';
 import {rejectUnownedMixedSetPercentage,resolveAlignedStandalonePercentage,recoverWrappedPercentageCards,resolveExplicitTitleMultibuy,mergeVerifiedSharedPrintedAlternatives} from './kCitymarketProductRows.js';
 import {verifiedPrintedBundle,verifiedMissingCents,verifiedDepositPack,verifiedMergedEuroCents,verifiedCompoundOfferCount,verifiedOwnedUnitRate,verifiedDecimalBundle,verifiedLargeHeadlineBundle,verifiedSplitAcrossCardsSingle} from './kCitymarketPrintedBundleProof.js';
 // Publisher coordinates, rather than PDF reading order, define price ownership.
@@ -433,7 +433,7 @@ function restoreUniquePublisherClippedTitle(row,boxes){
   debugRecoveredPublisherTitle:{from:row.title,to:complete}};
 }
 
-export async function parseKCitymarketSpatialLeaflet(ENTRY,fetchImpl=globalThis.fetch){
+export async function parseKCitymarketSpatialLeaflet(ENTRY,fetchImpl=globalThis.fetch,{recoverDetachedCards=true}={}){
  const ft=u=>fetchText(u,fetchImpl);
 const directPublisher=/^https:\/\/kcm-tarjouslehdet\.k-ruoka\.fi\/[^/]+\/index\.html(?:\?.*)?$/i.test(String(ENTRY));
 const e=directPublisher?{url:ENTRY,text:""}:await ft(ENTRY);let leaf=e.url;const dm=e.text.match(/https?:\/\/kcm-tarjouslehdet\.k-ruoka\.fi\/[^"'<> \t\r\n]+\/index\.html/i);if(dm)leaf=dm[0];const l=await ft(leaf);let basic=l.text.match(/href=["']([^"']*files\/basic-html\/index\.html[^"']*)["']/i)?.[1];basic=basic?new URL(basic,l.url).href:l.url.replace(/\/index\.html.*$/,"/files/basic-html/index.html");
@@ -1752,6 +1752,7 @@ out.rows=flagMergedPublisherHeadings(out.rows.filter(row=>!isNonGroceryLeafletTi
 // Only merge adjacent "tai" alternatives if both share a uniquely verified
 // publisher large-font whole-euro/cents price and printed sale unit.
 out.rows=mergeVerifiedSharedPrintedAlternatives(out.rows);
+if(recoverDetachedCards)for(const [page,boxes] of publicationWordBoxes)out.rows=recoverDetachedSizeCards(out.rows,boxes,page);
 out.rows=out.rows.map(row=>{
  const boxes=publicationWordBoxes.get(row.page)||[];
  const recovered=printedMixedRollSet(row,boxes)??printedCountedItemPack(row,boxes);
