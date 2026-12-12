@@ -54,9 +54,52 @@ export function resolveRecoveredPrintedPrice(row, boxes) {
   return {...row, spatialResolved: proofs[0], debugRecoveredPrintedPrice: proofs[0], debugReplacedConflictingPrice: row.spatialResolved};
 }
 
+// A purchase badge can have its unit split across separate text boxes.
+function splitPacketLabels(boxes) {
+ return boxes.flatMap(start => {
+  if(start.text!=='P'||start.height<.014||start.height>=.02)return [];
+  const suffix=boxes.filter(b=>/^K[-–]?T$/.test(b.text)&&
+   Math.abs(b.top-start.top)<.002&&Math.abs(b.left-start.left-start.width)<.004);
+  return suffix.length===1?[{...start,text:'PKT'}]:[];
+ });
+}
+
+export function recoverHeroPackagePrice(row, rawBoxes) {
+ const anchor=row.debugCardAnchor;
+ const size=String(row.title).match(/(\d+(?:[,.]\d+)?)\s*(kg|g)\s*tai\s*(\d+(?:[,.]\d+)?)\s*(kg|g)(?![a-z])/i);
+ if(!anchor||anchor.height<.03||row.spatialResolved||!size)return row;
+ const weight=(n,u)=>Number(n.replace(',','.'))*(u.toLowerCase()==='g'?.001:1);
+ const weights=[weight(size[1],size[2]),weight(size[3],size[4])].sort((a,b)=>a-b);
+ const boxes=[...new Map(rawBoxes.map(b=>[JSON.stringify(b),b])).values()];
+ const rates=boxes.filter(b=>/^\(\d{1,2}$/.test(b.text)&&Math.abs(b.left-anchor.left)<.008&&
+  b.top>anchor.top&&b.top-anchor.top<.10).flatMap(first=>{
+  const line=boxes.filter(b=>Math.abs(b.top-first.top)<.001&&b.left>first.left&&b.left-first.left<.11)
+   .sort((a,b)=>a.left-b.left).map(b=>b.text).join(' ');
+  const range=line.match(/^(\d{2})[–-](\d{1,2}) (\d{2})\/kg\)/i);
+  return range?[[Number(first.text.slice(1)+'.'+range[1]),Number(range[2]+'.'+range[3])]]:[];
+ });
+ const proofs=new Map();
+ for(const cents of boxes.filter(b=>/^\d{2}$/.test(b.text)&&b.height>=.06&&b.height<.11&&b.left<anchor.left&&anchor.left-b.left<.22&&Math.abs(b.top-anchor.top)<.04)){
+  if(!boxes.some(b=>b.text==='KPL'&&b.left>=cents.left&&b.left<cents.left+cents.width&&b.top-cents.top>.05&&b.top-cents.top<.10))continue;
+  const euros=boxes.filter(b=>/^\d{1,3}$/.test(b.text)&&b.height>.12&&b.left<cents.left&&cents.left-b.left<.12&&cents.top>b.top&&cents.top-b.top<.08);
+  for(const glyph of euros)for(const digit of glyph.text){
+   const value=Number(digit+'.'+cents.text);
+   const rate=rates.find(([min,max])=>Math.abs(value-min*weights[1])<.015&&Math.abs(value-max*weights[0])<.015);
+   if(rate)proofs.set(value,{value,rate});
+  }
+ }
+ if(proofs.size!==1)return row;
+ const {value,rate}=proofs.values().next().value;
+ return {...row,title:row.title.replace(size[0],size[1]+' '+size[2]+' tai '+size[3]+' '+size[4]+' ' ).trim(),
+  package:{min:weights[0],max:weights[1],raw:size[1]+' '+size[2]+' tai '+size[3]+' '+size[4]},
+  unitPrice:{min:rate[0],max:rate[1],raw:'owned /kg'},
+  spatialResolved:{value,quantity:null,unit:'KPL',source:'owned-hero-price-and-package-rates',sanity:'pass',confidence:'high'}};
+}
+
 export function resolvePrintedCountedTransaction(row,rawBoxes){
  const a=row.debugCardAnchor;if(!a)return null;
  const boxes=[...new Map(rawBoxes.map(b=>[`${b.text}:${b.left}:${b.top}:${b.width}:${b.height}`,b])).values()];
+ boxes.push(...splitPacketLabels(boxes));
  const euros=boxes.filter(b=>/^\d{1,2}[.,-]?$/.test(b.text)&&b.height>=.045&&b.height<.075&&
   b.left>a.left+.10&&b.left<a.left+.29&&Math.abs(b.top-a.top)<.04);
  const combined=[];
@@ -77,10 +120,26 @@ export function resolvePrintedCountedTransaction(row,rawBoxes){
    if(counts.length!==1||Number(counts[0].text)<2||Number(counts[0].text)>12)continue;
    const cents=boxes.filter(b=>/^\d{2}$/.test(b.text)&&b.height>=.02&&b.height<.035&&
     Math.abs(b.left-e.left-e.width)<.006&&b.top>=e.top&&b.top-e.top<.014);
-   const values=[...new Set(cents.map(b=>b.text))];if(values.length>1)continue;
-   const value=Number(e.text.replace(/[.,-]/g,''))+(values.length?Number(values[0])/100:0);
    const q=Number(counts[0].text),pk=row.package,rate=row.unitPrice;
-   const arithmetic=pk&&rate&&Math.abs(pk.min*rate.max*q-value)<.04&&Math.abs(pk.max*rate.min*q-value)<.04;
+   const eurosValue=Number(e.text.replace(/[.,-]/g,''));
+   const confirmsAmount=value=>pk&&rate&&Math.abs(pk.min*rate.max*q-value)<.04&&Math.abs(pk.max*rate.min*q-value)<.04;
+   const fragments=boxes.filter(b=>/^\d$/.test(b.text)&&b.height>=.02&&b.height<.035&&
+    b.top>=e.top&&b.top-e.top<.014&&b.left>e.left&&b.left-e.left<.055);
+   for(const first of fragments){
+    if(Math.abs(first.left-e.left-e.width)>=.006)continue;
+    for(const second of fragments.filter(b=>Math.abs(b.top-first.top)<.001&&b.left>first.left&&
+     Math.abs(b.left-first.left-first.width)<.003)){
+     const text=first.text+second.text;
+     if(confirmsAmount(eurosValue+Number(text)/100))cents.push({...first,text});
+    }
+   }
+   if(e.width>.10)for(const fragment of boxes.filter(b=>/^\d{2}$/.test(b.text)&&
+    b.height>=.02&&b.height<.035&&b.left-e.left>.01&&b.left-e.left<.035&&b.top>=e.top&&b.top-e.top<.014)){
+    if(confirmsAmount(eurosValue+Number(fragment.text)/100))cents.push(fragment);
+   }
+   const values=[...new Set(cents.map(b=>b.text))];if(values.length>1)continue;
+   const value=eurosValue+(values.length?Number(values[0])/100:0);
+   const arithmetic=confirmsAmount(value);
    if(!values.length&&!/[.,-]/.test(e.text)&&!arithmetic&&!boxes.some(b=>/^[-–.]$/.test(b.text)&&b.height>=.04&&
     Math.abs(b.left-e.left-e.width)<.03&&Math.abs(b.top-e.top)<.018))continue;
    proofs.push({value,quantity:q,unit:compact?compact[2]:u.text,source:'owned-printed-total-and-count-label',sanity:'pass',confidence:'high'});
@@ -158,7 +217,7 @@ export function resolvePrintedSingleWithReference(row, boxes, reference) {
 export function recoverDatedWeightCards(rows, rawBoxes, page) {
  const boxes=[...new Map(rawBoxes.map(b=>[JSON.stringify(b),b])).values()];
  let result=rows;
- for(const date of boxes.filter(b=>b.text==='Voimassa'&&b.height<.014)){
+ for(const date of boxes.filter(b=>/^voimassa$/i.test(b.text)&&b.height<.014)){
   const heading=boxes.filter(b=>Math.abs(b.left-date.left)<.002&&
    date.top-b.top>.007&&date.top-b.top<.024&&b.height>.012&&b.height<.016&&/^\p{Lu}{4,}$/u.test(b.text))
    .sort((a,b)=>b.top-a.top)[0];
@@ -200,6 +259,137 @@ export function recoverDatedWeightCards(rows, rawBoxes, page) {
   }];
  }
  return result;
+}
+
+// A compact dated card may place its validity under the price rather than
+// in the product column. Bind the date to its KG label and align the heading
+// with that same price band before recovering the split euro and cents.
+export function recoverCompactDatedWeightCard(row, rawBoxes) {
+ const anchor=row.debugCardAnchor;
+ if(!anchor||row.package||row.spatialResolved)return row;
+ const boxes=[...new Map(rawBoxes.map(b=>[JSON.stringify(b),b])).values()];
+ const proofs=[];
+ for(const kg of boxes.filter(b=>b.text==='KG'&&b.height<.016&&b.left>anchor.right&&b.left-anchor.right<.14&&b.top-anchor.top>.025&&b.top-anchor.top<.065)){
+  const dates=boxes.filter(b=>/^voimassa$/i.test(b.text)&&b.left<kg.left&&kg.left-b.left<.09&&b.top-kg.top>.01&&b.top-kg.top<.04);
+  for(const date of dates){
+   const parts=boxes.filter(b=>Math.abs(b.top-date.top)<.001&&b.left>=date.left&&b.left-date.left<.13)
+    .sort((a,b)=>a.left-b.left).map(b=>b.text);
+   const from=parts.findIndex(t=>/^\d{1,2}$/.test(t));
+   const range=parts[from+1]?.match(/^[–-](\d{1,2})$/);
+   const month=parts.at(-1);
+   if(from<0||!range||!/^(?:0?[1-9]|1[0-2])$/.test(month)||Number(parts[from])>Number(range[1]))continue;
+   for(const euro of boxes.filter(b=>/^\d{1,2}$/.test(b.text)&&b.height>=.04&&b.left<kg.left&&kg.left-b.left<.055&&kg.top-b.top>.012&&kg.top-b.top<.04)){
+    const cents=boxes.filter(b=>/^\d{2}$/.test(b.text)&&b.height>=.018&&b.height<euro.height*.7&&Math.abs(b.left-euro.left-euro.width)<.007&&Math.abs(b.top-euro.top)<.013);
+    if(cents.length!==1)continue;
+    proofs.push({printedValidity:{from:parts[from]+'.'+month+'.',to:range[1]+'.'+month+'.'},
+     spatialResolved:{value:Number(euro.text+'.'+cents[0].text),quantity:null,unit:'KG',source:'owned-compact-dated-weight-card',sanity:'pass',confidence:'high'}});
+   }
+  }
+ }
+ return proofs.length===1?{...row,...proofs[0]}:row;
+}
+
+// Loose products can have only a heading, origin, translation and KG badge.
+export function recoverLooseWeightOffers(rows, rawBoxes, page) {
+ const boxes=[...new Map(rawBoxes.map(b=>[JSON.stringify(b),b])).values()];
+ const recovered=[];
+ for(const heading of boxes.filter(b=>/^\p{Lu}{4,}$/u.test(b.text)&&b.height>=.016&&b.height<.019)){
+  const details=boxes.filter(b=>Math.abs(b.left-heading.left)<.002&&
+   b.top-heading.top>.009&&b.top-heading.top<.032&&b.height<.015&&/^\p{Lu}\p{Ll}{2,}$/u.test(b.text))
+   .sort((a,b)=>a.top-b.top);
+  if(details.length!==2||details[1].top-details[0].top<.008)continue;
+  if(rows.some(row=>row.page===page&&String(row.title).toUpperCase().split(/\s+/).includes(heading.text)))continue;
+  const proofs=[];
+  for(const kg of boxes.filter(b=>b.text==='KG'&&b.height<.015&&b.left>heading.left&&
+   b.left-heading.left<.19&&b.top-heading.top>=0&&b.top-heading.top<.11)){
+   for(const euro of boxes.filter(b=>/^\d{1,4}$/.test(b.text)&&b.height>=.045&&b.height<.06&&
+    b.left>heading.left&&kg.left-b.left>.012&&kg.left-b.left<.05&&kg.top-b.top>.016&&kg.top-b.top<.037)){
+    if(euro.text.length>=3&&kg.left<euro.left+euro.width){
+     proofs.push({value:Number(euro.text)/100,kg});continue;
+    }
+    const cents=boxes.filter(b=>/^\d{2}$/.test(b.text)&&b.height>=.018&&b.height<euro.height*.7&&
+     Math.abs(b.left-euro.left-euro.width)<.006&&b.top>=euro.top&&b.top-euro.top<.013&&
+     kg.left>=b.left&&kg.left<=b.left+b.width);
+    if(cents.length===1)proofs.push({value:Number(euro.text+'.'+cents[0].text),kg});
+   }
+  }
+  if(proofs.length===1&&proofs[0].value>0)recovered.push({heading,origin:details[0].text,...proofs[0]});
+ }
+ const unambiguous=recovered.filter(candidate=>recovered.filter(other=>other.kg===candidate.kg).length===1);
+ return [...rows,...unambiguous.map(({heading,origin,value})=>({page,title:heading.text+' '+origin,imageAnchor:heading,
+  spatialResolved:{value,quantity:null,unit:'KG',source:'owned-loose-product-kilogram-price',sanity:'pass',confidence:'high'}}))];
+}
+
+// A title without its size in the flattened HTML can still be recovered
+// when three aligned publisher lines prove the name, size and unit rate.
+export function recoverDetachedSizeCards(rows, rawBoxes, page) {
+ const boxes=[...new Map(rawBoxes.map(b=>[JSON.stringify(b),b])).values()];
+ const lineAt=anchor=>boxes.filter(b=>Math.abs(b.top-anchor.top)<.001&&b.left>=anchor.left&&
+  b.left-anchor.left<.15&&Math.abs(b.height-anchor.height)<.001).sort((a,b)=>a.left-b.left)
+  .filter(b=>!boxes.some(other=>other!==b&&other.left<=b.left+.0005&&other.left+other.width>=b.left+b.width-.0005&&
+   other.width>b.width+.001&&Math.abs(other.top-b.top)<.001&&Math.abs(other.height-b.height)<.001))
+  .map(b=>b.text).join(' ');
+ const recovered=[];
+ for(const start of boxes.filter(b=>/^\d/.test(b.text)&&b.height>=.014&&b.height<.019)){
+  const sizeText=lineAt(start);
+  const size=sizeText.match(/^(?:\d+\s*kpl\/)?(\d+(?:[,.]\d+)?)\s*(kg|g|ml|l)$/i);
+  if(!size)continue;
+  const heading=boxes.find(b=>Math.abs(b.left-start.left)<.002&&start.top-b.top>.008&&start.top-b.top<.016&&
+   Math.abs(b.height-start.height)<.001&&/^\p{Lu}{3,}$/u.test(b.text));
+  if(!heading)continue;
+  const title=lineAt(heading);
+  if(!/^[\p{Lu} -]+$/u.test(title)||[...rows,...recovered].some(row=>row.page===page&&String(row.title).toUpperCase().includes(title)))continue;
+  const unit=size[2].toLowerCase(), isMass=/^(?:kg|g)$/.test(unit);
+  const amount=Number(size[1].replace(',','.'))*(/^(?:g|ml)$/.test(unit)?.001:1);
+  const rateProofs=boxes.filter(b=>Math.abs(b.left-start.left)<.002&&b.top-start.top>.009&&b.top-start.top<.019&&b.height<.014)
+   .map(b=>lineAt(b).match(/^\(?(\d{1,2})[, ](\d{2})\/(kg|l)\)?$/i)).filter(Boolean);
+  if(rateProofs.length!==1||rateProofs[0][3]!==(isMass?'kg':'l'))continue;
+  const rate=Number(rateProofs[0][1]+'.'+rateProofs[0][2]);
+  const prices=[];
+  for(const euro of boxes.filter(b=>/^\d{1,2}$/.test(b.text)&&b.height>=.045&&b.height<.06&&
+   b.left-start.left>.12&&b.left-start.left<.26&&Math.abs(b.top-start.top)<.021)){
+   const cents=boxes.filter(b=>/^\d{2}$/.test(b.text)&&b.height>=.02&&b.height<.03&&
+    Math.abs(b.left-euro.left-euro.width)<.006&&b.top-euro.top>.002&&b.top-euro.top<.013);
+   if(cents.length!==1)continue;
+   const value=Number(euro.text+'.'+cents[0].text);
+   if(Math.abs(value-amount*rate)<=amount*.005+.005)prices.push(value);
+  }
+  if(prices.length!==1)continue;
+  const upper=boxes.find(b=>Math.abs(b.left-start.left)<.002&&heading.top-b.top>.008&&heading.top-b.top<.015&&
+   Math.abs(b.height-heading.height)<.001&&/^\p{Lu}{3,}$/u.test(b.text));
+  const recoveredTitle=[upper&&lineAt(upper),title,sizeText.replace(/(\d)(ml|kg|g|l)$/i,'$1 $2')].filter(Boolean).join(' ');
+  recovered.push({page,title:recoveredTitle,imageAnchor:heading,package:{min:amount,max:amount,raw:sizeText},
+   unitPrice:{min:rate,max:rate,raw:'owned /'+rateProofs[0][3]},
+   spatialResolved:{value:prices[0],quantity:null,unit:null,source:'owned-detached-size-and-unit-rate',sanity:'pass',confidence:'high'}});
+ }
+ // The pack size may be expressed as alternative tablet counts.
+ for(const heading of boxes.filter(b=>/^\p{Lu}{5,}$/u.test(b.text)&&b.height>=.014&&b.height<.019)){
+  const first=lineAt(heading);
+  if(!/^[\p{Lu}-]+ \d+ tab\/ps$/u.test(first)||
+   [...rows,...recovered].some(row=>row.page===page&&String(row.title).includes(heading.text)))continue;
+  const continuation=boxes.filter(b=>Math.abs(b.left-heading.left)<.002&&b.top-heading.top>.008&&
+   b.top-heading.top<.016&&Math.abs(b.height-heading.height)<.001).map(lineAt)
+   .find(line=>/\d+ tab\/ps tai \d+ tab\/ps$/i.test(line));
+  if(!continuation)continue;
+  const counts=[...((first+' '+continuation).matchAll(/(\d+) tab\/ps/g))].map(m=>Number(m[1])).sort((a,b)=>a-b);
+  const reference=boxes.filter(b=>Math.abs(b.left-heading.left)<.002&&b.top-heading.top>.02&&
+   b.top-heading.top<.031&&b.height<.013).map(lineAt)
+   .map(line=>line.match(/^(\d+) (\d{2})[-–](\d+) (\d{2})\/kpl$/)).find(Boolean);
+  if(!reference)continue;
+  const low=Number(reference[1]+'.'+reference[2]),high=Number(reference[3]+'.'+reference[4]);
+  const prices=[];
+  for(const euro of boxes.filter(b=>/^\d{1,2}$/.test(b.text)&&b.height>=.075&&b.height<.11&&
+   b.left-heading.left>.15&&b.left-heading.left<.30&&Math.abs(b.top-heading.top)<.045)){
+   const cents=boxes.filter(b=>/^\d{2}$/.test(b.text)&&b.height>=.03&&b.height<.05&&
+    Math.abs(b.left-euro.left-euro.width)<.006&&b.top-euro.top>.006&&b.top-euro.top<.025);
+   if(cents.length!==1)continue;
+   const value=Number(euro.text+'.'+cents[0].text);
+   if(Math.abs(value/counts[0]-high)<=.005&&Math.abs(value/counts.at(-1)-low)<=.005)prices.push(value);
+  }
+  if(prices.length===1)recovered.push({page,title:first+' '+continuation,imageAnchor:heading,
+   spatialResolved:{value:prices[0],quantity:null,unit:'PS',source:'owned-detached-tablet-count-and-rate',sanity:'pass',confidence:'high'}});
+ }
+ return [...rows,...recovered];
 }
 
 // Confirm a whole-euro pack deal against its printed pack count, volume,

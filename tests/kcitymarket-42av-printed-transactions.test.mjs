@@ -97,13 +97,22 @@ test('Frozen 41LV output stays identical when 42AV is parsed between runs',async
   page:x.page,title:x.title,value:p.value??null,quantity:p.quantity??null,unit:p.unit??null,
   percent:x.percentageOffer?.percent??null,package:x.package??null,unitPrice:x.unitPrice??null
  };});
+ // The current parser also recovers a previously omitted loose offer from
+ // the archived geometry. The already approved rows retain their baseline.
+ const check41LV=rows=>{
+  const added=rows.filter(row=>row.spatialResolved?.source==='owned-loose-product-kilogram-price');
+  assert.deepEqual(snapshot(added),[
+   {page:1,title:'BANAANI Ecuador',value:.99,quantity:null,unit:'KG',percent:null,package:null,unitPrice:null},
+  ]);
+  assert.deepEqual(snapshot(rows.filter(row=>!added.includes(row))),baseline);
+ };
  const before=await replay(oldArchive);
- assert.deepEqual(snapshot(before.rows),baseline,'41LV must match its approved baseline before 42AV');
+ check41LV(before.rows);
  const current=await replay(archive);
  assert.equal(current.pageCount,20);
  assert.ok(current.rows.some(r=>r.title==='KORVAPUUSTI 6/360 g'&&r.spatialResolved?.value===2.99));
  const after=await replay(oldArchive);
- assert.deepEqual(snapshot(after.rows),baseline,'42AV must not change approved 41LV results');
+ check41LV(after.rows);
 });
 
 test('42AV frozen publisher preserves original split-title words for targeted repair',()=>{

@@ -14,6 +14,79 @@ export function ownedRate(row, boxes, anchor) {
  }
  return row.unitPrice;
 }
+// A mixed set can put its price alongside or below its two item headings.
+export function printedMixedRollSet(row, rawBoxes) {
+ const anchor=row.debugCardAnchor;
+ if(!anchor||!/^WC-PAPERI\s+\d+\s+rl\b/i.test(row.title))return null;
+ const boxes=[...new Map(rawBoxes.map(b=>[JSON.stringify(b),b])).values()];
+ const lineAt=(start,distance)=>boxes.filter(b=>Math.abs(b.top-start.top)<.001&&b.left>=start.left&&
+  b.left-start.left<distance&&Math.abs(b.height-start.height)<.001).sort((a,b)=>a.left-b.left);
+ const rolls=name=>boxes.filter(b=>b.text===name&&Math.abs(b.left-anchor.left)<.003&&
+  b.top>=anchor.top-.002&&b.top-anchor.top<.08).flatMap(b=>{
+   const line=lineAt(b,.13).map(part=>part.text).join(' ');
+   const count=line.match(/\b(\d{1,2}) rl\b/);
+   return count?[Number(count[1])]:[];
+  });
+ const toilet=rolls('WC-PAPERI'),kitchen=rolls('TALOUSPAPERI');
+ if(toilet.length!==1||kitchen.length!==1)return null;
+ const rates=boxes.filter(b=>/^\d{2}\/rl$/.test(b.text)&&b.height<.012&&b.left>=anchor.left&&
+  b.left-anchor.left<.09&&b.top>anchor.top&&b.top-anchor.top<.11).sort((a,b)=>a.top-b.top);
+ if(rates.length!==2)return null;
+ const approx=(toilet[0]*Number(rates[0].text.slice(0,2))+kitchen[0]*Number(rates[1].text.slice(0,2)))/100;
+ const proofs=[];
+ for(const set of boxes.filter(b=>b.text==='SETTI'&&b.left>=anchor.left&&b.left-anchor.left<.30&&
+  b.top-anchor.top>.04&&b.top-anchor.top<.19)){
+  const labels=boxes.filter(b=>/^(?:\d{1,2})?YHTEIS[-–]$/.test(b.text)&&Math.abs(b.left-set.left)<.09&&
+   set.top-b.top>.018&&set.top-b.top<.085);
+  if(labels.length!==1)continue;
+  const label=labels[0];
+  const euros=boxes.filter(b=>/^(?:\d{1,2})(?:YHTEIS[-–])?$/.test(b.text)&&b.height>.045&&
+   b.left<=set.left&&set.left-b.left<.105&&Math.abs(b.top-label.top)<.018);
+  for(const euro of euros){
+   const cents=boxes.filter(b=>/^\d{2}$/.test(b.text)&&b.height>=.02&&b.height<euro.height*.6&&
+    b.left>euro.left&&b.left-euro.left<.10&&b.top>euro.top&&b.top-euro.top<.030);
+   for(const c of cents){
+    const value=Number(euro.text.match(/^\d+/)[0])+Number(c.text)/100;
+    if(Math.abs(value-approx)<=.005*(toilet[0]+kitchen[0])+.01)proofs.push({value,quantity:1,unit:'setti',
+     source:'owned-printed-mixed-roll-set-total',sanity:'pass',confidence:'high'});
+   }
+  }
+ }
+ const prices=unique(proofs);
+ if(prices.length!==1)return null;
+ const name=String(row.title).replace(/\s+ja\s+TALOUSPAPERI.*/i,'');
+ return {...row,title:name+' ja TALOUSPAPERI '+kitchen[0]+' rl',spatialResolved:prices[0],percentageOffer:null};
+}
+
+// A wide publisher box can contain a price digit from more than one card.
+export function printedCountedItemPack(row,rawBoxes) {
+ const anchor=row.debugCardAnchor;
+ const contents=Number(String(row.title).match(/\b(\d{1,3})\s+kpl\b/i)?.[1]);
+ if(!anchor||!contents||row.spatialResolved)return null;
+ const boxes=[...new Map(rawBoxes.map(b=>[JSON.stringify(b),b])).values()];
+ const rates=boxes.filter(b=>/^\d{2}\/kpl$/.test(b.text)&&b.left>=anchor.left&&b.left-anchor.left<.05&&
+  b.top>anchor.top&&b.top-anchor.top<.05&&b.height<.013);
+ if(rates.length!==1)return null;
+ const rate=Number(rates[0].text.slice(0,2))/100;
+ const proofs=[];
+ for(const euro of boxes.filter(b=>/^(\d)\1$/.test(b.text)&&b.width>.25&&b.height>=.045&&b.height<.065&&
+  b.left-anchor.left>.10&&b.left-anchor.left<.27&&Math.abs(b.top-anchor.top)<.025)){
+  const units=boxes.filter(b=>b.text==='PKT'&&b.height<.02&&b.left-euro.left>.005&&b.left-euro.left<.035&&Math.abs(b.top-euro.top)<.008);
+  const cents=boxes.filter(b=>/^\d{2}$/.test(b.text)&&b.height>=.02&&b.height<.03&&
+   b.left-euro.left>.015&&b.left-euro.left<.04&&b.top-euro.top>.003&&b.top-euro.top<.014);
+  for(const unit of units){
+   const counts=boxes.filter(b=>/^[2-9]$/.test(b.text)&&Math.abs(b.top-unit.top)<.001&&b.left<unit.left&&
+    Math.abs(b.left+b.width-unit.left)<.006);
+   if(counts.length!==1||cents.length!==1)continue;
+   const quantity=Number(counts[0].text),value=Number(euro.text[0]+'.'+cents[0].text);
+   if(Math.abs(value/(quantity*contents)-rate)<=.005)proofs.push({value,quantity,unit:'PKT',
+    source:'owned-printed-count-and-item-rate',sanity:'pass',confidence:'high'});
+  }
+ }
+ const prices=unique(proofs);
+ return prices.length===1?{...row,spatialResolved:prices[0],percentageOffer:null}:null;
+}
+
 function printedSet(row, boxes) {
  const a=row.debugAnchor||row.debugCardAnchor;if(!a)return null;
  const proofs=[];
@@ -25,25 +98,36 @@ function printedSet(row, boxes) {
  }
  const p=unique(proofs);return p.length===1?p[0]:null;
 }
-function printedDepositPack(row, boxes) {
- const m=String(row.title).match(/\b(\d{1,2})-pack\b/i),pk=row.package,rate=row.unitPrice;
+export function printedDepositPack(row, boxes) {
+ const match=String(row.title).match(/\b(\d{1,2})-pack\b/i),pk=row.package;
  const anchor=row.debugCardAnchor||row.debugAnchor;
- if(!m||!pk||!rate||pk.min!==pk.max||rate.min!==rate.max)return null;
- const count=number(m[1]);
- const labels=boxes.filter(b=>new RegExp('^'+count+'-pack$','i').test(b.text)&&b.height>=.012&&b.height<.022&&Math.abs(b.top-anchor.top)<.04&&Math.abs(b.left-anchor.left)<.2).sort((a,b)=>a.left-b.left);
- if(!labels.length)return null;const label=labels[0];
- const starts=boxes.filter(b=>b.text==='Sis'&&b.left<=label.left&&label.left-b.left<.12&&b.top>label.top&&b.top-label.top<.05);
+ if(!match||!pk||!anchor||pk.min!==pk.max||!String(pk.raw).match(/\bl\b/i))return null;
+ const count=number(match[1]);
+ const rate=ownedRate(row,boxes,anchor);
+ if(!rate||rate.min!==rate.max)return null;
+ const labels=boxes.filter(b=>b.text.toLowerCase()===count+'-pack'&&b.height>=.012&&b.height<.022&&Math.abs(b.top-anchor.top)<.04&&Math.abs(b.left-anchor.left)<.2);
  const proofs=[];
- for(const start of starts){
-  const line=boxes.filter(b=>Math.abs(b.top-start.top)<.001&&b.left>=start.left&&b.left<start.left+.2).sort((a,b)=>a.left-b.left);
-  const text=line.map(b=>b.text).join(' '),d=text.match(/^Sis\.?\s+pantit\s+(\d+)\s+(\d{2})\b/);if(!d)continue;
-  const deposit=number(d[1]+'.'+d[2]);
-  for(const e of boxes.filter(b=>/^\d{3,4}$/.test(b.text)&&b.height>=.045&&b.height<.075&&b.left>label.left&&b.left-label.left<.45&&Math.abs(b.top-label.top)<.04)){
-   const value=number(e.text)/100,expected=pk.min*count*rate.min+deposit;
-   if(Math.abs(value-expected)<=.04)proofs.push({value,quantity:1,unit:'pkt',packageCount:count,depositTotal:deposit,source:'owned-printed-pack-total-including-deposit',sanity:'pass',confidence:'high'});
+ for(const label of labels){
+  const starts=boxes.filter(b=>/^Sis\.?$/i.test(b.text)&&b.left<=label.left&&Math.abs(b.left-anchor.left)<.02&&label.left-b.left<.18&&b.top>label.top&&b.top-label.top<.05);
+  for(const start of starts){
+   const line=[...new Map(boxes.filter(b=>Math.abs(b.top-start.top)<.001&&b.left>=start.left&&b.left<start.left+.2)
+    .map(b=>[b.left+':'+b.text,b])).values()].sort((a,b)=>a.left-b.left);
+   const depositMatch=line.map(b=>b.text).join(' ').match(/^Sis\.?\s+pantit\s+(\d+)[,\s]+(\d{2})\b/i);
+   if(!depositMatch)continue;
+   const deposit=number(depositMatch[1]+'.'+depositMatch[2]);
+   const expected=pk.min*count*rate.min+deposit;
+   const tolerance=.005*pk.min*count+.01;
+   for(const euro of boxes.filter(b=>/^\d{1,4}$/.test(b.text)&&b.height>=.045&&b.height<.075&&b.left>label.left&&b.left-label.left<.4&&Math.abs(b.top-label.top)<.04)){
+    const cents=boxes.filter(b=>/^\d{2}$/.test(b.text)&&b.height>=.018&&b.height<euro.height*.8&&Math.abs(b.left-euro.left-euro.width)<.012&&Math.abs(b.top-euro.top)<.018);
+    const euros=euro.width<euro.height*.5&&euro.text.length===2?[euro.text,euro.text[0],euro.text[1]]:[euro.text];
+    const totals=euro.text.length>=3?[number(euro.text)/100]:cents.flatMap(c=>euros.map(e=>number(e)+number(c.text)/100));
+    for(const value of totals)if(Math.abs(value-expected)<=tolerance)proofs.push({value,quantity:1,unit:'pkt',packageCount:count,depositTotal:deposit,
+     verifiedUnitRate:rate.min,source:'owned-printed-pack-total-including-deposit',sanity:'pass',confidence:'high'});
+   }
   }
  }
- const p=unique(proofs);return p.length===1?p[0]:null;
+ const candidates=unique(proofs);
+ return candidates.length===1?candidates[0]:null;
 }
 export function resolvePrintedPriceBasis(row, pageBoxes) {
  const anchor=row.debugCardAnchor||row.debugAnchor;
