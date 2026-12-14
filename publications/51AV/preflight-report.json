@@ -1,0 +1,24 @@
+{
+  "ok": false,
+  "outcome": "source-archive-review-needed",
+  "period": "2026-12-14-W51-AV",
+  "issue": "51AV",
+  "pdfReview": "pending",
+  "runUrl": "https://github.com/ziipli2026/ziiply/actions/runs/49208164964",
+  "firstParserAt": "2026-12-13T13:10:49.152Z",
+  "firstParserOk": true,
+  "sourceVerified": true,
+  "publisherUrl": "https://kcm-tarjouslehdet.k-ruoka.fi/101dk2m_tarjouslehti_51AV_KCM/index.html",
+  "pdfSha256": "b7ea06a98292fe6ff6cea4dfe3b1fcf078c85a8f95a9980a0327358960bb6d2a",
+  "pages": 19,
+  "count": 43,
+  "parserRows": 46,
+  "unresolved": [
+    "5|RUOKAKERMA 10% 2 dl",
+    "5|LEMPI CREME FRAICHE 200 g ja SMETANA 150 g (7,50–10,00/kg)",
+    "15|Iso ja pehmeä lämpöhuopa. 9 lämpöasetusta, LED-näyttö ja ajastin. 2,4 m pitkä johto. Koko 180 x 130 cm."
+  ],
+  "unverified": [],
+  "duplicates": [],
+  "auditScope": "Frozen source and automatic parser checks; full printed PDF comparison pending"
+}
