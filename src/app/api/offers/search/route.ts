@@ -77,6 +77,7 @@ import { fetchLidlPublicCampaignOffers, fetchLidlPublicLeafletOffers } from "../
 import { addVerifiedLidlWeek40Leaflet } from "../../../components/ziiply/offerSearch/providers/lidlWeek40Leaflet";
 import { readActivePublicationOffers } from "../../../components/ziiply/offerSearch/publicationStore";
 import { LIDL_NATIONAL_PUBLICATION_CHAIN } from "../../../components/ziiply/offerSearch/lidlPublicationConfig";
+import { fetchTokmanniFoodLeafletOffers } from "../../../components/ziiply/offerSearch/providers/tokmanniFoodLeafletProvider";
 import { fetchTokmanniOffers } from "../../../components/ziiply/offerSearch/providers/tokmanniProvider";
 import {
   searchZiiplyOffers,
@@ -823,12 +824,18 @@ export async function GET(request: Request) {
       let stage = "provider-start";
       try {
         stage = "fetch-parser-ean";
-        const fetched = await fetchTokmanniOffers();
+        const todayFi = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Helsinki", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+        const storeLeaflet = fetchTokmanniFoodLeafletOffers(storeName, todayFi);
+        const fetched = await fetchTokmanniOffers().catch(error => {
+          if (!storeLeaflet.length) throw error;
+          console.warn("[Ziiply Tokmanni] Weekly catalogue unavailable", error);
+          return [];
+        });
         stages.fetchParserEanMs = Date.now() - startedAt;
         stage = "filter";
-        const results = (fetched as unknown as UnknownRecord[])
-          .map((offer) => ({ ...offer, storeName, storeLabel: storeName, shopName: storeName, availabilityScope: "chain-wide-online-offer", storeAvailabilityVerified: false }))
-          .filter((offer) => offerMatchesQuery(q, offer));
+        const onlineOffers = (fetched as unknown as UnknownRecord[])
+          .map((offer) => ({ ...offer, storeName, storeLabel: storeName, shopName: storeName, availabilityScope: "chain-wide-online-offer", storeAvailabilityVerified: false }));
+        const results = [...storeLeaflet, ...onlineOffers].filter(offer => offerMatchesQuery(q, offer));
         stages.filterMs = Date.now() - startedAt - stages.fetchParserEanMs;
         stage = "neon-enrichment";
         const neonStart = Date.now();
