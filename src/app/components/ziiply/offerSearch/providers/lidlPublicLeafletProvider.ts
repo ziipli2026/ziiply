@@ -114,15 +114,31 @@ export function parseLidlGridDataOffers(html: string, sourceUrl: string, date = 
     try { product = JSON.parse(decode(match[1])); } catch { continue; }
     const name = String(product.fullTitle || product.title || product.keyfacts?.fullTitle || "").trim();
     const brandName = String(product.brand?.name || product.brandName || "").trim();
-    const price = money(product.price?.price);
+    const defaultRegion = Object.values(product.regionsV2 ?? {}).find((region: any) => region?.isDefault === true) as AnyRecord | undefined;
+    const regionalPrices = defaultRegion ? product.regionsPrices?.[defaultRegion.regionPriceId] : undefined;
+    const regularPrice = money(product.price?.price);
+    // A public card may carry only a regional Lidl Plus price. Keep it
+    // explicitly marked as a member offer and never substitute a normal price.
+    const plusPrice = regularPrice == null ? regionalPrices?.currentLidlPlusPrice?.price : undefined;
+    const requiresLidlPlus = plusPrice != null;
+    const priceData = plusPrice ?? product.price;
+    const price = regularPrice ?? money(plusPrice?.price);
     const fromTs = Number(product.storeStartDate || product.stockAvailability?.badgeInfoV2?.[0]?.validFrom || 0);
     const untilTs = Number(product.storeEndDate || product.stockAvailability?.badgeInfoV2?.[0]?.validUntil || 0);
-    const validFrom = fromTs ? new Date(fromTs * 1000).toISOString().slice(0,10) : "";
-    const validUntil = untilTs ? new Date(untilTs * 1000).toISOString().slice(0,10) : "";
+    const storeFrom = fromTs ? new Date(fromTs * 1000) : null;
+    const storeUntil = untilTs ? new Date(untilTs * 1000) : null;
+    const offerFrom = plusPrice?.startDate ? Date.parse(plusPrice.startDate) : NaN;
+    const offerUntil = plusPrice?.endDate ? Date.parse(plusPrice.endDate) : NaN;
+    const validFrom = storeFrom ? requiresLidlPlus
+      ? finnishPublicationDate(new Date(Math.max(storeFrom.getTime(), Number.isFinite(offerFrom) ? offerFrom : 0)))
+      : finnishPublicationDate(storeFrom) : "";
+    const validUntil = storeUntil ? requiresLidlPlus
+      ? finnishPublicationDate(new Date(Math.min(storeUntil.getTime(), Number.isFinite(offerUntil) ? offerUntil : Infinity)))
+      : finnishPublicationDate(storeUntil) : "";
     if (!name || price == null || !validFrom || !validUntil) continue;
     if (publicationState({ validFrom, validUntil }, date) === "invalid") continue;
-    const packagingText = String(product.price?.packaging?.text || "");
-    const baseText = String(product.price?.basePrice?.text || "");
+    const packagingText = String(priceData?.packaging?.text || "");
+    const baseText = String(priceData?.basePrice?.text || "");
     const packageText = [product.packageSize, product.packSize, product.keyfacts?.packageSize,
       product.keyfacts?.quantity, packagingText.split("|")[0], name, baseText.split("|")[0]]
       .map(value => String(value ?? "").trim())
@@ -132,11 +148,10 @@ export function parseLidlGridDataOffers(html: string, sourceUrl: string, date = 
     const comparisonPriceText = [packagingText, baseText].join(" ")
       .match(/\d+(?:[,.]\d+)?\s*(?:€|eur)\s*\/\s*(?:kg|l|100\s*g|100\s*ml)\b/i)?.[0] || "";
     const fullName = name;
-    const discountText = String(product.price?.discount?.discountText || "");
+    const discountText = String(priceData?.discount?.discountText || "");
     const limitedBatch = /erä/i.test(discountText);
-    const defaultRegion = Object.values(product.regionsV2 ?? {}).find((region: any) => region?.isDefault === true) as AnyRecord | undefined;
-    const regionalPrice = defaultRegion ? product.regionsPrices?.[defaultRegion.regionPriceId]?.currentPrice : undefined;
-    const regionalQuantity = money(regionalPrice?.price) === price
+    const regionalPrice = regionalPrices?.currentPrice;
+    const regionalQuantity = !requiresLidlPlus && money(regionalPrice?.price) === price
       ? discountBundleQuantity(regionalPrice?.discount?.discountText)
       : 0;
     const quantity = discountBundleQuantity(discountText) || regionalQuantity;
@@ -158,9 +173,9 @@ export function parseLidlGridDataOffers(html: string, sourceUrl: string, date = 
     output.push({
       id: `lidl-fi-grid-${product.productId || product.itemId || normalize(fullName)}-${validFrom}`,
       source: "lidl-fi-public", chain: "Lidl", title: fullName, name: fullName, productName: fullName, brandName,
-      price, offerPrice: price, priceText: `${price.toFixed(2).replace(".", ",")} €${quantity >= 2 ? ` / ${quantity} kpl` : ""}`, originalPrice: money(product.price?.oldPrice), normalPrice: money(product.price?.oldPrice),
+      price, offerPrice: price, priceText: `${price.toFixed(2).replace(".", ",")} €${quantity >= 2 ? ` / ${quantity} kpl` : ""}`, originalPrice: money(priceData?.oldPrice), normalPrice: money(priceData?.oldPrice),
       priceBasis, packageSize: packageText, packageText, comparisonPriceText, ...(quantity >= 2 ? { multiBuyQuantity: quantity, multiBuyTotalPrice: price } : {}),
-      requiresLidlPlus: false, eligibility: limitedBatch ? "limited-batch" : "open",
+      requiresLidlPlus, eligibility: requiresLidlPlus ? "lidl-plus" : limitedBatch ? "limited-batch" : "open",
       validFrom, validUntil, validityText: `Voimassa ${validFrom}–${validUntil}`,
       imageUrl, image: imageUrl, pictureUrl: imageUrl, category, categoryPath: category, mainCategory: category,
       rawText: [brandName, fullName, packagingText, baseText, discountText, category].filter(Boolean).join(" "), sourceUrl,
