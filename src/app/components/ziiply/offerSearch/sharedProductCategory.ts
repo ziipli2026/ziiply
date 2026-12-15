@@ -2,6 +2,9 @@
 const durableProduct = /lihashuoltovasar|hierontavasar|lattiakaivonsuoja|öljykynttilä|smoothiekone|tehosekoitin|juomasekoitin|kahvinkeitin|vedenkeitin|leivänpaahdin|kananmunakeitin|monitoimileikkuri|ruokalämmitin|lämmitysalusta|keittiökone|keittiötarvikesetti|leikkiruoka|pöytägrilli|leipomosetti|pehmolelu|keräilyhahmo|avaimenperä|jäätelökärry|makeiskoju|(?:^|\s)(?:kukkia|kukkakimpp\p{L}*|ruusukimpp\p{L}*|krysanteemikimpp\p{L}*)(?=\s|$)/u;
 
 const specificGroceryForms: Array<[RegExp, string]> = [
+  [/(?:^|\s)\p{L}*proteiinirahk\p{L}*(?=\s|$)/u, "Maitotuotteet"],
+  [/(?:^|\s)\p{L}*(?:rahkaohuk|mikroateria)\p{L}*(?=\s|$)/u, "Valmisruoka"],
+  [/(?:^|\s)(?:mynthon|läkerol\s+dents|piparit?)(?=\s|$)/u, "Makeiset & keksit"],
   [/(?:^|\s)(?:jauhetut\s+kahvit|jauhettu\s+kahvi|suodatinkahvi\p{L}*|kahvipavut|kahvipapu|kahvikapseli\p{L}*|kaupunkikahvit?|kahvit?)(?=\s|$)/u, "Kahvi & tee"],
   [/(?:^|\s)\p{L}*glögi\p{L}*(?=\s|$)/u, "Juomat"],
   [/nenäliina/u, "Kodinhoito"],
@@ -11,6 +14,10 @@ const specificGroceryForms: Array<[RegExp, string]> = [
   [/(?:^|\s)\p{L}*(?:leivoskeksi|leivoskeks|täytekeksi|täytekeks)\p{L}*(?=\s|$)/u, "Makeiset & keksit"],
   [/perunalastu|juustosnacks/u, "Makeiset & keksit"],
   [/(?:^|\s)(?:pakaste\p{L}*|pakastettu\p{L}*)(?=\s|$)|duchesseperun|jäätelökak/u, "Pakasteet"],
+  [/(?:^|\s)\p{L}*(?:joulu|toffee)kranssi\s+\d+\s*g\b|(?:^|\s)\p{L}*(?:kaurapuikula|ruispuikula|voicroissant)\p{L}*(?=\s|$)/u, "Leipomo"],
+  [/(?:^|\s)bataat\p{L}*(?=\s|$)/u, "Hevi"],
+  [/(?:^|\s)(?:sokerikuorrut\p{L}*|sokerihelme\p{L}*|sokerimass\p{L}*|lakkahill\p{L}*|majoneesi\p{L}*|(?:tumma\s+)?siirappi|italianpata|havaijinpata|meksikonpata)(?=\s|$)/u, "Kuivatuotteet"],
+  [/(?:^|\s)(?:lihapullat?|jauhelihapihvit?|possunuggetit?)(?=\s|$)/u, "Liha & makkarat"],
   [/(?:^|\s)\p{L}*(?:pizza|gratiini|lanttusose|porkkanasose|perunasose|rosolli|kiusaukset|valmisateria|jouluateria|sienisalaatti|punajuurisalaatti|joululaatiko|joululaatikko|lanttulaatiko|lanttulaatikko|porkkanalaatiko|porkkanalaatikko|perunalaatiko|perunalaatikko)\p{L}*(?=\s|$)|(?:peruna|porkkana|lanttu)\s+laatiko\p{L}*/u, "Valmisruoka"],
   [/(?:^|\s)\p{L}*(?:joulutorttu|tähtitorttu|juustorulla|viineri|joulupitko|pavlova|kermapulla|juustokakku|kermakakku|pähkinäkakku|jogurttipulla|sämpylä|minipuusti|ruisviipale)\p{L}*(?=\s|$)/u, "Leipomo"],
   [/(?:^|\s)(?:meijerivoi\p{L}*|\p{L}*homejuusto\p{L}*)(?=\s|$)/u, "Maitotuotteet"],
