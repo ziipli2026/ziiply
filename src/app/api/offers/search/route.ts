@@ -67,7 +67,7 @@ import { queueMissingOfferImagesBestEffort } from "../../../components/ziiply/of
 import { enrichOfferImagesBestEffort } from "../../../components/ziiply/offerSearch/enrichOfferImages";
 import { classifyUnambiguousOfferForm } from "../../../components/ziiply/offerSearch/sharedProductCategory";
 import { enrichOfferCategoriesFromNeon } from "../../../components/ziiply/offerSearch/neonOfferCategory";
-import { resolveLidlGroceryCategories } from "../../../components/ziiply/offerSearch/lidlIndependentCategory";
+import { resolveLidlGroceryCategories, mergeMatchingLidlPlusOffers } from "../../../components/ziiply/offerSearch/lidlIndependentCategory";
 import { category as classifyCitymarketTitle, fetchKCitymarketOffers, getKCitymarketHtmlDebugV8, getKCitymarketNationalPhotoMatchAudit } from "../../../components/ziiply/offerSearch/providers/kCitymarketProvider";
 import { filterCitymarketAdditionalGroceryOffers } from "../../../components/ziiply/offerSearch/providers/kCitymarketDailyGroceryGate.js";
 import { fetchKCitymarketSelectedStoreOffers, fetchKCitymarketUnpricedDiscounts, getKCitymarketLocalTjekDebug, getKCitymarketNationalTjekImageDebug } from "../../../components/ziiply/offerSearch/providers/kCitymarketLocalTjekProvider";
@@ -726,7 +726,7 @@ export async function GET(request: Request) {
           isWeightedProduct: false,
         };
       });
-      const combined = dedupe([...imageEnriched, ...stagedWithFreshBundles, ...directPublicLeaflet]);
+      const combined = mergeMatchingLidlPlusOffers(dedupe([...imageEnriched, ...stagedWithFreshBundles, ...directPublicLeaflet]));
 
       // Lidl has two Gösta tabs just like Prisma/Citymarket:
       // 1) "Tarjoukset" = the dated paper/public leaflet publication
