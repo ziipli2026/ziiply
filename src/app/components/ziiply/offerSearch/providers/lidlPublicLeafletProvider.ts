@@ -155,7 +155,8 @@ export function parseLidlGridDataOffers(html: string, sourceUrl: string, date = 
       ? discountBundleQuantity(regionalPrice?.discount?.discountText)
       : 0;
     const quantity = discountBundleQuantity(discountText) || regionalQuantity;
-    const weighted = quantity < 2 && /(?:€|eur)\s*\/\s*kg/i.test([packagingText, baseText].join(" ")) && !packageText;
+    const weighted = quantity < 2 && (/^(?:€|eur)\s*\/\s*kg$/i.test(String(priceData?.prefix ?? "").trim()) ||
+      (/(?:€|eur)\s*\/\s*kg/i.test([packagingText, baseText].join(" ")) && !packageText));
     const priceBasis: LidlPublicOffer["priceBasis"] = weighted ? "per-kg" : quantity >= 2 ? "multi-buy-total" : "unit";
     const imageUrl = (() => {
       const candidate = product.image ?? product.imageUrl ?? product.pictureUrl ?? product.keyfacts?.image;
@@ -173,7 +174,7 @@ export function parseLidlGridDataOffers(html: string, sourceUrl: string, date = 
     output.push({
       id: `lidl-fi-grid-${product.productId || product.itemId || normalize(fullName)}-${validFrom}`,
       source: "lidl-fi-public", chain: "Lidl", title: fullName, name: fullName, productName: fullName, brandName,
-      price, offerPrice: price, priceText: `${price.toFixed(2).replace(".", ",")} €${quantity >= 2 ? ` / ${quantity} kpl` : ""}`, originalPrice: money(priceData?.oldPrice), normalPrice: money(priceData?.oldPrice),
+      price, offerPrice: price, priceText: `${price.toFixed(2).replace(".", ",")} €${weighted ? "/kg" : quantity >= 2 ? ` / ${quantity} kpl` : ""}`, originalPrice: money(priceData?.oldPrice), normalPrice: money(priceData?.oldPrice),
       priceBasis, packageSize: packageText, packageText, comparisonPriceText, ...(quantity >= 2 ? { multiBuyQuantity: quantity, multiBuyTotalPrice: price } : {}),
       requiresLidlPlus, eligibility: requiresLidlPlus ? "lidl-plus" : limitedBatch ? "limited-batch" : "open",
       validFrom, validUntil, validityText: `Voimassa ${validFrom}–${validUntil}`,
