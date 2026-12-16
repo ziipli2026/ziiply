@@ -1,0 +1,26 @@
+{
+  "ok": false,
+  "outcome": "source-archive-review-needed",
+  "period": "2026-12-17-W51-LV",
+  "issue": "51LV",
+  "pdfReview": "pending",
+  "runUrl": "https://github.com/ziipli2026/ziiply/actions/runs/49906335741",
+  "firstParserAt": "2026-12-16T13:10:41.343Z",
+  "firstParserOk": true,
+  "sourceVerified": true,
+  "publisherUrl": "https://kcm-tarjouslehdet.k-ruoka.fi/102br3x_tarjouslehti_51LV_KCM/index.html",
+  "pdfSha256": "3a5abf291da8831d129eed56b0f4d0fc8706e23043b72c7df9d3293a5eb549d9",
+  "pages": 20,
+  "count": 57,
+  "parserRows": 62,
+  "unresolved": [
+    "3|TAKUUMUREAT NAUDAN PAAHTO- tai SISÄPAISTI n. 1 kg Palana",
+    "5|SUOMALAINEN VIIPALOITU GRAAVI- ja KYLMÄSAVU- KIRJOLOHIFILEE 150 g",
+    "7|TÄHTITORTTU LUUMUMARMELADI 270 g (5,19–5,60/kg)",
+    "9|VIRVOITUSJUOMAT 0,33 l/pl 24-pack",
+    "11|SUIHKUSAIPPUOITA 250 ml"
+  ],
+  "unverified": [],
+  "duplicates": [],
+  "auditScope": "Frozen source and automatic parser checks; full printed PDF comparison pending"
+}
