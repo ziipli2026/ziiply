@@ -58,6 +58,7 @@ test("Lidl accepts confirmed everyday categories and excludes appliances and unk
     ["Edamviipaleet", "Maitotuotteet"],
     ["Kotimainen kirsikkatomaatti 250 g", "Hevi"],
     ["Kartanon riisipuuro", "Valmisruoka"],
+    ["Forssan punajuuri-, italian- tai perunasalaatti 400 g", "Valmisruoka"],
     ["Favorina maustekeksit", "Makeiset & keksit"],
     ["Isokari kuhafilee", "Kala"],
     ["Paneroidut katkaravut", "Pakasteet"],
