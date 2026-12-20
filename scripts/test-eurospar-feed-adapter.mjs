@@ -9,6 +9,15 @@ const source=fs.readFileSync('src/app/components/ziiply/offerSearch/providers/eu
   .replace('import { leafletOfferImage } from "./eurosparLeafletImages";','const leafletOfferImage = () => undefined;')
   .replace('import bundledFeed from "./eurospar-feed.json";','const bundledFeed = {};');
 const {adaptEurosparFeed}=await import('data:text/javascript;base64,'+Buffer.from(stripTypeScriptTypes(source)).toString('base64'));
+function assertChristmasCampaigns(feed, store) {
+  if (feed.issue !== '51-52/26') return;
+  const campaigns = date => adaptEurosparFeed(feed, store, date).filter(row => row.campaignType === 'campaign');
+  assert.equal(campaigns('2026-12-20').length, 0);
+  assert.equal(campaigns('2026-12-28').length, 0);
+  const active = campaigns('2026-12-21');
+  assert.deepEqual(active.map(row => row.discountPercent).sort(), [25, 30]);
+  assert.ok(active.every(row => row.price === null && row.displayOnly && row.restriction === 'Normaalihintaisista tuotteista.'));
+}
 if (process.argv[2]) {
   const feed = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
   assert.ok(feed.offers.length);
@@ -17,10 +26,11 @@ if (process.argv[2]) {
     assert.ok(activeDate, store);
     const rows = adaptEurosparFeed(feed, store, activeDate);
     assert.ok(rows.length, store);
-    assert.ok(rows.every(row => row.price > 0 && row.category));
+    assert.ok(rows.every(row => row.category && (row.price > 0 || (row.displayOnly && row.discountPercent > 0))));
     assert.equal(adaptEurosparFeed(feed, store, '2100-01-01').length, 0);
   }
   assert.equal(adaptEurosparFeed(feed, 'Unknown store', feed.validity.from).length, 0);
+  assertChristmasCampaigns(feed, 'Centtilä');
   console.log('PASS Tokmanni feed adapter:', feed.offers.length, 'offers across', feed.stores.length, 'stores');
   process.exit(0);
 }
@@ -58,7 +68,8 @@ if (feed.issue === '51-52/26') {
   const coffee = date => offersOn(date).find(row => row.title.includes('kharisma'));
   const chocolates = date => offersOn(date).find(row => row.title.includes('konvehtirasiat'));
   assert.equal(offersOn('2026-12-20').length, 56);
-  assert.equal(offersOn('2026-12-21').length, 59);
+  assert.equal(offersOn('2026-12-21').length, 61);
+  assertChristmasCampaigns(feed, 'Mäntsälä');
   assert.equal(coffee('2026-12-20'), undefined);
   assert.equal(coffee('2026-12-24')?.price, 3.99);
   assert.equal(coffee('2026-12-24')?.category, 'Kahvi & tee');

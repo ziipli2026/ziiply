@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import tokmanniFeed from "../../components/ziiply/offerSearch/providers/tokmanni-food-leaflet.json";
 import eurosparFeed from "../../components/ziiply/offerSearch/providers/eurospar-feed.json";
 
 import { leafletOfferImage } from "../../components/ziiply/offerSearch/providers/eurosparLeafletImages";
@@ -13,7 +14,7 @@ const allowedImages = new Set(
 );
 
 const imageSources = new Map(
-  [...eurosparFeed.offers, ...localFeed.offers].map(row => [row.id, row.sourceEvidence.pdfSha256]),
+  [...eurosparFeed.offers, ...localFeed.offers, ...tokmanniFeed.offers].map(row => [row.id, row.sourceEvidence.pdfSha256]),
 );
 
 export async function GET(request: NextRequest) {

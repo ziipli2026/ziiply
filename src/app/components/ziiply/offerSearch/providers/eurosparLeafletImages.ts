@@ -1,3 +1,7 @@
+import christmasEuropeFirst from "./eurospar-51-52-26-images-1.json";
+import christmasEuropeSecond from "./eurospar-51-52-26-images-2.json";
+import christmasTokmanniFirst from "./tokmanni-51-52-26-images-1.json";
+import christmasTokmanniSecond from "./tokmanni-51-52-26-images-2.json";
 import week51 from "./eurospar-51-26-images.json";
 import week50 from "./eurospar-50-26-images.json";
 import national from "./eurospar-49-26-images.json";
@@ -10,6 +14,12 @@ const localImages: Record<string, string> = { ...localFirst, ...localSecond };
 const localDigest = localFeed.offers[0].sourceEvidence.pdfSha256;
 
 export function leafletOfferImage(id: string, pdfSha256?: string): string | undefined {
+  const christmas: Record<string, string>[] =
+    pdfSha256 === christmasEuropeFirst.pdfSha256 ? [christmasEuropeFirst.images, christmasEuropeSecond.images] :
+    pdfSha256 === christmasTokmanniFirst.pdfSha256 ? [christmasTokmanniFirst.images, christmasTokmanniSecond.images] : [];
+  for (const images of christmas) {
+    if (Object.hasOwn(images, id)) return images[id];
+  }
   const images: Record<string, string> | undefined = pdfSha256 === week51.pdfSha256 ? week51.images :
     pdfSha256 === week50.pdfSha256 ? week50.images :
     pdfSha256 === national.pdfSha256 ? nationalImages :
