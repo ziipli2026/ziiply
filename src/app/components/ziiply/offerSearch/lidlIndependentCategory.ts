@@ -94,6 +94,8 @@ export function mergeMatchingLidlPlusOffers<T extends Record<string, any>>(offer
       ...offer,
       requiresLidlPlus: true,
       eligibility: "lidl-plus",
+      brandName: offer.brandName || leaflet.brandName,
+      rawText: [offer.rawText, leaflet.rawText].filter(Boolean).join(" "),
       packageSize: offer.packageSize || leaflet.packageSize,
       comparisonPriceText: offer.comparisonPriceText || leaflet.comparisonPriceText,
       normalPrice: offer.normalPrice ?? leaflet.normalPrice,

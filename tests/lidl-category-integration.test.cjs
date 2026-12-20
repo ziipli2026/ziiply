@@ -83,6 +83,7 @@ test("Lidl merges the same member offer when brand and package size are formatte
   assert.equal(result.length, 1);
   assert.equal(result[0].id, plus.id);
   assert.equal(result[0].packageSize, "1 kg");
+  assert.equal(result[0].brandName, "MATRIKET");
   assert.equal(result[0].requiresLidlPlus, true);
 
   for (const change of [
