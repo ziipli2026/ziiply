@@ -59,8 +59,8 @@ try{
  parsed=JSON.parse(result.stdout);
 }finally{rmSync(folder,{recursive:true,force:true});}
 const {issue,validity,stores:storeNames,offers:parsedOffers}=parsed;
-const seoIssueMatch=seoText.match(/\b(\d{1,2})\/(?:20)?(\d{2})\b/);
-const seoIssue=seoIssueMatch?seoIssueMatch[1]+"/"+seoIssueMatch[2]:null;
+const seoIssueMatch=seoText.match(/\b(\d{1,2}(?:[-–]\d{1,2})?)\/(?:20)?(\d{2})\b/);
+const seoIssue=seoIssueMatch?seoIssueMatch[1].replace("–","-")+"/"+seoIssueMatch[2]:null;
 if(seoIssue && seoIssue!==issue) throw new Error("Publisher HTML/PDF issue mismatch");
 const storeHits=storeNames.filter(x=>seoText.toLocaleLowerCase("fi").includes(x.toLocaleLowerCase("fi")));
 const priceTokens=[...seoText.matchAll(/\b\d{1,3}[,.]\d{2}\b/g)].map(m=>m[0]);
@@ -73,7 +73,7 @@ if(issue&&String(oldFeed?.issue??"")===issue && validity?.from===oldFeed?.validi
   }
 }
 const parseErrors=parsedOffers.filter(x=>!x.name||x.name.length<5||!(x.offerPrice>0)||x.offerPrice>100||!x.validFrom||!x.validTo);
-const uniqueNames=new Set(parsedOffers.map(x=>x.name));
+const uniqueOffers=new Set(parsedOffers.map(x=>JSON.stringify([x.name,x.validFrom,x.validTo])));
 const validityActive=Boolean(validity?.from <= today && today <= validity?.to);
 const previousIssue=String(oldFeed?.issue??"");
 const previousOfferCount=Array.isArray(oldFeed?.offers)?oldFeed.offers.length:0;
@@ -82,6 +82,17 @@ const previousOfferCount=Array.isArray(oldFeed?.offers)?oldFeed.offers.length:0;
 const sameIssue=Boolean(issue && previousIssue && issue===previousIssue
   && validity?.from===oldFeed?.validity?.from
   && validity?.to===oldFeed?.validity?.to);
+const reviewedCategories = sameIssue && oldFeed.reviewedCategories === true
+  && oldFeed.offers[0]?.sourceEvidence?.pdfSha256 === parsedOffers[0]?.sourceEvidence?.pdfSha256;
+if (reviewedCategories) {
+  const categoriesById = new Map(oldFeed.offers.map(row => [row.id, row]));
+  for (const offer of parsedOffers) {
+    const previous = categoriesById.get(offer.id);
+    if (previous?.name === offer.name && previous?.sourceEvidence?.pdfSha256 === offer.sourceEvidence?.pdfSha256) {
+      offer.category = previous.category;
+    }
+  }
+}
 const minimumOfferCount=sameIssue
   ? previousOfferCount
   : 5;
@@ -126,17 +137,17 @@ const candidate={
     minimumOfferCount,
     parsedOfferCount:parsedOffers.length,
     coverageHealthy,
-    uniqueNames:uniqueNames.size,
+    uniqueOffers:uniqueOffers.size,
     parseErrors:parseErrors.length
   },
-  ready:Boolean(issue&&validity&&validityActive&&parsedOffers.length>=5&&storeNames.length>=1&&coverageHealthy&&imageCoverageHealthy&&uniqueNames.size===parsedOffers.length&&parseErrors.length===0),
-  reason:parseErrors.length===0&&coverageHealthy&&uniqueNames.size===parsedOffers.length&&validityActive
+  ready:Boolean(issue&&validity&&validityActive&&parsedOffers.length>=5&&storeNames.length>=1&&coverageHealthy&&imageCoverageHealthy&&uniqueOffers.size===parsedOffers.length&&parseErrors.length===0),
+  reason:parseErrors.length===0&&coverageHealthy&&uniqueOffers.size===parsedOffers.length&&validityActive
     ?"EUROSPAR publication parsed with healthy coverage; candidate can be promoted after validation."
-    :"EUROSPAR validation failed: "+JSON.stringify({issue,validityActive,coverageHealthy,uniqueNames:uniqueNames.size,parsedOffers:parsedOffers.length,parseErrors:parseErrors.length})
+    :"EUROSPAR validation failed: "+JSON.stringify({issue,validityActive,coverageHealthy,uniqueOffers:uniqueOffers.size,parsedOffers:parsedOffers.length,parseErrors:parseErrors.length})
 };
 
 if(candidate.ready){
-  const generated={schemaVersion:1,issue,validity,stores:storeNames,healthy:true,offers:parsedOffers};
+  const generated={schemaVersion:1,issue,validity,stores:storeNames,healthy:true,reviewedCategories,offers:parsedOffers};
   writeFileSync("eurospar-feed.generated.json",JSON.stringify(generated,null,2)+"\n");
 }else{
   console.error("EUROSPAR candidate not promoted: "+candidate.reason);
