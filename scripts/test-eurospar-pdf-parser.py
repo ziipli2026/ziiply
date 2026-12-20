@@ -84,3 +84,37 @@ r=parser.parse_pages(double_issue,fixture['pdfSha256'],'tokmanni')
 assert r['stores']==['Centtilä','Oulu Jukola','Oulu Kaijonharju','Varkaus']
 assert all(o['id'].startswith('tokmanni:52-53/26:') and o['chain']=='TOKMANNI' for o in r['offers'])
 print('PASS double issue: publication and cover periods, New Year and independent store scope')
+
+# Two adjacent panels must produce two independent images from the same PDF.
+import tempfile
+import hashlib
+import fitz
+
+image_spec=importlib.util.spec_from_file_location('food_images',Path(__file__).with_name('render-food-leaflet-images.py'))
+image_renderer=importlib.util.module_from_spec(image_spec)
+image_spec.loader.exec_module(image_renderer)
+with tempfile.TemporaryDirectory() as folder:
+ folder=Path(folder)
+ pdf=folder/'leaflet.pdf'
+ with fitz.open() as doc:
+  page=doc.new_page(width=400,height=540)
+  page.draw_rect(fitz.Rect(12,48,195,280),color=None,fill=(1,0,0))
+  page.draw_rect(fitz.Rect(205,48,388,280),color=None,fill=(0,0,1))
+  doc.save(pdf)
+ digest=hashlib.sha256(pdf.read_bytes()).hexdigest()
+ rows=[
+  {'id':'left','page':1,'sourceEvidence':{'pdfSha256':digest,'heading':[24,63],'price':[31,210,90,252]}},
+  {'id':'right','page':1,'sourceEvidence':{'pdfSha256':digest,'heading':[219,63],'percentage':[225,210,276,252]}},
+ ]
+ result=image_renderer.render(pdf,rows,'eurospar',folder)
+ assert set(result['paths'])=={'left','right'} and not result['missing']
+ for key,channel in [('left',0),('right',2)]:
+  path=folder/digest/Path(result['paths'][key]).name
+  pixmap=fitz.Pixmap(path)
+  pixel=pixmap.pixel(pixmap.width//2,pixmap.height//2)
+  assert pixel[channel]>240 and all(value<10 for index,value in enumerate(pixel) if index!=channel)
+ rows[0]['sourceEvidence']['pdfSha256']='0'*64
+ try:image_renderer.render(pdf,rows,'eurospar',folder)
+ except ValueError as error:assert 'different PDF' in str(error)
+ else:raise AssertionError('Accepted image coordinates from a different PDF')
+print('PASS offer images: separate neighboring panels, percentage badges and matching PDF')

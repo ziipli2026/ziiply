@@ -1,5 +1,5 @@
 import { adaptEurosparFeed } from "./eurosparProvider";
-import { leafletOfferImage } from "./eurosparLeafletImages";
+import { leafletOfferImage, publisherFoodImagePath } from "./eurosparLeafletImages";
 import foodLeaflet from "./tokmanni-food-leaflet.json";
 
 const storeKey = (name: string) => name.trim().replace(/^tokmanni\s+/iu, "");
@@ -11,7 +11,8 @@ export function fetchTokmanniFoodLeafletOffers(storeName: string, date: string) 
     row.id,
     leafletOfferImage(row.id, row.sourceEvidence.pdfSha256)
       ? `/api/eurospar-image?id=${encodeURIComponent(row.id)}`
-      : row.publisherImagePath ?? null,
+      : publisherFoodImagePath(row.publisherImagePath, "tokmanni", row.sourceEvidence.pdfSha256)
+        ?? (row.publisherImagePath?.startsWith("/tokmanni-leaflets/") ? row.publisherImagePath : null),
   ]));
 
   return adaptEurosparFeed(foodLeaflet, name, date).map(row => ({
