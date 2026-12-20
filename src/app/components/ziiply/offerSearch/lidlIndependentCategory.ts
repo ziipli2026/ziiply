@@ -36,10 +36,21 @@ export function resolveLidlGroceryCategories<T extends Record<string, any>>(offe
 // with different source IDs. Only merge a one-to-one product and offer match.
 export function mergeMatchingLidlPlusOffers<T extends Record<string, any>>(offers: T[]): T[] {
   const namePart = (value: unknown) => String(value ?? "").normalize("NFKC").toLocaleLowerCase("fi-FI").trim().replace(/\s+/g, " ");
-  const key = (row: T) => {
+  const trailingSize = /\s+(\d+(?:[.,]\d+)?\s*(?:kg|g|ml|l|kpl))$/u;
+  const sizePart = (value: unknown) => namePart(value).replace(/\s+/g, "").replace(",", ".");
+  const key = (row: T, byPackage: boolean) => {
     const title = namePart(row.title || row.name);
     const brand = namePart(row.brandName);
-    const product = brand && !title.startsWith(brand + " ") ? brand + " " + title : title;
+    let product = brand && !title.startsWith(brand + " ") ? brand + " " + title : title;
+    if (byPackage) {
+      const unbrandedTitle = brand && title.startsWith(brand + " ") ? title.slice(brand.length + 1) : title;
+      const titleSize = sizePart(unbrandedTitle.match(trailingSize)?.[1]);
+      const packageSize = sizePart(row.packageSize);
+      if ((!titleSize && !packageSize) || (titleSize && packageSize && titleSize !== packageSize)) return "";
+      const normalPrice = Number(row.normalPrice ?? row.originalPrice);
+      if (!(normalPrice > 0)) return "";
+      product = JSON.stringify([unbrandedTitle.replace(trailingSize, ""), packageSize || titleSize, normalPrice]);
+    }
     const start = String(row.validFrom ?? "").slice(0, 10);
     const end = String(row.validUntil ?? row.validTo ?? "").slice(0, 10);
     const price = Number(row.offerPrice ?? row.price);
@@ -48,26 +59,32 @@ export function mergeMatchingLidlPlusOffers<T extends Record<string, any>>(offer
       : "";
   };
 
-  const published = new Map<string, T[]>();
-  const structured = new Map<string, T[]>();
-  for (const offer of offers) {
-    const group = offer.source === "lidl-plus" ? structured :
-      offer.source === "lidl-fi-public" && offer.requiresLidlPlus === true ? published : null;
-    const id = group && key(offer);
-    if (group && id) group.set(id, [...(group.get(id) ?? []), offer]);
-  }
-
   const supplements = new Map<T, T>();
   const merged = new Set<T>();
-  for (const [id, rows] of published) {
-    const matches = structured.get(id);
-    if (rows.length !== 1 || matches?.length !== 1) continue;
-    const [leaflet] = rows;
-    const [offer] = matches;
-    if (leaflet.ean && offer.ean && leaflet.ean !== offer.ean) continue;
-    if (leaflet.packageSize && offer.packageSize && namePart(leaflet.packageSize) !== namePart(offer.packageSize)) continue;
-    supplements.set(offer, leaflet);
-    merged.add(leaflet);
+  for (const byPackage of [false, true]) {
+    const published = new Map<string, T[]>();
+    const structured = new Map<string, T[]>();
+    for (const offer of offers) {
+      const group = offer.source === "lidl-plus" ? structured :
+        offer.source === "lidl-fi-public" && offer.requiresLidlPlus === true ? published : null;
+      const id = group && key(offer, byPackage);
+      if (group && id) group.set(id, [...(group.get(id) ?? []), offer]);
+    }
+
+    for (const [id, rows] of published) {
+      const matches = structured.get(id);
+      if (rows.length !== 1 || matches?.length !== 1) continue;
+      const [leaflet] = rows;
+      const [offer] = matches;
+      if (merged.has(leaflet) || supplements.has(offer)) continue;
+      if (leaflet.ean && offer.ean && leaflet.ean !== offer.ean) continue;
+      if (leaflet.packageSize && offer.packageSize && sizePart(leaflet.packageSize) !== sizePart(offer.packageSize)) continue;
+      // The exact match runs first. Match across differently formatted titles only
+      // when the structured row has no brand and both sources agree on the size.
+      if (byPackage && (namePart(offer.brandName) || !namePart(leaflet.brandName))) continue;
+      supplements.set(offer, leaflet);
+      merged.add(leaflet);
+    }
   }
 
   return offers.flatMap(offer => {
@@ -77,6 +94,8 @@ export function mergeMatchingLidlPlusOffers<T extends Record<string, any>>(offer
       ...offer,
       requiresLidlPlus: true,
       eligibility: "lidl-plus",
+      brandName: offer.brandName || leaflet.brandName,
+      rawText: [offer.rawText, leaflet.rawText].filter(Boolean).join(" "),
       packageSize: offer.packageSize || leaflet.packageSize,
       comparisonPriceText: offer.comparisonPriceText || leaflet.comparisonPriceText,
       normalPrice: offer.normalPrice ?? leaflet.normalPrice,
