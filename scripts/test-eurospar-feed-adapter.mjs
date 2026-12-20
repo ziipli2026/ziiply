@@ -9,6 +9,21 @@ const source=fs.readFileSync('src/app/components/ziiply/offerSearch/providers/eu
   .replace('import { leafletOfferImage } from "./eurosparLeafletImages";','const leafletOfferImage = () => undefined;')
   .replace('import bundledFeed from "./eurospar-feed.json";','const bundledFeed = {};');
 const {adaptEurosparFeed}=await import('data:text/javascript;base64,'+Buffer.from(stripTypeScriptTypes(source)).toString('base64'));
+if (process.argv[2]) {
+  const feed = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
+  assert.ok(feed.offers.length);
+  for (const store of feed.stores) {
+    const activeDate = feed.offers.find(row => row.stores.includes(store))?.validFrom;
+    assert.ok(activeDate, store);
+    const rows = adaptEurosparFeed(feed, store, activeDate);
+    assert.ok(rows.length, store);
+    assert.ok(rows.every(row => row.price > 0 && row.category));
+    assert.equal(adaptEurosparFeed(feed, store, '2100-01-01').length, 0);
+  }
+  assert.equal(adaptEurosparFeed(feed, 'Unknown store', feed.validity.from).length, 0);
+  console.log('PASS Tokmanni feed adapter:', feed.offers.length, 'offers across', feed.stores.length, 'stores');
+  process.exit(0);
+}
 const feed=JSON.parse(fs.readFileSync('src/app/components/ziiply/offerSearch/providers/eurospar-feed.json','utf8'));
 const rows=adaptEurosparFeed(feed,'Tokmanni-EUROSPAR Järvenpää',feed.validity.from);
 assert.equal(rows.length,feed.offers.filter(offer => offer.stores.includes('Järvenpää') && offer.validFrom <= feed.validity.from && feed.validity.from <= offer.validTo && !/^(?:hevin\s+)?euron päivät$/iu.test(offer.name.trim())).length);
