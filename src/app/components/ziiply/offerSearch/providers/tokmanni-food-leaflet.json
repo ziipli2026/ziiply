@@ -3730,6 +3730,66 @@
         ]
       },
       "publisherImagePath": null
+    },
+    {
+      "id": "tokmanni:51-52/26:8:campaign-1",
+      "name": "Loput piparitaikinat",
+      "category": "Pakasteet",
+      "offerPrice": null,
+      "discountPercent": 30,
+      "campaignType": "campaign",
+      "restriction": "Normaalihintaisista tuotteista.",
+      "validFrom": "2026-12-21",
+      "validTo": "2026-12-27",
+      "stores": [
+        "Centtilä",
+        "Kiuruvesi",
+        "Kylmäkoski",
+        "Mänttä",
+        "Oulu Jukola",
+        "Oulu Kaijonharju",
+        "Sotkamo",
+        "Varkaus",
+        "Äänekoski"
+      ],
+      "page": 8,
+      "sourceEvidence": {
+        "pdfSha256": "5a0e6633c185c1f82738415b8f93895acd517203211e283b817ec8c3891f32e3",
+        "heading": [
+          37.51335505558894,
+          521.9249399038462
+        ]
+      }
+    },
+    {
+      "id": "tokmanni:51-52/26:8:campaign-2",
+      "name": "Kaikki loput pakastekinkut",
+      "category": "Pakasteet",
+      "offerPrice": null,
+      "discountPercent": 25,
+      "campaignType": "campaign",
+      "restriction": "Normaalihintaisista tuotteista.",
+      "validFrom": "2026-12-21",
+      "validTo": "2026-12-27",
+      "stores": [
+        "Centtilä",
+        "Kiuruvesi",
+        "Kylmäkoski",
+        "Mänttä",
+        "Oulu Jukola",
+        "Oulu Kaijonharju",
+        "Sotkamo",
+        "Varkaus",
+        "Äänekoski"
+      ],
+      "page": 8,
+      "sourceEvidence": {
+        "pdfSha256": "5a0e6633c185c1f82738415b8f93895acd517203211e283b817ec8c3891f32e3",
+        "heading": [
+          241.39028470552884,
+          521.9249399038462
+        ]
+      }
     }
   ]
 }

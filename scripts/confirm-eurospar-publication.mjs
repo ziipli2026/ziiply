@@ -14,7 +14,8 @@ const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Helsinki',year:'nu
 const offers=Array.isArray(feed.offers)?feed.offers:[];
 const valid=feed.healthy===true && offers.length>0 &&
   feed.validity?.from<=today && feed.validity?.to>=today &&
-  offers.every(o=>o.name && Number(o.offerPrice)>0 && o.validFrom && o.validTo);
+  offers.every(o=>o.name && o.validFrom && o.validTo && (Number(o.offerPrice)>0 ||
+    (o.campaignType==="campaign" && o.offerPrice===null && o.discountPercent>0 && o.discountPercent<=100)));
 const runUrl='https://github.com/'+process.env.GITHUB_REPOSITORY+'/actions/runs/'+process.env.GITHUB_RUN_ID;
 const details={issue:feed.issue,validity:feed.validity,runUrl,commit:process.env.GITHUB_SHA,
   verification:'post-promotion',trigger:process.env.GITHUB_EVENT_NAME,source:edition};

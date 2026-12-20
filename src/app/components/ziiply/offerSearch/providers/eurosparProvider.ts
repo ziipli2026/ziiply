@@ -7,7 +7,10 @@ import { leafletOfferImage } from "./eurosparLeafletImages";
 export type EurosparOffer = {
   id: string;
   title: string;
-  price: number;
+  price: number | null;
+  campaignType?: "campaign";
+  benefitText?: string;
+  displayOnly?: boolean;
   priceText: string;
   comparisonUnit?: string | null;
   normalPrice?: number | null;
@@ -23,9 +26,9 @@ export type EurosparOffer = {
   packageSize?: string | null;
   offerQuantity?: number | null;
   offerUnit?: string | null;
-  priceBasis: "single-unit" | "multi-buy-total" | "per-kg";
+  priceBasis?: "single-unit" | "multi-buy-total" | "per-kg";
   isWeightedProduct?: boolean;
-  singleEquivalentPrice: number;
+  singleEquivalentPrice?: number;
   discountPercent?: number | null;
   restriction?: string | null;
   validFrom?: string | null;
@@ -88,7 +91,7 @@ export function adaptEurosparFeed(feed: Feed, storeName: string, date: string): 
   const wanted = normEurosparStore(storeName);
   if (!wanted) return [];
 
-  return feed.offers.flatMap((raw) => {
+  return feed.offers.flatMap<EurosparOffer>((raw) => {
     const offerFrom = iso(raw.validFrom) ?? from;
     const offerTo = iso(raw.validTo) ?? to;
     if (today < offerFrom || today > offerTo) return [];
@@ -101,6 +104,32 @@ export function adaptEurosparFeed(feed: Feed, storeName: string, date: string): 
     if (category === "Koti & vapaa-aika") return [];
 
     const price = num(raw.offerPrice);
+    const discountPercent = num(raw.discountPercent);
+    if (raw.campaignType === "campaign" && price === null && discountPercent !== null && discountPercent > 0 && discountPercent <= 100) {
+      if (!title || !raw.id || !offerFrom || !offerTo) return [];
+      const priceText = `−${discountPercent.toLocaleString("fi-FI")} %`;
+      const restriction = raw.restriction ? String(raw.restriction) : null;
+      return [{
+        id: String(raw.id),
+        title,
+        price: null,
+        priceText,
+        benefitText: restriction ?? priceText,
+        campaignType: "campaign",
+        displayOnly: true,
+        discountPercent,
+        restriction,
+        validFrom: offerFrom,
+        validTo: offerTo,
+        category: String(category),
+        eans: [],
+        chain: "EUROSPAR",
+        storeType: "EUROSPAR",
+        source: "EUROSPAR tarjouslehti",
+        stores,
+        page: typeof raw.page === "number" ? raw.page : null,
+      }];
+    }
     const multi = raw.multiUnit && typeof raw.multiUnit === "object"
       ? raw.multiUnit as { quantity?: unknown; unit?: unknown }
       : null;
