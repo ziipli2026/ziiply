@@ -90,10 +90,6 @@ def parse_pages(pages,digest,edition="eurospar"):
     raise ValueError(f'Invalid product validity on page {page_number}')
    product_dates[i]=badge_dates[0]
   used=set()
-  for badge in (s for s in spans if s.get('block') in percent_blocks and s['text'].strip().isdigit()):
-   bx,by,*_=badge['bbox']
-   candidates=[(by-t['lastY'],i) for i,t in enumerate(titles) if abs(bx-t['x'])<.08*p['width'] and 0<by-t['lastY']<.18*p['height']]
-   if candidates:used.add(min(candidates)[1])
   for whole in wholes:
    wx,wy,wr,_=whole['bbox']
    cents=[s for s in spans if 'Digital' in s['font'] and .35*whole['size']<s['size']<.8*whole['size'] and re.fullmatch(r'\d{2}',s['text'].strip()) and abs(s['bbox'][0]-wr)<8 and abs(s['bbox'][1]-wy)<whole['size']*.3]
@@ -140,6 +136,25 @@ def parse_pages(pages,digest,edition="eurospar"):
    offer_start,offer_end=product_dates.get(ti,(page_start,page_end))
    offer_price=(100*int(whole['text'])+int(cents[0]['text']))/100
    offers.append({'id':f'{edition}:{issue_id}:{page_number}:{ti+1}','name':name.lower(),'category':category(name),'offerPrice':offer_price,'priceBasis':'multi-buy-total' if q else 'per-kg' if kilo else 'single-unit','multiUnit':{'quantity':int(q[1]),'unit':q[2].lower()} if q else None,'normalPrice':normal[1] if normal else None,'normalUnit':normal[2] if normal else None,'unitPrice':unit[1] if unit else None,'unitPriceUnit':unit[2] if unit else None,'size':size[1] if size else None,'packCount':None,'discountPercent':None,'restriction':' '.join(restrictions) or None,'isWeightedProduct':kilo,'offerUnit':'kg' if kilo else None,'eans':[],'identityStatus':'leaflet-only','identityReason':'Publisher PDF; EAN not inferred','chain':'TOKMANNI' if tokmanni else 'EUROSPAR','storeType':'Tokmanni' if tokmanni else 'EUROSPAR','source':'Tokmanni Ruokasanomat' if tokmanni else 'EUROSPAR tarjouslehti','issue':issue_id,'validFrom':offer_start,'validTo':offer_end,'stores':stores,'page':page_number,'sourceEvidence':{'pdfSha256':digest,'heading':[t['x'],t['y']],'price':list(whole['bbox'])}})
+  # Handle standalone percentage badges only after fixed prices have claimed
+  # their products. A supplementary discount beside a price is not a campaign.
+  for badge in (s for s in spans if s.get('block') in percent_blocks and s['text'].strip().isdigit()):
+   percent=int(badge['text'].strip())
+   bx,by,*_=badge['bbox']
+   candidates=[(by-t['lastY'],i) for i,t in enumerate(titles) if i not in used and abs(bx-t['x'])<.08*p['width'] and 0<by-t['lastY']<.18*p['height']]
+   if not candidates or not 0<percent<=100:continue
+   _,i=min(candidates)
+   t=titles[i]
+   offer_start,offer_end=product_dates.get(i,(page_start,page_end))
+   regular_only=any('normaalihintaisista' in span['text'].lower() and abs(span['bbox'][0]-bx)<.06*p['width'] and 0<span['bbox'][1]-by<.1*p['height'] for span in spans)
+   offers.append({
+    'id':f'{edition}:{issue_id}:{page_number}:campaign-{i+1}','name':t['name'].lower(),
+    'category':category(t['name']),'offerPrice':None,'campaignType':'campaign','discountPercent':percent,
+    'restriction':'Normaalihintaisista tuotteista.' if regular_only else None,
+    'validFrom':offer_start,'validTo':offer_end,'stores':stores,'page':page_number,
+    'sourceEvidence':{'pdfSha256':digest,'heading':[t['x'],t['y']],'percentage':list(badge['bbox'])},
+   })
+   used.add(i)
   if len(used)!=len(titles):
    unmatched=[{'name':t['name'],'x':round(t['x'],1),'y':round(t['y'],1)} for i,t in enumerate(titles) if i not in used]
    raise ValueError(f'Incomplete PDF coverage on page {page_number}: {len(used)}/{len(titles)} product headings; unmatched={json.dumps(unmatched,ensure_ascii=False)}')

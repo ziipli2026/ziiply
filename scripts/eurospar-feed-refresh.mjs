@@ -79,7 +79,7 @@ if(issue&&String(oldFeed?.issue??"")===issue && validity?.from===oldFeed?.validi
     if(preserved) offer.imageUrl=preserved;
   }
 }
-const parseErrors=parsedOffers.filter(x=>!x.name||x.name.length<5||!(x.offerPrice>0)||x.offerPrice>100||!x.validFrom||!x.validTo);
+const parseErrors=parsedOffers.filter(x=>!minimumPriceCoverage([x])||x.name.length<5||x.offerPrice>100);
 const uniqueOffers=new Set(parsedOffers.map(x=>JSON.stringify([x.name,x.validFrom,x.validTo])));
 const validityActive=Boolean(validity?.from <= today && today <= validity?.to);
 const previousIssue=String(oldFeed?.issue??"");
@@ -92,7 +92,8 @@ const sameIssue=Boolean(issue && previousIssue && issue===previousIssue
 const samePdf=sameIssue&&oldFeed.offers[0]?.sourceEvidence?.pdfSha256===parsedOffers[0]?.sourceEvidence?.pdfSha256;
 const alreadyPublished=samePdf&&oldFeed.healthy===true&&minimumPriceCoverage(oldFeed.offers);
 function minimumPriceCoverage(offers){
-  return offers.length>0&&offers.every(offer=>offer.name&&Number(offer.offerPrice)>0&&offer.validFrom&&offer.validTo);
+  return offers.length>0&&offers.every(offer=>offer.name&&offer.validFrom&&offer.validTo&&(Number(offer.offerPrice)>0||
+    (offer.campaignType==="campaign"&&offer.offerPrice===null&&offer.discountPercent>0&&offer.discountPercent<=100)));
 }
 const isCurrentOrNewer=!oldFeed.validity?.from||validity.from>=oldFeed.validity.from;
 const minimumOfferCount=sameIssue

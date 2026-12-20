@@ -3733,6 +3733,68 @@
           731.1845092773438
         ]
       }
+    },
+    {
+      "id": "eurospar:51-52/26:8:campaign-1",
+      "name": "Loput piparitaikinat",
+      "category": "Pakasteet",
+      "offerPrice": null,
+      "discountPercent": 30,
+      "campaignType": "campaign",
+      "restriction": "Normaalihintaisista tuotteista.",
+      "validFrom": "2026-12-21",
+      "validTo": "2026-12-27",
+      "stores": [
+        "Iisalmi",
+        "Joensuu",
+        "Järvenpää",
+        "Kajaani Lehtikangas",
+        "Kemi Tervaharju",
+        "Masku",
+        "Mäntsälä",
+        "Tornio",
+        "Vanhakylä",
+        "Ylöjärvi"
+      ],
+      "page": 8,
+      "sourceEvidence": {
+        "pdfSha256": "14c654f79ce5d19fe4fc485553ede26b9dd16cd394cb89fe2d23c07b1d006f88",
+        "heading": [
+          37.51335505558894,
+          415.9089364858774
+        ]
+      }
+    },
+    {
+      "id": "eurospar:51-52/26:8:campaign-2",
+      "name": "Kaikki loput pakastekinkut",
+      "category": "Pakasteet",
+      "offerPrice": null,
+      "discountPercent": 25,
+      "campaignType": "campaign",
+      "restriction": "Normaalihintaisista tuotteista.",
+      "validFrom": "2026-12-21",
+      "validTo": "2026-12-27",
+      "stores": [
+        "Iisalmi",
+        "Joensuu",
+        "Järvenpää",
+        "Kajaani Lehtikangas",
+        "Kemi Tervaharju",
+        "Masku",
+        "Mäntsälä",
+        "Tornio",
+        "Vanhakylä",
+        "Ylöjärvi"
+      ],
+      "page": 8,
+      "sourceEvidence": {
+        "pdfSha256": "14c654f79ce5d19fe4fc485553ede26b9dd16cd394cb89fe2d23c07b1d006f88",
+        "heading": [
+          241.39028470552884,
+          415.9089364858774
+        ]
+      }
     }
   ]
 }
