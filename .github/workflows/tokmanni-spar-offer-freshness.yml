@@ -32,6 +32,7 @@ on:
       - "scripts/run-eurospar-refresh.mjs"
       - "scripts/confirm-eurospar-publication.mjs"
       - "scripts/eurospar-pdf-parser.py"
+      - "scripts/render-food-leaflet-images.py"
       - "scripts/test-eurospar-pdf-parser.py"
       - "scripts/test-eurospar-feed-adapter.mjs"
       - "data/eurospar/**"
@@ -50,6 +51,7 @@ on:
       - "scripts/run-eurospar-refresh.mjs"
       - "scripts/confirm-eurospar-publication.mjs"
       - "scripts/eurospar-pdf-parser.py"
+      - "scripts/render-food-leaflet-images.py"
       - "scripts/test-eurospar-pdf-parser.py"
       - "scripts/test-eurospar-feed-adapter.mjs"
       - "data/eurospar/**"
@@ -116,7 +118,12 @@ jobs:
       - run: python scripts/test-eurospar-pdf-parser.py
       - run: node --check scripts/eurospar-feed-refresh.mjs
       - name: Stage validated feed
-        run: cp "$EDITION-feed.generated.json" "$FEED"
+        run: |
+          cp "$EDITION-feed.generated.json" "$FEED"
+          if compgen -G "$EDITION-feed-images/*/*.jpg" > /dev/null; then
+            mkdir -p "public/food-leaflet-images/$EDITION"
+            rsync -a --delete "$EDITION-feed-images/" "public/food-leaflet-images/$EDITION/"
+          fi
       - name: Test EUROSPAR feed adapter
         if: matrix.edition == 'eurospar'
         run: node scripts/test-eurospar-feed-adapter.mjs
@@ -126,12 +133,15 @@ jobs:
       - name: Publish validated feed
         if: success() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         run: |
-          if git diff --quiet -- "$FEED"; then
+          git add "$FEED"
+          if [ -d "public/food-leaflet-images/$EDITION" ]; then
+            git add -- "public/food-leaflet-images/$EDITION"
+          fi
+          if git diff --cached --quiet; then
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "$FEED"
           git commit -m "Refresh $EDITION food leaflet"
           for attempt in 1 2 3; do
             git fetch origin main
@@ -164,4 +174,5 @@ jobs:
             tokmanni-leaflet-discovery.json
             ${{ matrix.edition }}-feed-candidate.json
             ${{ matrix.edition }}-feed.generated.json
+            ${{ matrix.edition }}-feed-images/**/*.jpg
           if-no-files-found: ignore

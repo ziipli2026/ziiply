@@ -26,3 +26,13 @@ export function leafletOfferImage(id: string, pdfSha256?: string): string | unde
     pdfSha256 === localDigest ? localImages : undefined;
   return images && Object.hasOwn(images, id) ? images[id] : undefined;
 }
+
+export function publisherFoodImagePath(
+  path: unknown,
+  edition: "eurospar" | "tokmanni",
+  pdfSha256?: string,
+): string | null {
+  if (!pdfSha256 || !/^[a-f0-9]{64}$/.test(pdfSha256) || typeof path !== "string") return null;
+  const prefix = `/food-leaflet-images/${edition}/${pdfSha256}/`;
+  return path.startsWith(prefix) && /^[a-f0-9]{24}\.jpg$/.test(path.slice(prefix.length)) ? path : null;
+}

@@ -6,7 +6,7 @@ const sharedUrl='data:text/javascript;base64,'+Buffer.from(stripTypeScriptTypes(
 const source=fs.readFileSync('src/app/components/ziiply/offerSearch/providers/eurosparProvider.ts','utf8')
   .replace('"../sharedProductCategory"', JSON.stringify(sharedUrl))
   .replace('import localFeed from "./eurospar-mantsala-feed.json";','const localFeed = {};')
-  .replace('import { leafletOfferImage } from "./eurosparLeafletImages";','const leafletOfferImage = () => undefined;')
+  .replace('import { leafletOfferImage, publisherFoodImagePath } from "./eurosparLeafletImages";','const leafletOfferImage = () => undefined; const publisherFoodImagePath = () => null;')
   .replace('import bundledFeed from "./eurospar-feed.json";','const bundledFeed = {};');
 const {adaptEurosparFeed}=await import('data:text/javascript;base64,'+Buffer.from(stripTypeScriptTypes(source)).toString('base64'));
 function assertChristmasCampaigns(feed, store) {

@@ -1,7 +1,7 @@
 import { classifySharedProductCategory } from "../sharedProductCategory";
 import bundledFeed from "./eurospar-feed.json";
 import localFeed from "./eurospar-mantsala-feed.json";
-import { leafletOfferImage } from "./eurosparLeafletImages";
+import { leafletOfferImage, publisherFoodImagePath } from "./eurosparLeafletImages";
 // EUROSPAR provider backed by the validated bundled Ruokasanomat feed.
 
 export type EurosparOffer = {
@@ -205,11 +205,15 @@ export function adaptEurosparFeed(feed: Feed, storeName: string, date: string): 
 
 export async function fetchEurosparOffers(storeName: string, date: string): Promise<EurosparOffer[]> {
   return [bundledFeed, localFeed].flatMap(feed => {
-    const evidence = new Map((feed as Feed).offers?.map(row => [String(row.id), row.sourceEvidence]) ?? []);
+    const sourceRows = new Map((feed as Feed).offers?.map(row => [String(row.id), row]) ?? []);
     return adaptEurosparFeed(feed as Feed, storeName, date).map(row => {
-      const source = evidence.get(row.id) as { pdfSha256?: string } | undefined;
-      const image = leafletOfferImage(row.id, source?.pdfSha256);
-      return image ? { ...row, imageUrl: `/api/eurospar-image?id=${encodeURIComponent(row.id)}` } : row;
+      const sourceRow = sourceRows.get(row.id);
+      const source = sourceRow?.sourceEvidence as { pdfSha256?: string } | undefined;
+      if (leafletOfferImage(row.id, source?.pdfSha256)) {
+        return { ...row, imageUrl: `/api/eurospar-image?id=${encodeURIComponent(row.id)}` };
+      }
+      const imageUrl = publisherFoodImagePath(sourceRow?.publisherImagePath, "eurospar", source?.pdfSha256);
+      return imageUrl ? { ...row, imageUrl } : row;
     });
   });
 }

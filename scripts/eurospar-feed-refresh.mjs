@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-import {readFileSync,writeFileSync,mkdtempSync,rmSync} from "node:fs";
+import {readFileSync,writeFileSync,mkdtempSync,rmSync,readdirSync,existsSync,mkdirSync,copyFileSync} from "node:fs";
 import {tmpdir} from "node:os";
-import {join} from "node:path";
+import {join,dirname,basename} from "node:path";
 import {spawnSync} from "node:child_process";
 
 const edition=process.argv[2] ?? "eurospar";
@@ -71,14 +71,6 @@ const seoIssue=seoIssueMatch?seoIssueMatch[1].replace(/\s+/g,"").replace("–","
 if(seoIssue && seoIssue!==issue) throw new Error("Publisher HTML/PDF issue mismatch");
 const storeHits=storeNames.filter(x=>seoText.toLocaleLowerCase("fi").includes(x.toLocaleLowerCase("fi")));
 const priceTokens=[...seoText.matchAll(/\b\d{1,3}[,.]\d{2}\b/g)].map(m=>m[0]);
-const normalizeOfferName=s=>String(s??"").toLocaleLowerCase("fi-FI").replace(/[^a-z0-9åäö]+/gi," ").trim();
-const previousImagesByName=new Map((Array.isArray(oldFeed?.offers)?oldFeed.offers:[]).filter(x=>x?.imageUrl).map(x=>[normalizeOfferName(x.name),x.imageUrl]));
-if(issue&&String(oldFeed?.issue??"")===issue && validity?.from===oldFeed?.validity?.from && validity?.to===oldFeed?.validity?.to){
-  for(const offer of parsedOffers){
-    const preserved=previousImagesByName.get(normalizeOfferName(offer.name));
-    if(preserved) offer.imageUrl=preserved;
-  }
-}
 const parseErrors=parsedOffers.filter(x=>!minimumPriceCoverage([x])||x.name.length<5||x.offerPrice>100);
 const uniqueOffers=new Set(parsedOffers.map(x=>JSON.stringify([x.name,x.validFrom,x.validTo])));
 const validityActive=Boolean(validity?.from <= today && today <= validity?.to);
@@ -101,18 +93,20 @@ const minimumOfferCount=sameIssue
   : 5;
 const coverageHealthy=parsedOffers.length>=minimumOfferCount;
 
-// Images are only safe to publish when they are attached to the matching offer.
-// Publication-level image assets discovered above are diagnostics only: never
-// assign them to offer rows by array position.
-const parsedImageCount=parsedOffers.filter(x=>Boolean(x.imageUrl)).length;
-const previousImageCount=Array.isArray(oldFeed?.offers)
-  ? oldFeed.offers.filter(x=>Boolean(x?.imageUrl)).length
-  : 0;
-const imageCoverageHealthy=!sameIssue || parsedImageCount>=previousImageCount;
-
-
-
-
+const digest=parsedOffers[0]?.sourceEvidence?.pdfSha256;
+const staticPrefix=`/food-leaflet-images/${edition}/${digest}/`;
+const imagePathPattern=new RegExp(`^/food-leaflet-images/${edition}/[a-f0-9]{64}/[a-f0-9]{24}\\.jpg$`);
+const imageOutput=edition+"-feed-images";
+const curatedImages=new Set();
+for(const name of readdirSync(dirname(FEED))){
+  if(!name.startsWith(edition+"-")||!/-images(?:-\d+)?\.json$/.test(name))continue;
+  const manifest=JSON.parse(readFileSync(join(dirname(FEED),name),"utf8"));
+  if(manifest.pdfSha256===digest)for(const id of Object.keys(manifest.images))curatedImages.add(id);
+}
+const readyImage=row=>curatedImages.has(row.id)||(
+  typeof row.publisherImagePath==="string"&&row.publisherImagePath.startsWith(staticPrefix)
+  &&imagePathPattern.test(row.publisherImagePath)&&existsSync("public"+row.publisherImagePath)
+);
 const candidate={
   schemaVersion:1,
   generatedAt:new Date().toISOString(),
@@ -145,7 +139,7 @@ const candidate={
     uniqueOffers:uniqueOffers.size,
     parseErrors:parseErrors.length
   },
-  ready:Boolean(isCurrentOrNewer&&validityActive&&(alreadyPublished||(parsedOffers.length>=5&&storeNames.length>=1&&coverageHealthy&&imageCoverageHealthy&&uniqueOffers.size===parsedOffers.length&&parseErrors.length===0))),
+  ready:Boolean(isCurrentOrNewer&&validityActive&&(alreadyPublished||(parsedOffers.length>=5&&storeNames.length>=1&&coverageHealthy&&uniqueOffers.size===parsedOffers.length&&parseErrors.length===0))),
   reason:parseErrors.length===0&&coverageHealthy&&uniqueOffers.size===parsedOffers.length&&validityActive
     ?"EUROSPAR publication parsed with healthy coverage; candidate can be promoted after validation."
     :"EUROSPAR validation failed: "+JSON.stringify({issue,validityActive,coverageHealthy,uniqueOffers:uniqueOffers.size,parsedOffers:parsedOffers.length,parseErrors:parseErrors.length})
@@ -157,6 +151,60 @@ if(candidate.ready){
     ...(tokmanni?{sourceUrl:new URL(paperUrl).href}:{}),
     offers:parsedOffers,
   };
+  rmSync(imageOutput,{recursive:true,force:true});
+  const missing=generated.offers.filter(row=>!readyImage(row));
+  if(missing.length){
+    const assetsFolder=mkdtempSync(join(tmpdir(),"food-leaflet-images-"));
+    try{
+      const filename=join(assetsFolder,"leaflet.pdf");
+      const parsedFile=join(assetsFolder,"parsed.json");
+      writeFileSync(filename,pdf);
+      writeFileSync(parsedFile,JSON.stringify(parsed));
+      const result=spawnSync("python",["scripts/render-food-leaflet-images.py",filename,parsedFile,edition,imageOutput],{encoding:"utf8",timeout:60000});
+      if(result.status!==0) throw new Error(result.stderr||String(result.error));
+      const rendered=JSON.parse(result.stdout);
+      const campaignKey=row=>JSON.stringify([row.page,row.discountPercent,row.validFrom,row.validTo]);
+      const campaignPaths=new Map(parsedOffers.filter(row=>row.campaignType==="campaign").map(row=>[campaignKey(row),rendered.paths[row.id]]));
+      for(const row of missing){
+        const path=rendered.paths[row.id]??(row.campaignType==="campaign"?campaignPaths.get(campaignKey(row)):undefined);
+        if(path&&path.startsWith(staticPrefix)&&imagePathPattern.test(path))row.publisherImagePath=path;
+      }
+      const referenced=new Set(generated.offers.map(row=>row.publisherImagePath).filter(path=>typeof path==="string"&&path.startsWith(staticPrefix)&&imagePathPattern.test(path)));
+      const outputFolder=join(imageOutput,digest);
+      for(const path of referenced){
+        const target=join(outputFolder,basename(path));
+        if(!existsSync(target)&&existsSync("public"+path)){
+          mkdirSync(outputFolder,{recursive:true});
+          copyFileSync("public"+path,target);
+        }
+      }
+      for(const name of existsSync(outputFolder)?readdirSync(outputFolder):[]){
+        if(!referenced.has(staticPrefix+name))rmSync(join(outputFolder,name));
+      }
+      for(const row of generated.offers){
+        const path=row.publisherImagePath;
+        if(typeof path==="string"&&path.startsWith(staticPrefix)&&!existsSync(join(outputFolder,basename(path)))){
+          delete row.publisherImagePath;
+        }
+      }
+      candidate.images={
+        total:generated.offers.length,
+        missing:generated.offers.filter(row=>!readyImage(row)&&!referenced.has(row.publisherImagePath)).map(row=>row.id),
+      };
+      if(candidate.images.missing.length)console.warn("Publisher images pending:",candidate.images.missing.join(", "));
+    }catch(error){
+      candidate.images={total:generated.offers.length,missing:missing.map(row=>row.id),error:String(error).slice(-2000)};
+      rmSync(imageOutput,{recursive:true,force:true});
+      for(const row of missing){
+        if(row.publisherImagePath?.startsWith(staticPrefix)&&!existsSync("public"+row.publisherImagePath))delete row.publisherImagePath;
+      }
+      console.warn("Publisher image rendering failed:",candidate.images.error);
+    }finally{
+      rmSync(assetsFolder,{recursive:true,force:true});
+    }
+  }else{
+    candidate.images={total:generated.offers.length,missing:[]};
+  }
   writeFileSync(edition+"-feed.generated.json",JSON.stringify(generated,null,2)+"\n");
 }else{
   console.error("EUROSPAR candidate not promoted: "+candidate.reason);
