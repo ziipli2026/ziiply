@@ -7,6 +7,8 @@ name: Tokmanni SPAR offer freshness audit
 on:
   workflow_dispatch:
   schedule:
+    # Retry both independent publisher feeds every hour, including holiday schedules.
+    - cron: "23 * * * *"
     # EUROSPAR: Thursday publication refresh, 06:00 Finland winter time (04:00 UTC).
     - cron: "0 4 * * 4"
     # Retry only if the first Thursday run failed or the new issue is missing.
@@ -23,6 +25,8 @@ on:
       - "src/app/components/ziiply/offerSearch/providers/tokmanniProvider.ts"
       - "src/app/components/ziiply/offerSearch/providers/eurosparProvider.ts"
       - "src/app/components/ziiply/offerSearch/providers/eurospar-feed.json"
+      - "src/app/components/ziiply/offerSearch/providers/tokmanni-food-leaflet.json"
+      - "src/app/components/ziiply/offerSearch/providers/tokmanniFoodLeafletProvider.ts"
       - "scripts/tokmanni-leaflet-discovery.mjs"
       - "scripts/eurospar-feed-refresh.mjs"
       - "scripts/run-eurospar-refresh.mjs"
@@ -39,6 +43,8 @@ on:
       - "src/app/components/ziiply/offerSearch/providers/tokmanniProvider.ts"
       - "src/app/components/ziiply/offerSearch/providers/eurosparProvider.ts"
       - "src/app/components/ziiply/offerSearch/providers/eurospar-feed.json"
+      - "src/app/components/ziiply/offerSearch/providers/tokmanni-food-leaflet.json"
+      - "src/app/components/ziiply/offerSearch/providers/tokmanniFoodLeafletProvider.ts"
       - "scripts/tokmanni-leaflet-discovery.mjs"
       - "scripts/eurospar-feed-refresh.mjs"
       - "scripts/run-eurospar-refresh.mjs"
@@ -70,8 +76,20 @@ jobs:
           path: tokmanni-leaflet-discovery.json
           if-no-files-found: ignore
   audit:
-    # Sunday and Wednesday are discovery only; Monday and Thursday refresh the active EUROSPAR PDF.
-    if: github.event_name != 'schedule' || (github.event.schedule != '15 16 * * 0' && github.event.schedule != '35 12 * * 3')
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - edition: eurospar
+            feed: src/app/components/ziiply/offerSearch/providers/eurospar-feed.json
+          - edition: tokmanni
+            feed: src/app/components/ziiply/offerSearch/providers/tokmanni-food-leaflet.json
+    concurrency:
+      group: food-leaflet-${{ matrix.edition }}-${{ github.ref }}
+      cancel-in-progress: false
+    env:
+      EDITION: ${{ matrix.edition }}
+      FEED: ${{ matrix.feed }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -87,64 +105,63 @@ jobs:
       # Run and report the publication refresh before optional diagnostics.
       # Previously a failed discovery/test step prevented the refresh and left
       # Control Center with a misleading "unreported" status.
-      - name: Validate EUROSPAR scripts syntax before refresh
+      - name: Validate refresh scripts
         run: |
           node --check scripts/eurospar-feed-refresh.mjs
           node --check scripts/run-eurospar-refresh.mjs
-      - name: Refresh EUROSPAR and report result to Control Center
-        run: node scripts/run-eurospar-refresh.mjs
+      - name: Refresh publisher feed and report result
+        run: node scripts/run-eurospar-refresh.mjs "$EDITION"
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
       - run: python scripts/test-eurospar-pdf-parser.py
       - run: node --check scripts/eurospar-feed-refresh.mjs
-      - name: Promote validated EUROSPAR feed
-        run: |
-          if [ -f eurospar-feed.generated.json ]; then
-            cp eurospar-feed.generated.json src/app/components/ziiply/offerSearch/providers/eurospar-feed.json
-          fi
-      - run: node scripts/test-eurospar-feed-adapter.mjs
-      - name: Audit promoted/current feed
-        run: node scripts/tokmanni-spar-offer-freshness-audit.mjs
-      - name: Commit refreshed EUROSPAR feed
+      - name: Stage validated feed
+        run: cp "$EDITION-feed.generated.json" "$FEED"
+      - name: Test EUROSPAR feed adapter
+        if: matrix.edition == 'eurospar'
+        run: node scripts/test-eurospar-feed-adapter.mjs
+      - name: Test Tokmanni feed adapter
+        if: matrix.edition == 'tokmanni'
+        run: node scripts/test-eurospar-feed-adapter.mjs "$FEED"
+      - name: Publish validated feed
         if: success() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         run: |
-          if git diff --quiet -- src/app/components/ziiply/offerSearch/providers/eurospar-feed.json; then
+          if git diff --quiet -- "$FEED"; then
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/app/components/ziiply/offerSearch/providers/eurospar-feed.json
-          git commit -m "Refresh EUROSPAR offer feed"
-          # Other automation may update main while the PDF is being parsed.
+          git add "$FEED"
+          git commit -m "Refresh $EDITION food leaflet"
           for attempt in 1 2 3; do
             git fetch origin main
-            git -c rebase.autoStash=true rebase origin/main
+            git rebase origin/main
             if git push origin HEAD:main; then
               exit 0
             fi
           done
-          echo "::error::EUROSPAR feed could not be published after three concurrent-update retries"
+          echo "::error::$EDITION feed could not be published after three concurrent-update retries"
           exit 1
-      - name: Confirm verified EUROSPAR publication in Control Center
+      - name: Confirm verified publication
         if: success() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        run: node scripts/confirm-eurospar-publication.mjs
+        run: node scripts/confirm-eurospar-publication.mjs "$EDITION"
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
       - name: Check independent Tokmanni discovery
-        if: always()
+        if: always() && matrix.edition == 'eurospar'
         continue-on-error: true
         run: node scripts/tokmanni-leaflet-discovery.mjs
       - name: Record independent catalogue diagnostics
-        if: always()
+        if: always() && matrix.edition == 'eurospar'
         continue-on-error: true
         run: node scripts/tokmanni-spar-offer-freshness-audit.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: tokmanni-spar-offer-freshness
+          name: ${{ matrix.edition }}-offer-freshness
           path: |
             tokmanni-spar-offer-freshness.json
             tokmanni-leaflet-discovery.json
-            eurospar-feed-candidate.json
-            eurospar-feed.generated.json
+            ${{ matrix.edition }}-feed-candidate.json
+            ${{ matrix.edition }}-feed.generated.json
           if-no-files-found: ignore

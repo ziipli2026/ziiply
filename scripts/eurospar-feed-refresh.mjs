@@ -4,7 +4,10 @@ import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {spawnSync} from "node:child_process";
 
-const FEED="src/app/components/ziiply/offerSearch/providers/eurospar-feed.json";
+const edition=process.argv[2] ?? "eurospar";
+if(!["eurospar","tokmanni"].includes(edition)) throw new Error("Unknown leaflet edition: "+edition);
+const tokmanni=edition==="tokmanni";
+const FEED="src/app/components/ziiply/offerSearch/providers/"+(tokmanni?"tokmanni-food-leaflet.json":"eurospar-feed.json");
 const HUB="https://www.tokmanni.fi/tarjouslehti";
 const oldFeed=JSON.parse(readFileSync(FEED,"utf8"));
 const today=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Helsinki",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
@@ -29,7 +32,11 @@ if(!response.ok) throw new Error("Tokmanni leaflet hub HTTP "+response.status);
 const html=await response.text();
 
 const iframeMatches=[...html.matchAll(/<iframe\b[^>]*src=["']([^"']+)["'][^>]*>/gi)].map(m=>m[1]);
-const eurosparFrame=iframeMatches.find(x=>/eurospar/i.test(x))??null;
+const eurosparFrame=iframeMatches.find(value=>{
+  const url=new URL(value,HUB);
+  return url.protocol==="https:"&&url.hostname==="tarjoussanomat.tokmanni.fi"&&
+    (tokmanni ? /^\/ruokasanomat\//i : /^\/eurospar-ruokasanomat\//i).test(url.pathname);
+})??null;
 const frameResponse=eurosparFrame?await fetchPublisher(new URL(eurosparFrame,HUB),{headers:{"user-agent":"Ziiply/1.0"},signal:AbortSignal.timeout(20000)}):null;
 const frameHtml=frameResponse?.ok?await frameResponse.text():"";
 function decodeHtml(s){return s.replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&#(\d+);/g,(_,n)=>String.fromCharCode(Number(n)));}
@@ -54,13 +61,13 @@ const folder=mkdtempSync(join(tmpdir(),"eurospar-pdf-"));
 let parsed;
 try{
  const filename=join(folder,"leaflet.pdf");writeFileSync(filename,pdf);
- const result=spawnSync("python",["scripts/eurospar-pdf-parser.py",filename],{encoding:"utf8",timeout:60000,maxBuffer:8*1024*1024});
+ const result=spawnSync("python",["scripts/eurospar-pdf-parser.py",filename,edition],{encoding:"utf8",timeout:60000,maxBuffer:8*1024*1024});
  if(result.status!==0) throw new Error("EUROSPAR spatial PDF parse failed: "+result.stderr);
  parsed=JSON.parse(result.stdout);
 }finally{rmSync(folder,{recursive:true,force:true});}
 const {issue,validity,stores:storeNames,offers:parsedOffers}=parsed;
-const seoIssueMatch=seoText.match(/\b(\d{1,2}(?:[-–]\d{1,2})?)\/(?:20)?(\d{2})\b/);
-const seoIssue=seoIssueMatch?seoIssueMatch[1].replace("–","-")+"/"+seoIssueMatch[2]:null;
+const seoIssueMatch=seoText.match(/\b(\d{1,2}(?:\s*[-–]\s*\d{1,2})?)\/(?:20)?(\d{2})\b/);
+const seoIssue=seoIssueMatch?seoIssueMatch[1].replace(/\s+/g,"").replace("–","-")+"/"+seoIssueMatch[2]:null;
 if(seoIssue && seoIssue!==issue) throw new Error("Publisher HTML/PDF issue mismatch");
 const storeHits=storeNames.filter(x=>seoText.toLocaleLowerCase("fi").includes(x.toLocaleLowerCase("fi")));
 const priceTokens=[...seoText.matchAll(/\b\d{1,3}[,.]\d{2}\b/g)].map(m=>m[0]);
@@ -82,17 +89,12 @@ const previousOfferCount=Array.isArray(oldFeed?.offers)?oldFeed.offers.length:0;
 const sameIssue=Boolean(issue && previousIssue && issue===previousIssue
   && validity?.from===oldFeed?.validity?.from
   && validity?.to===oldFeed?.validity?.to);
-const reviewedCategories = sameIssue && oldFeed.reviewedCategories === true
-  && oldFeed.offers[0]?.sourceEvidence?.pdfSha256 === parsedOffers[0]?.sourceEvidence?.pdfSha256;
-if (reviewedCategories) {
-  const categoriesById = new Map(oldFeed.offers.map(row => [row.id, row]));
-  for (const offer of parsedOffers) {
-    const previous = categoriesById.get(offer.id);
-    if (previous?.name === offer.name && previous?.sourceEvidence?.pdfSha256 === offer.sourceEvidence?.pdfSha256) {
-      offer.category = previous.category;
-    }
-  }
+const samePdf=sameIssue&&oldFeed.offers[0]?.sourceEvidence?.pdfSha256===parsedOffers[0]?.sourceEvidence?.pdfSha256;
+const alreadyPublished=samePdf&&oldFeed.healthy===true&&minimumPriceCoverage(oldFeed.offers);
+function minimumPriceCoverage(offers){
+  return offers.length>0&&offers.every(offer=>offer.name&&Number(offer.offerPrice)>0&&offer.validFrom&&offer.validTo);
 }
+const isCurrentOrNewer=!oldFeed.validity?.from||validity.from>=oldFeed.validity.from;
 const minimumOfferCount=sameIssue
   ? previousOfferCount
   : 5;
@@ -134,25 +136,31 @@ const candidate={
     previousOfferCount,
     sameIssue,
     samePublication:sameIssue,
+    alreadyPublished,
+    isCurrentOrNewer,
     minimumOfferCount,
     parsedOfferCount:parsedOffers.length,
     coverageHealthy,
     uniqueOffers:uniqueOffers.size,
     parseErrors:parseErrors.length
   },
-  ready:Boolean(issue&&validity&&validityActive&&parsedOffers.length>=5&&storeNames.length>=1&&coverageHealthy&&imageCoverageHealthy&&uniqueOffers.size===parsedOffers.length&&parseErrors.length===0),
+  ready:Boolean(isCurrentOrNewer&&validityActive&&(alreadyPublished||(parsedOffers.length>=5&&storeNames.length>=1&&coverageHealthy&&imageCoverageHealthy&&uniqueOffers.size===parsedOffers.length&&parseErrors.length===0))),
   reason:parseErrors.length===0&&coverageHealthy&&uniqueOffers.size===parsedOffers.length&&validityActive
     ?"EUROSPAR publication parsed with healthy coverage; candidate can be promoted after validation."
     :"EUROSPAR validation failed: "+JSON.stringify({issue,validityActive,coverageHealthy,uniqueOffers:uniqueOffers.size,parsedOffers:parsedOffers.length,parseErrors:parseErrors.length})
 };
 
 if(candidate.ready){
-  const generated={schemaVersion:1,issue,validity,stores:storeNames,healthy:true,reviewedCategories,offers:parsedOffers};
-  writeFileSync("eurospar-feed.generated.json",JSON.stringify(generated,null,2)+"\n");
+  const generated=alreadyPublished?oldFeed:{
+    schemaVersion:1,issue,validity,stores:storeNames,healthy:true,
+    ...(tokmanni?{sourceUrl:new URL(paperUrl).href}:{}),
+    offers:parsedOffers,
+  };
+  writeFileSync(edition+"-feed.generated.json",JSON.stringify(generated,null,2)+"\n");
 }else{
   console.error("EUROSPAR candidate not promoted: "+candidate.reason);
 }
-writeFileSync("eurospar-feed-candidate.json",JSON.stringify(candidate,null,2));
+writeFileSync(edition+"-feed-candidate.json",JSON.stringify(candidate,null,2));
 console.log(JSON.stringify(candidate,null,2));
 
 if(!candidate.ready||!candidate.discovery.frameFound||candidate.source.http!==200){

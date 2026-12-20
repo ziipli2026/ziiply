@@ -7,7 +7,9 @@ if(!process.env.DATABASE_URL)throw Error('DATABASE_URL required for Control Cent
 const ziiplyDbUrl=new URL(process.env.DATABASE_URL);
 ziiplyDbUrl.pathname='/neondb';
 const sql=neon(ziiplyDbUrl.toString());
-const feed=JSON.parse(readFileSync('src/app/components/ziiply/offerSearch/providers/eurospar-feed.json','utf8'));
+const edition=process.argv[2]??'eurospar';
+const tokmanni=edition==='tokmanni';
+const feed=JSON.parse(readFileSync('src/app/components/ziiply/offerSearch/providers/'+(tokmanni?'tokmanni-food-leaflet.json':'eurospar-feed.json'),'utf8'));
 const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Helsinki',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 const offers=Array.isArray(feed.offers)?feed.offers:[];
 const valid=feed.healthy===true && offers.length>0 &&
@@ -15,8 +17,8 @@ const valid=feed.healthy===true && offers.length>0 &&
   offers.every(o=>o.name && Number(o.offerPrice)>0 && o.validFrom && o.validTo);
 const runUrl='https://github.com/'+process.env.GITHUB_REPOSITORY+'/actions/runs/'+process.env.GITHUB_RUN_ID;
 const details={issue:feed.issue,validity:feed.validity,runUrl,commit:process.env.GITHUB_SHA,
-  verification:'post-promotion',trigger:process.env.GITHUB_EVENT_NAME,source:'eurospar'};
+  verification:'post-promotion',trigger:process.env.GITHUB_EVENT_NAME,source:edition};
 await sql`INSERT INTO ziiply_publication_run_log(chain,source,ok,offer_count,outcome,details)
-VALUES ('TOKMANNI-SPAR','eurospar-verified-publication',${valid},${offers.length},${valid?'validated-feed-ok':'validated-feed-failed'},${JSON.stringify(details)}::jsonb)`;
+VALUES (${tokmanni?'TOKMANNI':'TOKMANNI-SPAR'},${edition+'-verified-publication'},${valid},${offers.length},${valid?'validated-feed-ok':'validated-feed-failed'},${JSON.stringify(details)}::jsonb)`;
 console.log(JSON.stringify({valid,offers:offers.length,...details}));
 if(!valid)process.exitCode=1;
