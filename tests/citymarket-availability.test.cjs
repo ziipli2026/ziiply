@@ -25,3 +25,13 @@ test('complete healthy publisher page clears a previous verified notice',async()
  const api=load(async()=>({ok:true,text:async()=>'<html><h1>K-Citymarket</h1><p>Tarjouslehti on saatavilla.</p></html>'}),'2026-10-22T03:00:00Z');
  assert.equal((await api.getCitymarketFailureNotice()).reason,null);
 });
+
+test('52AV late publisher notice starts at 00:01 Finnish time and requires old issue evidence',async()=>{
+ const old=async()=>({ok:true,url:'https://kcm-tarjouslehdet.k-ruoka.fi/101dk2m_tarjouslehti_51AV_KCM/index.html',text:async()=>'<html></html>'});
+ const before=await load(old,'2026-12-20T22:00:59Z').getCitymarketFailureNotice();assert.equal(before.publicationMissing,undefined);
+ const notice=await load(old,'2026-12-20T22:01:00Z').getCitymarketFailureNotice();assert.equal(notice.publicationMissing,true);assert.match(notice.message,/ei ole vielä julkaissut/);
+ const fresh=async()=>({ok:true,url:'https://kcm-tarjouslehdet.k-ruoka.fi/new_tarjouslehti_52AV_KCM/index.html',text:async()=>'<html></html>'});
+ assert.equal((await load(fresh,'2026-12-20T22:01:00Z').getCitymarketFailureNotice()).publicationMissing,undefined);
+ assert.equal((await load(async()=>{throw Error('offline')},'2026-12-20T22:01:00Z').getCitymarketFailureNotice()).publicationMissing,undefined);
+ assert.equal((await load(old,'2026-12-23T22:00:00Z').getCitymarketFailureNotice()).publicationMissing,undefined);
+});
