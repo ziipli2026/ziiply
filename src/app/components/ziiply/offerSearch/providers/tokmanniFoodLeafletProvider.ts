@@ -1,5 +1,5 @@
 import { adaptEurosparFeed } from "./eurosparProvider";
-import foodLeaflet from "./tokmanni-food-leaflet-51-26.json";
+import foodLeaflet from "./tokmanni-food-leaflet-51-52-26.json";
 
 const storeKey = (name: string) => name.trim().replace(/^tokmanni\s+/iu, "");
 
