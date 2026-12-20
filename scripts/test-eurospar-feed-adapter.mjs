@@ -11,7 +11,7 @@ const source=fs.readFileSync('src/app/components/ziiply/offerSearch/providers/eu
 const {adaptEurosparFeed}=await import('data:text/javascript;base64,'+Buffer.from(stripTypeScriptTypes(source)).toString('base64'));
 const feed=JSON.parse(fs.readFileSync('src/app/components/ziiply/offerSearch/providers/eurospar-feed.json','utf8'));
 const rows=adaptEurosparFeed(feed,'Tokmanni-EUROSPAR Järvenpää',feed.validity.from);
-assert.equal(rows.length,feed.offers.filter(offer => offer.stores.includes('Järvenpää') && !/^(?:hevin\s+)?euron päivät$/iu.test(offer.name.trim())).length);
+assert.equal(rows.length,feed.offers.filter(offer => offer.stores.includes('Järvenpää') && offer.validFrom <= feed.validity.from && feed.validity.from <= offer.validTo && !/^(?:hevin\s+)?euron päivät$/iu.test(offer.name.trim())).length);
 const categoryCases = [
  ['maito- ja makusuklaalevyt', 'Makeiset & keksit'],
  ['porkkana, lanttu tai punajuuri', 'Hevi'],
@@ -20,7 +20,7 @@ const categoryCases = [
  ['hevin euron päivät', null],
 ];
 for (const [name, expected] of categoryCases) {
- const [row] = adaptEurosparFeed({...feed, offers:[{...feed.offers[0],name,stores:['Järvenpää']}]},'Järvenpää',feed.validity.from);
+ const [row] = adaptEurosparFeed({...feed, reviewedCategories:false, offers:[{...feed.offers[0],name,stores:['Järvenpää']}]},'Järvenpää',feed.validity.from);
  assert.equal(row?.category ?? null, expected, name);
 }
 assert.equal(adaptEurosparFeed(feed,'Hyvinkää',feed.validity.from).length,0);
@@ -37,6 +37,20 @@ for (const [label, city] of [['Joensuu Raatekangas','Joensuu'],['Kajaani Lehtika
  assert.deepEqual(adaptEurosparFeed(feed, 'Tokmanni-EUROSPAR '+label, feed.validity.from), expected);
 }
 console.log('PASS EUROSPAR adapter:',rows.length,'offers, store/date gates, multi-buy and kg prices');
+
+if (feed.issue === '51-52/26') {
+  const offersOn = date => adaptEurosparFeed(feed, 'Mäntsälä', date);
+  const coffee = date => offersOn(date).find(row => row.title.includes('kharisma'));
+  const chocolates = date => offersOn(date).find(row => row.title.includes('konvehtirasiat'));
+  assert.equal(offersOn('2026-12-20').length, 56);
+  assert.equal(offersOn('2026-12-21').length, 59);
+  assert.equal(coffee('2026-12-20'), undefined);
+  assert.equal(coffee('2026-12-24')?.price, 3.99);
+  assert.equal(coffee('2026-12-24')?.category, 'Kahvi & tee');
+  assert.equal(coffee('2026-12-25'), undefined);
+  assert.equal(chocolates('2026-12-25')?.price, 3.99);
+  assert.equal(chocolates('2026-12-26'), undefined);
+}
 
 const card=fs.readFileSync('src/app/components/ziiply/cards/ZiiplyMobileOfferSearchCard.tsx','utf8');
 const start=card.indexOf('function getNormalPrice(');
