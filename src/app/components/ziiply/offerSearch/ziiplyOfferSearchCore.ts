@@ -296,6 +296,14 @@ export function getResolvedGostaCategoryV166(item: ZiiplyGostaOfferLike) {
   // branch. Otherwise a stale top-level category such as "Muut" wins before
   // the authoritative nested provider category can be read.
   const sourceItem = (anyItem?.__sourceOfferSearchResult || anyItem) as any;
+  // 52AV national PDF review is authoritative for the approved product categories.
+  // Never apply it to local campaigns, other publications, or other chains.
+  if (sourceItem?.source === "K-Citymarket tarjouslehti" &&
+      sourceItem?.sourceUrl === "https://kcm-tarjouslehdet.k-ruoka.fi/103rr8c_tarjouslehti_52AV_KCM/index.html" &&
+      sourceItem?.resolutionSource === "publisher-leaflet-reviewed-52av" &&
+      typeof sourceItem?.category === "string" && sourceItem.category.trim()) {
+    return sourceItem.category.trim();
+  }
   // Product-identity corrections shared by all desktop offer sources.
   // Specific product forms precede broad ingredient/provider classifications.
   const productTitle = normalizeGostaCoreText(String(
