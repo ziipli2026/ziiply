@@ -972,8 +972,19 @@ export async function GET(request: Request) {
     // category enrichment or image lookup merely because their rows are cached.
     // Preserve every offer row; enrichment only adds metadata/image fields.
     const categoryEnrichedResults = await enrichOfferCategoriesFromNeon(results) as unknown as Record<string, unknown>[];
+    // The verified 52AV source cards carry manually reviewed categories, including
+    // frozen reindeer and desserts and a baking ingredient. Keep the approved
+    // national categories rather than reclassifying the same cards downstream.
+    // Other editions, chains and local campaigns keep their existing rules.
+    const reviewed52AvCategories = new Map(
+      results.filter(row => row.source === "K-Citymarket tarjouslehti" &&
+        row.sourceUrl === "https://kcm-tarjouslehdet.k-ruoka.fi/103rr8c_tarjouslehti_52AV_KCM/index.html" &&
+        row.resolutionSource === "publisher-leaflet-reviewed-52av" && typeof row.category === "string")
+        .map(row => [String(row.id), String(row.category)]),
+    );
     const everydayResults = categoryEnrichedResults.flatMap(row => {
-      const category = classifyUnambiguousOfferForm(String(row.title || row.name || row.productName || ""));
+      const category = reviewed52AvCategories.get(String(row.id)) ||
+        classifyUnambiguousOfferForm(String(row.title || row.name || row.productName || ""));
       if (category === "Koti & vapaa-aika" || (!category && row.category === "Koti & vapaa-aika")) return [];
       return [category ? { ...row, category, mainCategory: category, categoryPath: category } : row];
     });
