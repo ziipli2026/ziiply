@@ -1,0 +1,28 @@
+{
+  "ok": false,
+  "outcome": "source-archive-review-needed",
+  "period": "2026-12-21-W52-AV",
+  "issue": "52AV",
+  "pdfReview": "pending",
+  "runUrl": "https://github.com/ziipli2026/ziiply/actions/runs/50656375830",
+  "firstParserAt": "2026-12-20T13:10:49.251Z",
+  "firstParserOk": false,
+  "sourceVerified": true,
+  "publisherUrl": "https://kcm-tarjouslehdet.k-ruoka.fi/103rr8c_tarjouslehti_52AV_KCM/index.html",
+  "pdfSha256": "ed4bb2279e5d0ac2b328ddfe2fadbd3f26a2ed7107080d20a97b7b8bd7976236",
+  "pages": 20,
+  "count": 47,
+  "parserRows": 54,
+  "unresolved": [
+    "1|VICHY 0,33 l/pl 24-pack",
+    "2|PERUNALASTUT 250–275 g",
+    "5|(25,00–30,00/kg) KALKKUNAFILEE n. 500 g (15,96/kg)",
+    "7|TÄHTITORTTU MARMELADIT 250–270 g (5,19–5,60/kg)",
+    "8|KANDISOKERIKEKSI 260 g ja ELEONORA VOIMUROKEKSI 175 g (7,69–11,43/kg)",
+    "9|IMPERIAL RIESLING 8 % 0,75 l/pl",
+    "18|UNTUVAPEITTO 150 x 210 cm 500 g"
+  ],
+  "unverified": [],
+  "duplicates": [],
+  "auditScope": "Frozen source and automatic parser checks; full printed PDF comparison pending"
+}
