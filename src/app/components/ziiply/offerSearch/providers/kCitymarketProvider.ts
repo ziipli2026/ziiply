@@ -789,7 +789,14 @@ export async function fetchKCitymarketOffers():Promise<CitymarketOffer[]>{
   const stored=await readActivePublicationOffers<CitymarketOffer>("K-Citymarket");
   if(stored.length){
     const { correctPreparedCitymarketPrices }=await import("./kCitymarketPreparedPriceCorrections");
-    return correctPreparedCitymarketPrices(stored).map(offer => ({...offer, category: category(offer.title)}));
+    return correctPreparedCitymarketPrices(stored).map(offer => {
+      // Preserve source-reviewed 52AV categories at the publication boundary.
+      // All other editions continue through the existing desktop parser classification.
+      if (offer.sourceUrl === "https://kcm-tarjouslehdet.k-ruoka.fi/103rr8c_tarjouslehti_52AV_KCM/index.html" &&
+          offer.resolutionSource === "publisher-leaflet-reviewed-52av" &&
+          offer.category) return offer;
+      return {...offer, category: category(offer.title)};
+    });
   }
   throw new Error("Valmis viikkolehtiaineisto puuttuu");
   // Migration safety: do not break desktop or mobile when the first snapshot
