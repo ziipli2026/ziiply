@@ -994,6 +994,10 @@ export async function GET(request: Request) {
     // Preserve provider metadata and the original category for diagnostics.
     // Do not show price-less leaflet campaigns as priced product offers.
     // Preserve price-bearing items from all other sources unchanged.
+    const isReviewed52Av = (offer: UnknownRecord) =>
+      offer.source === "K-Citymarket tarjouslehti" &&
+      offer.sourceUrl === "https://kcm-tarjouslehdet.k-ruoka.fi/103rr8c_tarjouslehti_52AV_KCM/index.html" &&
+      offer.resolutionSource === "publisher-leaflet-reviewed-52av";
     const localCitymarketPriceEvidence = imageEnrichedResults.filter((offer) =>
       String(offer.source || "") === "K-Citymarket kauppakohtainen julkaisu" &&
       offer.price != null && Number(offer.price) > 0,
@@ -1003,6 +1007,7 @@ export async function GET(request: Request) {
         // Exclude a visibly merged 46AV card: the MSC fish label and garlic-potato
         // product text were combined into one offer. Do not alter the parser or
         // invent a clean title/price; keep this invalid display row out of search.
+        if (isReviewed52Av(offer)) return true;
         if (String(offer.source || "") !== "K-Citymarket tarjouslehti") return true;
         const title = normalizeText(String(offer.title || ""));
         return !(title.includes("msc") && title.includes("valkosipu") && title.includes("perunat"));
@@ -1010,6 +1015,7 @@ export async function GET(request: Request) {
       .filter((offer) => {
         // A national spatial parser may mistake a nearby printed number for a price.
         // Reject only a strongly contradicted price, never invent a replacement.
+        if (isReviewed52Av(offer)) return true;
         if (String(offer.source || "") !== "K-Citymarket tarjouslehti") return true;
         const title = normalizeText(String(offer.title || ""));
         const price = Number(offer.price);
@@ -1022,6 +1028,9 @@ export async function GET(request: Request) {
         return !contradicted;
       })
       .filter((offer) => {
+        if (isReviewed52Av(offer) && offer.campaignType === "campaign" &&
+            offer.price == null && Number.isFinite(Number(offer.discountPercent)) &&
+            Number(offer.discountPercent) > 0) return true;
         if (String(offer.source || "") !== "K-Citymarket tarjouslehti") return true;
         const price = Number(offer.price);
         return offer.price != null && Number.isFinite(price) && price > 0;
