@@ -1,0 +1,26 @@
+{
+  "ok": false,
+  "outcome": "source-archive-review-needed",
+  "period": "2026-12-28-W53-AV",
+  "issue": "53AV",
+  "pdfReview": "pending",
+  "runUrl": "https://github.com/ziipli2026/ziiply/actions/runs/52149872240",
+  "firstParserAt": "2026-12-27T13:10:49.176Z",
+  "firstParserOk": true,
+  "sourceVerified": true,
+  "publisherUrl": "https://kcm-tarjouslehdet.k-ruoka.fi/105fsdt_tarjouslehti_53AV_KCM/index.html",
+  "pdfSha256": "bcd64244442954fab35eea0905c6b10a062a0b3a42e1d4bd922eaaf40c8bab6d",
+  "pages": 18,
+  "count": 48,
+  "parserRows": 53,
+  "unresolved": [
+    "3|NAUDAN TAKUUMUREA ULKOFILEE PALA n. 1 kg Garantimör ytterfilé av nöt",
+    "5|KANAN OHUET FILEELEIKKEET 250–280 g, FILEEJAUHELIHA 350 g ja WINGS 640–700 g (4,76–13,32/kg) - Tunna kycklingfiléskivor, kycklingfiléfärs och wings 3",
+    "6|KUORRUTETUT DONITSIT 4-6 kpl/120-170 g tai SOKERIDONITSIT",
+    "8|AAKKOSET MAKEISPUSSIT",
+    "9|ALKOHOLITON OLUT 0,0 % 0,33 l/tlk"
+  ],
+  "unverified": [],
+  "duplicates": [],
+  "auditScope": "Frozen source and automatic parser checks; full printed PDF comparison pending"
+}
