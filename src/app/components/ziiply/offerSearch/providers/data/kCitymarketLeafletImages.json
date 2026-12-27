@@ -811,6 +811,53 @@
         "kcm:spatial:14:lumene meikit:percent:40": "/citymarket-leaflets/3a5abf291da8831d129eed56b0f4d0fc8706e23043b72c7df9d3293a5eb549d9/images.svg#da7e925118aba4798282",
         "kcm:spatial:15:nahkakäsine:6": "/citymarket-leaflets/3a5abf291da8831d129eed56b0f4d0fc8706e23043b72c7df9d3293a5eb549d9/images.svg#a9564cbbea7de6b474e6"
       }
+    },
+    "https://kcm-tarjouslehdet.k-ruoka.fi/105fsdt_tarjouslehti_53AV_KCM/index.html": {
+      "pdfSha256": "bcd64244442954fab35eea0905c6b10a062a0b3a42e1d4bd922eaaf40c8bab6d",
+      "pageCount": 18,
+      "offerCount": 48,
+      "images": {
+        "kcm:spatial:1:xxxxxxxxx xxxxxxxxx 280–350 g:2": "/citymarket-leaflets/bcd64244442954fab35eea0905c6b10a062a0b3a42e1d4bd922eaaf40c8bab6d/images.svg#6d71ddc944493de53cfd",
+        "kcm:spatial:1:pizzat 200 g:1": "/citymarket-leaflets/bcd64244442954fab35eea0905c6b10a062a0b3a42e1d4bd922eaaf40c8bab6d/images.svg#e6c4866730d32b79d97f",
+        "kcm:spatial:1:polar juustopalat 350 g:3": "/citymarket-leaflets/bcd64244442954fab35eea0905c6b10a062a0b3a42e1d4bd922eaaf40c8bab6d/images.svg#c94fbde9445f6006aa26",
+        "kcm:spatial:1:seerumeita 30 ml:17": "/citymarket-leaflets/bcd64244442954fab35eea0905c6b10a062a0b3a42e1d4bd922eaaf40c8bab6d/images.svg#39300ce9391675496738",
+        "kcm:spatial:1:original medium 320 g (3,13/kg):1": "/citymarket-leaflets/bcd64244442954fab35eea0905c6b10a062a0b3a42e1d4bd922eaaf40c8bab6d/images.svg#7777656f34b43bd36457",
+        "kcm:spatial:1:jäätelöt 425 ml:10": "/citymarket-leaflets/bcd64244442954fab35eea0905c6b10a062a0b3a42e1d4bd922eaaf40c8bab6d/images.svg#8a3e059677d224c2cc06",
+        "kcm:spatial:2:pensasmustikka 300 g:5.99": "/citymarket-leaflets/bcd64244442954fab35eea0905c6b10a062a0b3a42e1d4bd922eaaf40c8bab6d/images.svg#de1774ec4569891d2448",
+        "kcm:spatial:2:syöntikypsä pikkuavokado 500 g:3.49": "/citymarket-leaflets/bcd64244442954fab35eea0905c6b10a062a0b3a42e1d4bd922eaaf40c8bab6d/images.svg#d2afaa9f7bcfc4215d1b",
+        "kcm:spatial:2:provence, toscana tai fiesta salaattisekoitus 150 g:1.99": "/citymarket-leaflets/bcd64244442954fab35eea0905c6b10a062a0b3a42e1d4bd922eaaf40c8bab6d/images.svg#39dd595dfa031fc1d1b5",
+        "kcm:spatial:3:kotiuunin rukiinen cocktailpiirakka 15 x 45 g:5.2": "/citymarket-leaflets/bcd64244442954fab35eea0905c6b10a062a0b3a42e1d4bd922eaaf40c8bab6d/images.svg#ce0d3daecefc8b461c60",
+        "kcm:spatial:3:wanhanajan nakki:2.99": "/citymarket-leaflets/bcd64244442954fab35eea0905c6b10a062a0b3a42e1d4bd922eaaf40c8bab6d/images.svg#80cb8f1894ad96b26877",
+        "kcm:spatial:3:the dog naughty hot dog 6 kpl/300 g (9,63/kg):2.89": "/citymarket-leaflets/bcd64244442954fab35eea0905c6b10a062a0b3a42e1d4bd922eaaf40c8bab6d/images.svg#545ed02e619f6d363904",
+        "kcm:spatial:3:the brgr naughty burger 4 kpl/320 g (7,47/kg):2.39": "/citymarket-leaflets/bcd64244442954fab35eea0905c6b10a062a0b3a42e1d4bd922eaaf40c8bab6d/images.svg#e32e62bfa26928fa5747",
+        "kcm:spatial:3:valikoidut tuotteet 150–300 g (7,83–15,67/kg):4.7": "/citymarket-leaflets/bcd64244442954fab35eea0905c6b10a062a0b3a42e1d4bd922eaaf40c8bab6d/images.svg#c20161d6d0f717293edd",
+        "kcm:spatial:4:kuoritut katkaravut 250–350 kpl/180 g:8": "/citymarket-leaflets/bcd64244442954fab35eea0905c6b10a062a0b3a42e1d4bd922eaaf40c8bab6d/images.svg#b607a7282e38fa0a4e47",
+        "kcm:spatial:4:mozzarellatikut tai cheddar-jalapenot 250 g:6": "/citymarket-leaflets/bcd64244442954fab35eea0905c6b10a062a0b3a42e1d4bd922eaaf40c8bab6d/images.svg#6d80c806d2cb1609dc77",
+        "kcm:spatial:4:pizzat 475–540 g:5.49": "/citymarket-leaflets/bcd64244442954fab35eea0905c6b10a062a0b3a42e1d4bd922eaaf40c8bab6d/images.svg#7d7cb68ee2dd8070fad7",
+        "kcm:spatial:4:majoneesi- ja raaste- - salaatit 350–400 g 4.:4": "/citymarket-leaflets/bcd64244442954fab35eea0905c6b10a062a0b3a42e1d4bd922eaaf40c8bab6d/images.svg#167220ea855b41df41ad",
+        "kcm:spatial:5:fileesuikaleet 700–800 g tai paistisuikaleet 800 g:6.99": "/citymarket-leaflets/bcd64244442954fab35eea0905c6b10a062a0b3a42e1d4bd922eaaf40c8bab6d/images.svg#8a3289c1fc97a14fb22d",
+        "kcm:spatial:5:kasvissekoitus 500 g:2.69": "/citymarket-leaflets/bcd64244442954fab35eea0905c6b10a062a0b3a42e1d4bd922eaaf40c8bab6d/images.svg#d841157cad3f5a1c04b7",
+        "kcm:spatial:6:skumppa- tai rosekuulat 260 g (14,96/kg) marmeladkulor:3.89": "/citymarket-leaflets/bcd64244442954fab35eea0905c6b10a062a0b3a42e1d4bd922eaaf40c8bab6d/images.svg#4ed1302d2382e784fe15",
+        "kcm:spatial:6:keksit 128 g:3.5": "/citymarket-leaflets/bcd64244442954fab35eea0905c6b10a062a0b3a42e1d4bd922eaaf40c8bab6d/images.svg#8b25915f278744ee1c60",
+        "kcm:spatial:7:kuivalihat 40 g:3.89": "/citymarket-leaflets/bcd64244442954fab35eea0905c6b10a062a0b3a42e1d4bd922eaaf40c8bab6d/images.svg#4a9e4de034381328d0b5",
+        "kcm:spatial:7:keksilajitelma juustoille 200 g:2.49": "/citymarket-leaflets/bcd64244442954fab35eea0905c6b10a062a0b3a42e1d4bd922eaaf40c8bab6d/images.svg#ff0410fa243a5f88951c",
+        "kcm:spatial:7:hillot 284 g:3.49": "/citymarket-leaflets/bcd64244442954fab35eea0905c6b10a062a0b3a42e1d4bd922eaaf40c8bab6d/images.svg#840a5d58cc2cda7840a0",
+        "kcm:spatial:7:fetajuust-o 150 g:3.49": "/citymarket-leaflets/bcd64244442954fab35eea0905c6b10a062a0b3a42e1d4bd922eaaf40c8bab6d/images.svg#4e1ac30b6dc76df19fd4",
+        "kcm:spatial:8:makusuklaalevyt 180–200 g (14,95–18,69/kg) smaksatta chokladkakor:2.99": "/citymarket-leaflets/bcd64244442954fab35eea0905c6b10a062a0b3a42e1d4bd922eaaf40c8bab6d/images.svg#1597a874e9e1523a8dce",
+        "kcm:spatial:8:chunky salsat 300–315 g 50:3.5": "/citymarket-leaflets/bcd64244442954fab35eea0905c6b10a062a0b3a42e1d4bd922eaaf40c8bab6d/images.svg#2491b71e59e3502c5671",
+        "kcm:spatial:8:maissilastut 160–170 g:4": "/citymarket-leaflets/bcd64244442954fab35eea0905c6b10a062a0b3a42e1d4bd922eaaf40c8bab6d/images.svg#194bc63df8a6b7a17598",
+        "kcm:spatial:8:energiajuomat 0,355 l/tlk strawberry-passion vain k-kaupoista (5,21/l):4": "/citymarket-leaflets/bcd64244442954fab35eea0905c6b10a062a0b3a42e1d4bd922eaaf40c8bab6d/images.svg#1175bfdc1d4dc9f54a87",
+        "kcm:spatial:9:kuohujuomat 0 % 0,75 l/pl:12.99": "/citymarket-leaflets/bcd64244442954fab35eea0905c6b10a062a0b3a42e1d4bd922eaaf40c8bab6d/images.svg#f20be05a898b21870170",
+        "kcm:spatial:9:extra dry 8 % 0,75 l/pl:8.99": "/citymarket-leaflets/bcd64244442954fab35eea0905c6b10a062a0b3a42e1d4bd922eaaf40c8bab6d/images.svg#bd1fd082926e0fd7a19b",
+        "kcm:spatial:9:extra dry 8 % 0,2 l/pl:2.99": "/citymarket-leaflets/bcd64244442954fab35eea0905c6b10a062a0b3a42e1d4bd922eaaf40c8bab6d/images.svg#101a6a7db9e9ded4d96f",
+        "kcm:spatial:9:radler alkoholittomat oluet 0,0 % 0,33 l/tlk (4,55/l) sis. pantit 0,30 alkoholfri öl:1.5": "/citymarket-leaflets/bcd64244442954fab35eea0905c6b10a062a0b3a42e1d4bd922eaaf40c8bab6d/images.svg#2b5cd9a654a72571fcdd",
+        "kcm:spatial:9:mixerit ja virvoitusjuomat 0,5 l/pl (7,30/l) sis. pantit 0,20 mixers och läskedrycker:14.6": "/citymarket-leaflets/bcd64244442954fab35eea0905c6b10a062a0b3a42e1d4bd922eaaf40c8bab6d/images.svg#d3a2f41c3dfd08c2037b",
+        "kcm:spatial:10:kasvoseerumeita 30 ml:percent:50": "/citymarket-leaflets/bcd64244442954fab35eea0905c6b10a062a0b3a42e1d4bd922eaaf40c8bab6d/images.svg#9a078a659b05f30393f5",
+        "kcm:spatial:11:deodorantteja 45–150 ml:18": "/citymarket-leaflets/bcd64244442954fab35eea0905c6b10a062a0b3a42e1d4bd922eaaf40c8bab6d/images.svg#ec2e956e00fb760dae34",
+        "kcm:spatial:11:meikinkiinnityssuihke 100 ml:15.33": "/citymarket-leaflets/bcd64244442954fab35eea0905c6b10a062a0b3a42e1d4bd922eaaf40c8bab6d/images.svg#7301068c5825b848ffdf",
+        "kcm:spatial:12:wc-geelit 750 ml:1.99": "/citymarket-leaflets/bcd64244442954fab35eea0905c6b10a062a0b3a42e1d4bd922eaaf40c8bab6d/images.svg#846bedbfa153ac1c869d",
+        "kcm:spatial:12:wc-paperi 16 rl valkoinen ja:14": "/citymarket-leaflets/bcd64244442954fab35eea0905c6b10a062a0b3a42e1d4bd922eaaf40c8bab6d/images.svg#3b5670739fc4108b258d"
+      }
     }
   }
 }
